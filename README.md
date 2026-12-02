@@ -24,8 +24,11 @@ _Local-first web app to manage HRT, blood tests, and physical progress_
 
 ## Features
 
-- **HRT Tracking**: Medications, doses, daily intake, stock management
-- **Blood Tests**: Hormone results with context-aware evolution charts
+- **HRT Tracking**: Medications, doses, daily intake, stock estimate, patch rotation, missed-dose catch-up
+- **Blood Tests**: Hormone results with context-aware evolution charts and a hematocrit safety threshold
+- **Practitioner Export**: PDF/PNG export of blood test and progress charts
+- **Device Sync**: QR code export/import to move your data between devices, no server involved
+- **Resources**: Built-in FAQ and reference pages
 - **Reference Ranges**: Visualization of hormone targets (feminizing/masculinizing)
 - **Physical Progress**: Secure photos, measurements, comparative timeline
 - **Appointments**: Annual calendar, reminders, practitioner management
@@ -141,22 +144,25 @@ pnpm install
 pnpm run dev
 ```
 
-Open http://localhost:3000
+Open http://localhost:5173
+
+Other scripts: `pnpm run check` (svelte-check), `pnpm run lint`, `pnpm run test:run` (Vitest), `pnpm run test:e2e` (Playwright), `pnpm run build` (static output).
 
 ---
 
 ## Tech Stack
 
-| Component  | Technology                  |
-| ---------- | --------------------------- |
-| Framework  | Next.js 16 (App Router)     |
-| UI         | Tailwind CSS v4 + shadcn/ui |
-| Database   | Dexie.js (IndexedDB)        |
-| Charts     | Recharts                    |
-| Icons      | Lucide React                |
-| Dates      | date-fns                    |
-| Validation | Zod + React Hook Form       |
-| i18n       | next-intl (FR / EN / DE)    |
+| Component | Technology                                              |
+| --------- | ------------------------------------------------------- |
+| Framework | SvelteKit 2 + Svelte 5, static adapter                  |
+| Language  | TypeScript                                              |
+| UI        | Tailwind CSS v4 + bits-ui                               |
+| Database  | Dexie.js (IndexedDB)                                    |
+| Icons     | Lucide (`@lucide/svelte`)                               |
+| Dates     | date-fns                                                |
+| Export    | jsPDF + modern-screenshot (PDF/PNG), qrcode (QR sync)   |
+| i18n      | Built-in rune-based store, JSON messages (FR / EN / DE) |
+| Tests     | Vitest + Testing Library, Playwright (E2E)              |
 
 ---
 
@@ -164,8 +170,8 @@ Open http://localhost:3000
 
 ```
 src/
-├── app/
-│   ├── page.tsx          # Dashboard
+├── routes/
+│   ├── +page.svelte      # Dashboard
 │   ├── medications/      # Medications module
 │   ├── bloodtests/       # Blood tests
 │   ├── progress/         # Physical progress
@@ -173,25 +179,23 @@ src/
 │   ├── practitioners/    # Practitioner directory
 │   ├── journal/          # Personal journal
 │   ├── objectives/       # Transition objectives
-│   └── settings/         # Settings
-├── components/
-│   ├── brand/            # Logo, trans branding
-│   ├── layout/           # Header, navigation
-│   ├── appointments/     # Calendar, practitioner input
-│   ├── objectives/       # BLAHAJ progress, cards
-│   └── ui/               # shadcn components
+│   ├── resources/        # Resources + FAQ
+│   ├── onboarding/       # First-run flow
+│   └── settings/         # Settings, export/import, QR sync
 ├── lib/
+│   ├── components/       # One folder per module, plus ui/ primitives
 │   ├── db.ts             # Dexie configuration
+│   ├── db-*.ts           # One data-access module per table
 │   ├── types.ts          # TypeScript types
-│   └── constants.ts      # Constants + objective templates
-├── messages/
-│   ├── fr.json           # French translations (source)
-│   ├── en.json           # English translations
-│   └── de.json           # German translations
-└── i18n/
-    ├── config.ts         # Supported locales
-    ├── date-locale.ts    # date-fns locale mapping
-    └── request.ts        # next-intl server config
+│   ├── constants.ts      # Constants
+│   ├── objective-templates.ts  # Pre-configured objective templates
+│   ├── notifications.ts  # Notifications + scheduler
+│   ├── qr-sync.ts        # QR code data transfer
+│   └── i18n.svelte.ts    # Locale store
+└── messages/
+    ├── fr.json           # French translations (source)
+    ├── en.json           # English translations
+    └── de.json           # German translations
 ```
 
 ---
