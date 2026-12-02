@@ -70,21 +70,37 @@
 }
 
 :root {
+  /* Redesign tokens */
+  --bg: #eef3f8;
+  --surface: #ffffff;
+  --ink: #14202e;
+  --muted: #5b6878;
+  --line: rgb(20 32 46 / 11%);
+  --blue: #5bcefa;
+  --pink: #f5a9b8;
+  --accent: #c2356b;
+  --accent-ink: #ffffff;
+  --tint-b: #dff3fd;
+  --tint-p: #fde6ec;
+  --chart: #1479b8;
+  --ok: #2f7d57;
+  --watch: #a8650f;
+  --alert: #b3261e;
+  --radius-block: 24px;
+  --radius-field: 14px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', sans-serif;
+  --grad-flag: linear-gradient(90deg, var(--blue), var(--pink));
+  /* Older tokens, removed in lot 6 once no page uses them */
   --page: #ebe6f5;
-  --bg: #f8f4fd;
-  --ink: #171a21;
   --ink-soft: #6b6f79;
   --ink-faint: #a6a9b2;
-  --blue: #8fc6e8;
   --blue-deep: #4e9bc7;
-  --pink: #f0aac7;
   --pink-deep: #d66a9b;
   --gold: #f3d9a8;
   --neutral-zone: #e2dfeb;
-  --ok: #6e9b6b;
-  --watch: #c98a3d;
-  --alert: #c15b4a;
-  --line: #e4e1ec;
   --glass-bg: rgb(255 255 255 / 55%);
   --glass-border: rgb(255 255 255 / 70%);
   --aurora-opacity: 0.35;
@@ -96,21 +112,30 @@
 }
 
 :root[data-theme='dark'] {
+  /* Redesign tokens */
+  --bg: #0f1620;
+  --surface: #18212e;
+  --ink: #eef3f8;
+  --muted: #93a1b3;
+  --line: rgb(238 243 248 / 13%);
+  --blue: #5bcefa;
+  --pink: #f5a9b8;
+  --accent: #f7a8c4;
+  --accent-ink: #0f1620;
+  --tint-b: #143143;
+  --tint-p: #3b1d2a;
+  --chart: #6cc4f5;
+  --ok: #7fcfa4;
+  --watch: #e0ac66;
+  --alert: #ff9a8f;
+  /* Older tokens, removed in lot 6 once no page uses them */
   --page: #100c18;
-  --bg: #1c1728;
-  --ink: #f2f1f5;
   --ink-soft: #9a9da8;
   --ink-faint: #63666f;
-  --blue: #6fb4de;
   --blue-deep: #8fcbef;
-  --pink: #e39cc0;
   --pink-deep: #f0b4d2;
   --gold: #e0c182;
   --neutral-zone: #322d3d;
-  --ok: #8bc088;
-  --watch: #e0ac66;
-  --alert: #e08a78;
-  --line: #2b2536;
   --glass-bg: rgb(255 255 255 / 6%);
   --glass-border: rgb(255 255 255 / 14%);
   --aurora-opacity: 0.18;
@@ -132,9 +157,10 @@ body {
 }
 
 body {
-  background: var(--page);
+  background: var(--bg);
   color: var(--ink);
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-body);
+  font-size: 16px;
   transition:
     background 0.3s ease,
     color 0.3s ease;
