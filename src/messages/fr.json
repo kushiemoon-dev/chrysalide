@@ -21,16 +21,23 @@
   },
   "nav": {
     "home": "Accueil",
-    "medications": "Medocs",
-    "bloodtests": "Analyses",
+    "medications": "Traitements",
+    "bloodtests": "Prises de sang",
     "more": "Plus",
     "settings": "Réglages",
     "evolution": "Évolution",
     "journal": "Journal",
     "objectives": "Objectifs",
     "appointments": "Rendez-vous",
-    "practitioners": "Praticien·nes",
-    "resources": "Ressources"
+    "practitioners": "Praticiens",
+    "resources": "Ressources",
+    "today": "Aujourd'hui",
+    "all": "Tout",
+    "group": {
+      "daily": "Quotidien",
+      "health": "Santé",
+      "path": "Parcours"
+    }
   },
   "settings": {
     "title": "Réglages",

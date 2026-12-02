@@ -21,8 +21,8 @@
   },
   "nav": {
     "home": "Home",
-    "medications": "Meds",
-    "bloodtests": "Tests",
+    "medications": "Treatments",
+    "bloodtests": "Blood tests",
     "more": "More",
     "settings": "Settings",
     "evolution": "Progress",
@@ -30,7 +30,14 @@
     "objectives": "Goals",
     "appointments": "Appointments",
     "practitioners": "Practitioners",
-    "resources": "Resources"
+    "resources": "Resources",
+    "today": "Today",
+    "all": "All",
+    "group": {
+      "daily": "Daily",
+      "health": "Health",
+      "path": "Path"
+    }
   },
   "settings": {
     "title": "Settings",

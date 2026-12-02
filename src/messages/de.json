@@ -21,7 +21,7 @@
   },
   "nav": {
     "home": "Start",
-    "medications": "Medis",
+    "medications": "Behandlungen",
     "bloodtests": "Blutwerte",
     "more": "Mehr",
     "settings": "Einstellungen",
@@ -30,7 +30,14 @@
     "objectives": "Ziele",
     "appointments": "Termine",
     "practitioners": "Behandler·innen",
-    "resources": "Ressourcen"
+    "resources": "Ressourcen",
+    "today": "Heute",
+    "all": "Alle",
+    "group": {
+      "daily": "Alltag",
+      "health": "Gesundheit",
+      "path": "Weg"
+    }
   },
   "settings": {
     "title": "Einstellungen",
