@@ -8,14 +8,26 @@
 // Bumped to force the browser to reinstall and drop the old cache: it held
 // Next.js HTML from before the SvelteKit rewrite, referencing /_next/ chunks
 // that no longer exist (blank page offline).
-const CACHE_NAME = 'chrysalide-v3'
+const CACHE_NAME = 'chrysalide-v4'
 
 // ponytail: only precache what's guaranteed to exist as a static file.
 // Inner routes are client-rendered from /200 (the SvelteKit shell), so they
 // don't need (and can't have, they 404 as static files) their own entry.
 // Precaching a URL that 404s fails the whole install, which is what left
 // new installs with no offline support and no service worker at all.
-const STATIC_ASSETS = ['/', '/200', '/manifest.json', '/icon-192.png', '/icon-512.png']
+const STATIC_ASSETS = [
+  '/',
+  '/200',
+  '/manifest.json',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/fonts/bricolage-grotesque-latin.woff2',
+  '/fonts/bricolage-grotesque-latin-ext.woff2',
+  '/fonts/atkinson-hyperlegible-400-latin.woff2',
+  '/fonts/atkinson-hyperlegible-400-latin-ext.woff2',
+  '/fonts/atkinson-hyperlegible-700-latin.woff2',
+  '/fonts/atkinson-hyperlegible-700-latin-ext.woff2',
+]
 
 // Installation - Cache static assets
 self.addEventListener('install', (event) => {
