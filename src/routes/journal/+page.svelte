@@ -196,7 +196,7 @@
         >
         {#if entry.isPrivate}<Lock size={12} />{/if}
       </div>
-      <p class="entry-preview">{preview(entry.content)}</p>
+      <p class="entry-preview">{preview(entry.content ?? '')}</p>
       {#if entry.tags.length > 0}
         <div class="entry-tags">
           {#each entry.tags.slice(0, 4) as tag (tag)}

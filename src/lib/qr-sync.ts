@@ -148,20 +148,8 @@ export async function generateExportQRData(): Promise<{
   totalChunks: number
   sessionId: string
 }> {
-  const data = await exportAllData()
-
-  // Remove large data (photos, documents) to reduce size
-  const lightData = {
-    ...data,
-    bloodTests: data.bloodTests.map((bt) => ({
-      ...bt,
-      documentPhoto: undefined, // Remove photos
-    })),
-    physicalProgress: data.physicalProgress.map((pp) => ({
-      ...pp,
-      photos: undefined, // Remove photos
-    })),
-  }
+  // Photos and documents are left out to keep the QR small
+  const lightData = await exportAllData({ includePhotos: false })
 
   const jsonString = JSON.stringify(lightData)
   const compressed = await compressData(jsonString)

@@ -38,7 +38,7 @@
     entryId = id
     originalDate = new Date(entry.date)
     date = toDateInput(originalDate)
-    content = entry.content
+    content = entry.content ?? ''
     mood = entry.mood
     energyLevel = entry.energyLevel
     sleepQuality = entry.sleepQuality

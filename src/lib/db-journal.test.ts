@@ -74,6 +74,13 @@ describe('Journal entries CRUD', () => {
     expect(byTag).toHaveLength(1)
   })
 
+  it('searchJournalEntries ne plante pas sur une entrée sans content', async () => {
+    const { content: _content, ...withoutContent } = baseEntry
+    await addJournalEntry({ ...withoutContent, mood: 4 })
+
+    expect(await searchJournalEntries('x')).toEqual([])
+  })
+
   it('updateJournalEntry met à jour les champs et updatedAt', async () => {
     const id = await addJournalEntry(baseEntry)
     await updateJournalEntry(id as number, { content: 'Modifié' })

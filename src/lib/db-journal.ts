@@ -24,7 +24,7 @@ export async function searchJournalEntries(query: string, limit = 50) {
   return db.journalEntries
     .filter(
       (entry) =>
-        fuzzySearch(entry.content, query) || entry.tags.some((tag) => fuzzySearch(tag, query))
+        fuzzySearch(entry.content ?? '', query) || entry.tags.some((tag) => fuzzySearch(tag, query))
     )
     .limit(limit)
     .toArray()

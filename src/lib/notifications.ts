@@ -41,7 +41,7 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
 /**
  * Storage keys for notification preferences
  */
-const STORAGE_KEYS = {
+export const STORAGE_KEYS = {
   notificationsEnabled: 'chrysalide_notifications_enabled',
   medicationReminders: 'chrysalide_medication_reminders',
   appointmentReminders: 'chrysalide_appointment_reminders',

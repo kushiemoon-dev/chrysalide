@@ -17,8 +17,7 @@ import type {
   Milestone,
   TreatmentChange,
   Practitioner,
-  Act,
-  ActTodo,
+  PreferenceRecord,
 } from './types'
 
 // Database definition
@@ -37,9 +36,8 @@ const db = new Dexie('ChrysalideDB') as Dexie & {
   treatmentChanges: EntityTable<TreatmentChange, 'id'>
   // v0.2.1: Practitioners directory
   practitioners: EntityTable<Practitioner, 'id'>
-  // v1.2.0: Medical procedures (notes)
-  acts: EntityTable<Act, 'id'>
-  actTodos: EntityTable<ActTodo, 'id'>
+  // v9: Key/value preferences
+  preferences: EntityTable<PreferenceRecord, 'key'>
 }
 
 // Database schema
@@ -230,5 +228,25 @@ db.version(8)
         }
       })
   })
+
+// Version 9: acts/actTodos dropped, actId index dropped, preferences table added.
+// No upgrade: the new fields (boxSize, draft, prepNotes) are not indexed.
+db.version(9).stores({
+  medications: '++id, name, type, isActive, startDate',
+  medicationLogs: '++id, medicationId, timestamp, taken, applicationZone',
+  bloodTests: '++id, date, practitionerId',
+  physicalProgress: '++id, date',
+  appointments: '++id, date, type, practitionerId, objectiveId',
+  reminders: '++id, type, enabled',
+  userProfile: '++id',
+  journalEntries: '++id, date, mood, *tags',
+  objectives: '++id, category, status, targetDate, actCategory, source',
+  milestones: '++id, objectiveId, achieved, order',
+  treatmentChanges: '++id, medicationId, date, changeType',
+  practitioners: '++id, name, specialty, lastUsed, usageCount',
+  acts: null,
+  actTodos: null,
+  preferences: 'key',
+})
 
 export { db }
