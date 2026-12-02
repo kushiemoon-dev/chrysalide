@@ -59,7 +59,8 @@
       "enabledDescription": "You will receive reminders for your medications and appointments.",
       "disable": "Disable notifications",
       "enableDescription": "Enable notifications to get reminders for your medications and appointments.",
-      "enable": "Enable notifications"
+      "enable": "Enable notifications",
+      "discreetTitle": "Gentle reminder"
     },
     "medications": {
       "title": "Medications",

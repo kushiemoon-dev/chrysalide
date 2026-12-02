@@ -1,6 +1,7 @@
 import { db } from './db-schema'
+import { endOfDay, startOfDay } from 'date-fns'
 import { fuzzySearch } from './utils'
-import type { JournalEntry } from './types'
+import type { JournalEntry, MoodLevel } from './types'
 
 // === JOURNAL ENTRIES ===
 
@@ -37,6 +38,21 @@ export async function addJournalEntry(entry: Omit<JournalEntry, 'id' | 'createdA
     createdAt: now,
     updatedAt: now,
   })
+}
+
+/**
+ * Set today's mood without touching written entries: the "quick entry" is the
+ * day's non-private entry with no content. Returns its id.
+ */
+export async function upsertQuickMood(mood: MoodLevel, day: Date = new Date()): Promise<number> {
+  const sameDay = await getJournalEntriesByDateRange(startOfDay(day), endOfDay(day))
+  const quick = sameDay.find((entry) => !entry.isPrivate && !entry.content)
+
+  if (quick?.id !== undefined) {
+    await updateJournalEntry(quick.id, { mood })
+    return quick.id
+  }
+  return (await addJournalEntry({ date: day, mood, tags: [] })) as number
 }
 
 export async function updateJournalEntry(id: number, updates: Partial<JournalEntry>) {

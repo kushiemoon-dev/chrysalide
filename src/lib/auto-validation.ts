@@ -1,5 +1,6 @@
 import { addDays, isSameDay, set, startOfDay } from 'date-fns'
 import { getMedicationReminderTimes, shouldTakeMedicationOnDate } from './notifications'
+import { isSchedulable } from './db-medications'
 import type { Medication, MedicationLog } from './types'
 
 /**
@@ -41,7 +42,7 @@ export function computeMissingAutoValidations({
   const results: PendingAutoValidation[] = []
 
   for (const med of medications) {
-    if (!med.id || !med.isActive) continue
+    if (!med.id || !med.isActive || !isSchedulable(med)) continue
 
     const medId = med.id
     const logsForMed = existingLogs.filter((log) => log.medicationId === medId)

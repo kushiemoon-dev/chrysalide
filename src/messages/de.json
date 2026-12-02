@@ -59,7 +59,8 @@
       "enabledDescription": "Du erhältst Erinnerungen für deine Medikamente und Termine.",
       "disable": "Benachrichtigungen deaktivieren",
       "enableDescription": "Aktiviere Benachrichtigungen, um Erinnerungen für Medikamente und Termine zu erhalten.",
-      "enable": "Benachrichtigungen aktivieren"
+      "enable": "Benachrichtigungen aktivieren",
+      "discreetTitle": "Kleine Erinnerung"
     },
     "medications": {
       "title": "Medikamente",

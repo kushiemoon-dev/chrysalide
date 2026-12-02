@@ -12,6 +12,7 @@ import type {
   InjectionAdministrationRoute,
   GelApplicationZone,
   PatchApplicationZone,
+  InjectionApplicationZone,
 } from './types'
 
 // === MEDICATION TYPES ===
@@ -62,6 +63,25 @@ export const PATCH_APPLICATION_ZONES: Record<PatchApplicationZone, string> = {
   thigh_right: 'Cuisse droite',
   buttock: 'Fessier',
 }
+
+// Injection sites
+export const INJECTION_APPLICATION_ZONES: Record<InjectionApplicationZone, string> = {
+  injection_thigh_left: 'Cuisse gauche',
+  injection_thigh_right: 'Cuisse droite',
+  injection_abdomen_left: 'Ventre gauche',
+  injection_abdomen_right: 'Ventre droit',
+  injection_glute_left: 'Fesse gauche',
+  injection_glute_right: 'Fesse droite',
+}
+
+export const INJECTION_APPLICATION_ZONE_ORDER: InjectionApplicationZone[] = [
+  'injection_thigh_left',
+  'injection_thigh_right',
+  'injection_abdomen_left',
+  'injection_abdomen_right',
+  'injection_glute_left',
+  'injection_glute_right',
+]
 
 export const PATCH_APPLICATION_ZONE_ORDER: PatchApplicationZone[] = [
   'thigh_left',

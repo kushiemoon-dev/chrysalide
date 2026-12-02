@@ -107,6 +107,40 @@ export async function addMedicationLog(log: Omit<MedicationLog, 'id'>) {
   return id
 }
 
+/** Delete a log and give back the unit it consumed (tracked stock only). */
+export async function undoMedicationLog(logId: number): Promise<void> {
+  const log = await db.medicationLogs.get(logId)
+  if (!log) return
+  await db.medicationLogs.delete(logId)
+  if (!log.taken) return
+
+  const medication = await db.medications.get(log.medicationId)
+  if (medication?.stock === undefined) return
+  await db.medications.update(log.medicationId, {
+    stock: medication.stock + 1,
+    updatedAt: new Date(),
+  })
+}
+
+/** Add one box to the stock. The box size is remembered for next time. */
+export async function restockMedication(id: number, boxSize?: number): Promise<void> {
+  const medication = await db.medications.get(id)
+  if (!medication) throw new Error(`Medication ${id} not found`)
+  const size = boxSize ?? medication.boxSize
+  if (!size || size <= 0) throw new Error('Box size is required to restock')
+
+  await db.medications.update(id, {
+    stock: (medication.stock ?? 0) + size,
+    boxSize: size,
+    updatedAt: new Date(),
+  })
+}
+
+/** Drafts have no reminders and no auto-validation. */
+export function isSchedulable(med: Medication): boolean {
+  return !med.draft
+}
+
 export async function updateMedicationLog(id: number, updates: Partial<MedicationLog>) {
   return db.medicationLogs.update(id, updates)
 }

@@ -59,7 +59,8 @@
       "enabledDescription": "Vous recevrez des rappels pour vos médicaments et rendez-vous.",
       "disable": "Désactiver les notifications",
       "enableDescription": "Activez les notifications pour recevoir des rappels pour vos médicaments et rendez-vous.",
-      "enable": "Activer les notifications"
+      "enable": "Activer les notifications",
+      "discreetTitle": "Petit rappel"
     },
     "medications": {
       "title": "Médicaments",

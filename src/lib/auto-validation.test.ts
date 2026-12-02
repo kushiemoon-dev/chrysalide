@@ -225,4 +225,16 @@ describe('computeMissingAutoValidations', () => {
     expect(result).toHaveLength(4) // 5, 6, 7, 8 janvier seulement, pas depuis le 1er
     expect(result.map((r) => r.timestamp.getDate())).toEqual([5, 6, 7, 8])
   })
+
+  it('ignore un médicament brouillon', () => {
+    const med = makeMedication({ startDate: new Date('2024-01-01'), draft: true })
+    const result = computeMissingAutoValidations({
+      medications: [med],
+      existingLogs: [],
+      now: new Date('2024-01-05T12:00:00'),
+      enabled: true,
+      since: med.startDate,
+    })
+    expect(result).toEqual([])
+  })
 })

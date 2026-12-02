@@ -7,6 +7,7 @@ import {
   getJournalEntriesByDateRange,
   getJournalEntriesByTag,
   searchJournalEntries,
+  upsertQuickMood,
   addJournalEntry,
   updateJournalEntry,
   deleteJournalEntry,
@@ -114,5 +115,52 @@ describe('getJournalStats', () => {
 
     const stats = await getJournalStats(30)
     expect(stats.averageMood).toBeNull()
+  })
+})
+
+describe('upsertQuickMood', () => {
+  it('met à jour la même entrée rapide le même jour', async () => {
+    const first = await upsertQuickMood(3)
+    const second = await upsertQuickMood(5)
+
+    expect(second).toBe(first)
+    const entries = await getJournalEntries()
+    expect(entries).toHaveLength(1)
+    expect(entries[0]!.mood).toBe(5)
+  })
+
+  it('laisse intacte une entrée écrite du jour et crée une entrée rapide à part', async () => {
+    const writtenId = (await addJournalEntry({ ...baseEntry, content: 'texte', mood: 2 })) as number
+
+    const quickId = await upsertQuickMood(5)
+
+    expect(quickId).not.toBe(writtenId)
+    const written = await getJournalEntry(writtenId)
+    expect(written).toMatchObject({ content: 'texte', mood: 2 })
+    expect((await getJournalEntry(quickId))!.mood).toBe(5)
+  })
+
+  it('ne prend jamais une entrée privée comme entrée rapide', async () => {
+    const privateId = (await addJournalEntry({
+      ...baseEntry,
+      content: '',
+      mood: 1,
+      isPrivate: true,
+    })) as number
+
+    const quickId = await upsertQuickMood(4)
+
+    expect(quickId).not.toBe(privateId)
+    expect((await getJournalEntry(privateId))!.mood).toBe(1)
+  })
+
+  it("ignore les entrées d'un autre jour", async () => {
+    const yesterday = new Date()
+    yesterday.setDate(yesterday.getDate() - 1)
+    await upsertQuickMood(2, yesterday)
+
+    await upsertQuickMood(4)
+
+    expect(await getJournalEntries()).toHaveLength(2)
   })
 })

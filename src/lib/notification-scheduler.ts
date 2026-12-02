@@ -5,7 +5,7 @@
  * @version 1.0.0
  */
 
-import { db } from './db'
+import { db, getPreference, isSchedulable } from './db'
 import { i18n } from './i18n.svelte'
 import type { Medication } from './types'
 
@@ -64,7 +64,7 @@ export async function getTodayReminders(): Promise<ScheduledReminder[]> {
   const reminders: ScheduledReminder[] = []
 
   for (const med of medications) {
-    if (!med.isActive) continue
+    if (!med.isActive || !isSchedulable(med)) continue
 
     // Get reminder times for this medication
     const times = getMedicationReminderTimes(med)
@@ -116,6 +116,14 @@ export function getMedicationReminderTimes(medication: Medication): string[] {
 }
 
 /**
+ * Notification title: the medication name, or a neutral line in discreet mode
+ * so nothing sensitive shows on a lock screen.
+ */
+export function getReminderTitle(medicationName: string, discreet: boolean): string {
+  return discreet ? i18n.t('settings.notifications.discreetTitle') : `💊 ${medicationName}`
+}
+
+/**
  * Notification body for a dose reminder, translated instead of a hardcoded
  * English string.
  */
@@ -143,11 +151,12 @@ export async function checkReminders(): Promise<void> {
   const now = Date.now()
   const reminders = await getTodayReminders()
   const shownIds = getShownReminderIds()
+  const discreet = await getPreference('discreetReminders')
 
   for (const reminder of reminders) {
     if (!shouldShowReminder(reminder, shownIds, now)) continue
 
-    await showReminder(reminder)
+    await showReminder(reminder, discreet)
     markReminderShown(reminder.id)
   }
 
@@ -158,7 +167,8 @@ export async function checkReminders(): Promise<void> {
 /**
  * Show a reminder notification
  */
-async function showReminder(reminder: ScheduledReminder): Promise<void> {
+async function showReminder(reminder: ScheduledReminder, discreet: boolean): Promise<void> {
+  const title = getReminderTitle(reminder.medicationName, discreet)
   const sw = await getServiceWorker()
 
   if (sw) {
@@ -166,7 +176,7 @@ async function showReminder(reminder: ScheduledReminder): Promise<void> {
     sw.active?.postMessage({
       type: 'SHOW_NOTIFICATION',
       payload: {
-        title: `💊 ${reminder.medicationName}`,
+        title,
         body: getReminderNotificationBody(reminder.scheduledTime),
         tag: `medication-${reminder.id}`,
         data: {
@@ -178,7 +188,7 @@ async function showReminder(reminder: ScheduledReminder): Promise<void> {
   } else {
     // Fallback to regular notification
     if ('Notification' in window && Notification.permission === 'granted') {
-      new Notification(`💊 ${reminder.medicationName}`, {
+      new Notification(title, {
         body: getReminderNotificationBody(reminder.scheduledTime),
         icon: '/icon-192.png',
         tag: `medication-${reminder.id}`,
