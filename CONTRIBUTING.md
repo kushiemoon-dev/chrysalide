@@ -4,8 +4,8 @@ Thanks for your interest in contributing! This guide will get you set up and run
 
 ## Prerequisites
 
-- **Node.js** >= 20
-- **pnpm** >= 10
+- **Node.js** >= 22
+- **pnpm** 11 (pinned in `packageManager`)
 
 ## Installation
 
@@ -17,26 +17,27 @@ pnpm install
 
 ## Available Scripts
 
-| Command              | Description                 |
-| -------------------- | --------------------------- |
-| `pnpm dev`           | Dev server (port 3000)      |
-| `pnpm build`         | Production build            |
-| `pnpm lint`          | ESLint                      |
-| `pnpm typecheck`     | TypeScript type checking    |
-| `pnpm test`          | Unit tests (watch mode)     |
-| `pnpm test:run`      | Unit tests (single run, CI) |
-| `pnpm test:coverage` | Tests + coverage report     |
-| `pnpm test:e2e`      | Playwright E2E tests        |
-| `pnpm format`        | Format all code             |
-| `pnpm format:check`  | Check formatting            |
+| Command                  | Description                                 |
+| ------------------------ | ------------------------------------------- |
+| `pnpm dev`               | Dev server (http://localhost:5173)          |
+| `pnpm build`             | Static production build                     |
+| `pnpm lint`              | ESLint                                      |
+| `pnpm check`             | svelte-check (types and Svelte diagnostics) |
+| `pnpm check:locale-keys` | Fails if FR/EN/DE message files drift       |
+| `pnpm test`              | Unit tests (watch mode)                     |
+| `pnpm test:run`          | Unit tests (single run, CI)                 |
+| `pnpm test:coverage`     | Tests + coverage report                     |
+| `pnpm test:e2e`          | Playwright E2E tests                        |
+| `pnpm format`            | Format all code                             |
+| `pnpm format:check`      | Check formatting                            |
 
 ## Development Workflow
 
 ### 1. Create a branch
 
 ```bash
-git checkout dev
-git pull origin dev
+git checkout main
+git pull origin main
 git checkout -b feat/my-feature
 ```
 
@@ -70,20 +71,19 @@ Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`
 
 ### 5. Pull Request
 
-- Base branch: `dev`
+- Base branch: `main`
 - Describe changes and test plan
-- CI (GitHub Actions) runs: lint, typecheck, test, build
+- CI (GitHub Actions) runs: lint, locale keys check, svelte-check, unit tests, build, E2E
 
 ## Project Structure
 
 ```
 src/
-  app/          # Next.js App Router pages
-  components/   # React components by feature
-    ui/         # shadcn/ui (do not edit manually)
-    layout/     # Navigation, header
-    ...         # One folder per domain
-  lib/          # Business logic, DB, utilities
+  routes/       # SvelteKit pages (one folder per module)
+  lib/
+    components/ # Svelte components, one folder per module, plus ui/ primitives
+    db-*.ts     # Data access, one module per Dexie table
+  messages/     # fr.json, en.json, de.json
 e2e/            # Playwright E2E tests
 ```
 
@@ -101,13 +101,18 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for details.
 
 - Unit tests in `src/lib/*.test.ts` (Vitest + jsdom)
 - E2E tests in `e2e/*.spec.ts` (Playwright)
-- For React 19 controlled inputs, use `pressSequentially()` instead of `fill()` in Playwright
+- Component tests use Testing Library for Svelte; IndexedDB is faked with `fake-indexeddb`
+
+### Translations
+
+- Add every new string to `src/messages/fr.json` (source), `en.json` and `de.json`
+- `pnpm check:locale-keys` runs in CI and fails on missing keys
 
 ### Database
 
 - Dexie.js (IndexedDB), no backend
 - All data stays on the user's device
-- Versioned schema in `src/lib/db.ts`
+- Versioned schema in `src/lib/db-schema.ts`: add a new `db.version(n)` with an upgrader, never edit an existing version
 
 ## Sensitive Data
 
