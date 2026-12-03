@@ -1,8 +1,54 @@
 import { db } from './db-schema'
-import type { Objective, ObjectiveStatus } from './types'
+import { setPreference } from './db-preferences'
+import type {
+  BloodTest,
+  Objective,
+  ObjectiveStatus,
+  PhysicalProgress,
+  PreferenceRecord,
+  LegacyAct,
+  LegacyActTodo,
+} from './types'
+
+export interface ExportOptions {
+  includePhotos?: boolean
+}
+
+type BackupBody = Omit<Awaited<ReturnType<typeof readTables>>, 'preferences'>
+
+export interface ExportData extends BackupBody {
+  preferences: PreferenceRecord[]
+  /** Only present in backups made before v6 */
+  acts?: LegacyAct[]
+  actTodos?: LegacyActTodo[]
+  exportedAt: string
+  version: number
+}
+
+/** A backup file: `preferences` is missing before v6 */
+export type ImportableData = Omit<ExportData, 'preferences'> & { preferences?: PreferenceRecord[] }
+
+const withoutPhotos = {
+  bloodTest: (bt: BloodTest): BloodTest => ({ ...bt, documentPhoto: undefined }),
+  progress: (pp: PhysicalProgress): PhysicalProgress => ({ ...pp, photos: [] }),
+}
 
 // Export/Import for backup
-export async function exportAllData() {
+export async function exportAllData(options: ExportOptions = {}): Promise<ExportData> {
+  const { includePhotos = true } = options
+  const tables = await readTables()
+  return {
+    ...tables,
+    bloodTests: includePhotos ? tables.bloodTests : tables.bloodTests.map(withoutPhotos.bloodTest),
+    physicalProgress: includePhotos
+      ? tables.physicalProgress
+      : tables.physicalProgress.map(withoutPhotos.progress),
+    exportedAt: new Date().toISOString(),
+    version: 6,
+  }
+}
+
+async function readTables() {
   return {
     medications: await db.medications.toArray(),
     medicationLogs: await db.medicationLogs.toArray(),
@@ -18,11 +64,8 @@ export async function exportAllData() {
     treatmentChanges: await db.treatmentChanges.toArray(),
     // v0.2.1+ tables
     practitioners: await db.practitioners.toArray(),
-    // v1.2.0+ tables
-    acts: await db.acts.toArray(),
-    actTodos: await db.actTodos.toArray(),
-    exportedAt: new Date().toISOString(),
-    version: 5,
+    // v9 table
+    preferences: await db.preferences.toArray(),
   }
 }
 
@@ -38,7 +81,40 @@ function deserializeDates<T>(records: T[], dateFields: (keyof T)[]): T[] {
   })
 }
 
-export async function importAllData(data: Awaited<ReturnType<typeof exportAllData>>) {
+const BACKUP_TABLES = [
+  'medications',
+  'medicationLogs',
+  'bloodTests',
+  'physicalProgress',
+  'appointments',
+  'reminders',
+  'userProfile',
+  'journalEntries',
+  'objectives',
+  'milestones',
+  'treatmentChanges',
+  'practitioners',
+  'preferences',
+  'acts',
+  'actTodos',
+]
+
+/** A backup is a plain object with a numeric version, and lists wherever it has tables. */
+function assertIsBackup(data: unknown): asserts data is ImportableData {
+  const record = data as Record<string, unknown> | null
+  if (!record || typeof record !== 'object' || Array.isArray(record)) {
+    throw new Error('Not a backup file')
+  }
+  if (typeof record.version !== 'number') throw new Error('Not a backup file: no version')
+  for (const table of BACKUP_TABLES) {
+    if (record[table] !== undefined && !Array.isArray(record[table])) {
+      throw new Error(`Not a backup file: ${table} is not a list`)
+    }
+  }
+}
+
+export async function importAllData(data: ImportableData) {
+  assertIsBackup(data)
   await db.transaction(
     'rw',
     [
@@ -54,8 +130,7 @@ export async function importAllData(data: Awaited<ReturnType<typeof exportAllDat
       db.milestones,
       db.treatmentChanges,
       db.practitioners,
-      db.acts,
-      db.actTodos,
+      db.preferences,
     ],
     async () => {
       // Clear existing data
@@ -71,8 +146,7 @@ export async function importAllData(data: Awaited<ReturnType<typeof exportAllDat
       await db.milestones.clear()
       await db.treatmentChanges.clear()
       await db.practitioners.clear()
-      await db.acts.clear()
-      await db.actTodos.clear()
+      await db.preferences.clear()
 
       // Import data with date deserialization
       // JSON.stringify converts Date objects to ISO strings; we must convert them back
@@ -124,14 +198,11 @@ export async function importAllData(data: Awaited<ReturnType<typeof exportAllDat
         await db.practitioners.bulkAdd(
           deserializeDates(data.practitioners, ['lastUsed', 'createdAt'])
         )
-      // v1.2.0+ tables
-      if (data.acts?.length)
-        await db.acts.bulkAdd(deserializeDates(data.acts, ['createdAt', 'updatedAt']))
-      if (data.actTodos?.length)
-        await db.actTodos.bulkAdd(deserializeDates(data.actTodos, ['createdAt']))
+      // v9 table
+      if (data.preferences?.length) await db.preferences.bulkAdd(data.preferences)
 
-      // Backward compat: if the backup contains `acts` without source='act',
-      // fold them into objectives (case of a v7 backup imported on a v8 client)
+      // Backward compat: backups made before v6 carry `acts`; fold them into
+      // objectives (no `acts` table exists any more)
       if (data.acts?.length) {
         const STATUS_MAP: Record<string, string> = {
           planning: 'not_started',
@@ -163,4 +234,9 @@ export async function importAllData(data: Awaited<ReturnType<typeof exportAllDat
       }
     }
   )
+}
+
+/** Remember when the last backup was made (file export or QR shown). */
+export async function markBackupDone(now: Date = new Date()): Promise<void> {
+  await setPreference('lastBackupAt', now.toISOString())
 }

@@ -1,57 +1,38 @@
 {
-  "metadata": {
-    "description": "Personal medical tracking for trans people"
-  },
   "common": {
-    "save": "Save",
     "cancel": "Cancel",
     "delete": "Delete",
-    "loading": "Loading...",
-    "more": "More",
-    "export": "Export",
-    "import": "Import",
-    "exporting": "Exporting...",
-    "importing": "Importing...",
-    "version": "Version",
     "back": "Back",
-    "confirm": "Confirm",
     "close": "Close",
-    "edit": "Edit",
     "saving": "Saving..."
   },
   "nav": {
-    "home": "Home",
-    "medications": "Meds",
-    "bloodtests": "Tests",
-    "more": "More",
+    "medications": "Treatments",
+    "bloodtests": "Blood tests",
     "settings": "Settings",
-    "evolution": "Progress",
     "journal": "Journal",
     "objectives": "Goals",
     "appointments": "Appointments",
     "practitioners": "Practitioners",
-    "resources": "Resources"
+    "resources": "Resources",
+    "today": "Today",
+    "all": "All",
+    "group": {
+      "daily": "Daily",
+      "health": "Health",
+      "path": "Path"
+    },
+    "label": "Main navigation",
+    "progress": "Progress"
   },
   "settings": {
-    "title": "Settings",
-    "subtitle": "Configuration and backup",
-    "appearance": "Appearance",
-    "language": "Language",
-    "backup": {
-      "title": "Data backup",
-      "description": "All your data is stored locally on this device. Export regular backups to avoid losing anything."
-    },
     "qrSync": {
-      "title": "QR Sync",
-      "description": "Transfer your data between devices by scanning QR codes. No internet connection needed."
+      "title": "QR Sync"
     },
     "appointments": {
-      "title": "Appointments",
-      "upcoming": "{count} upcoming",
-      "manage": "Manage your medical appointments"
+      "title": "Appointments"
     },
     "notifications": {
-      "title": "Notifications",
       "notSupported": "Notifications are not supported in this browser.",
       "blocked": "Blocked",
       "blockedDescription": "Notifications have been blocked. Change your browser settings to enable them.",
@@ -59,34 +40,16 @@
       "enabledDescription": "You will receive reminders for your medications and appointments.",
       "disable": "Disable notifications",
       "enableDescription": "Enable notifications to get reminders for your medications and appointments.",
-      "enable": "Enable notifications"
+      "enable": "Enable notifications",
+      "discreetTitle": "Gentle reminder"
     },
     "medications": {
-      "title": "Medications",
       "autoValidation": "Auto-validation",
       "autoValidationDescription": "Automatically mark doses as taken at the scheduled time"
-    },
-    "modules": {
-      "title": "Modules",
-      "evolution": "Progress module",
-      "evolutionDescription": "Physical tracking and photos",
-      "costTracking": "Cost tracking",
-      "costTrackingDescription": "Show out-of-pocket costs on appointments"
-    },
-    "about": {
-      "title": "About",
-      "description": "Chrysalide is a personal medical tracking app for trans people. All your data stays on your device, no servers, maximum privacy."
-    },
-    "dangerZone": {
-      "title": "Danger zone",
-      "description": "Delete all app data. This action is irreversible.",
-      "deleteAll": "Delete all data",
-      "confirmDelete": "Are you sure you want to delete all your data? This action is irreversible."
     },
     "importError": "Error importing file"
   },
   "medications": {
-    "siteRotation": "Site rotation",
     "types": {
       "estrogen": "Estrogen",
       "antiandrogen": "Anti-androgen",
@@ -144,57 +107,6 @@
       "1x/12semaines": "Every 12 weeks",
       "1x/jour (soir)": "1x/day (evening)"
     },
-    "calendar": {
-      "title": "Dose calendar",
-      "subtitle": "History of your doses",
-      "taken": "taken",
-      "noMeds": "No medications configured",
-      "noDoses": "No doses scheduled for this day",
-      "stats": "Statistics",
-      "daysWithDoses": "Days with doses",
-      "totalDoses": "Total doses",
-      "daysSinceStart": "days since start",
-      "validateMonth": "Confirm entire month",
-      "validating": "Validating...",
-      "validateConfirm": "Validate all doses for {month}?\n\nThis will automatically mark all scheduled doses as taken.",
-      "validateSuccess": "Month validated successfully!\n{count} doses added/updated.",
-      "validateError": "Error validating the month",
-      "validateHelp": "Marks all scheduled doses as taken"
-    },
-    "history": {
-      "title": "Treatment history",
-      "subtitle": "All changes to your medications",
-      "totalChanges": "Total changes",
-      "thisMonth": "This month",
-      "trackedMeds": "Tracked medications",
-      "mostCommon": "Most common type",
-      "filters": "Filters",
-      "allTypes": "All types",
-      "allMeds": "All medications",
-      "medicationFilterPlaceholder": "Medication",
-      "start": "Start",
-      "end": "End",
-      "lastMonth": "Last month",
-      "threeMonths": "3 months",
-      "sixMonths": "6 months",
-      "oneYear": "1 year",
-      "noChanges": "No changes found",
-      "noChangesEmpty": "Your treatment history will appear here when you modify your medications.",
-      "noChangesFiltered": "Try adjusting the filters to see more results.",
-      "change": "change",
-      "changes": "changes",
-      "found": "found",
-      "foundPlural": "found",
-      "noTreatments": "No treatments to display."
-    },
-    "timeline": {
-      "title": "Treatment history",
-      "empty": "No changes recorded yet.",
-      "emptyShort": "No history",
-      "emptyDesc": "Your medication changes will appear here.",
-      "moreChanges": "+{count} more changes",
-      "more": "+{count} more"
-    },
     "stockUnits": {
       "comprimés": "tablets",
       "tubes": "tubes",
@@ -226,149 +138,37 @@
       "notesPlaceholder": "Personal notes, observed side effects, etc."
     },
     "new": {
-      "title": "New medication",
-      "commonTitle": "Common medications",
       "commonPlaceholder": "Select a medication...",
-      "generalInfo": "General information",
       "namePlaceholder": "E.g. Estradiol",
-      "schedulingTitle": "Dosing schedule",
       "advancedMode": "Advanced mode",
       "advancedModeDescription": "Set precise times for each dose",
       "advancedModeHint": "Add a time for each daily dose:",
-      "addTime": "Add a time",
-      "stockTitle": "Stock management (optional)"
-    },
-    "edit": {
-      "title": "Edit medication",
-      "statusActive": "Active",
-      "statusStopped": "Stopped"
+      "addTime": "Add a time"
     },
     "detail": {
-      "startDate": "Start date",
-      "endDate": "End date",
-      "lowStockAlert": "Alert when below",
       "deleteConfirm": "Delete this medication?",
-      "deleteLogConfirm": "Delete this dose?",
-      "activeBadge": "Active",
-      "lowStockBadge": "Low stock",
-      "frequencyTitle": "Frequency",
-      "scheduledTimesLabel": "Scheduled times:",
-      "periodTitle": "Period",
-      "durationLabel": "Duration",
-      "daysSuffix": "days",
-      "stockTitle": "Stock",
-      "currentStockLabel": "Current stock",
-      "notesTitle": "Notes",
-      "gelZonesRecentTitle": "Recent application zones",
-      "recentDosesTitle": "Recent doses"
+      "deleteLogConfirm": "Delete this dose?"
     },
     "list": {
-      "loading": "Loading...",
-      "title": "Medications",
-      "add": "Add",
-      "active": "active",
-      "activePlural": "active",
-      "medicationWord": "medication",
-      "medicationWordPlural": "medications",
-      "inactive": "inactive",
-      "inactivePlural": "inactive",
-      "inactiveBadge": "Inactive",
-      "noMedications": "No medications",
-      "emptyDesc": "Add your HRT medications to start tracking",
-      "emptyCta": "Add a medication",
-      "ganttTitle": "Timeline view",
-      "stockLabel": "Stock",
-      "stockLow": "Low stock!",
-      "nextDose": "Next dose:",
-      "catchUp": "Catch up",
-      "sincePrefix": "since",
-      "taken": "Taken",
-      "apply": "Apply",
-      "take": "Take",
-      "addPastDoseTitle": "Add a dose",
-      "addPastDoseButton": "Add a past dose",
-      "notePlaceholder": "Notes, effects...",
       "autoValidated": "Automatically validated",
-      "reminderBody": "Time for your {time} dose",
-      "gelZoneDialogTitle": "Application zone",
-      "gelZoneDialogDesc": "Select the application zone for",
-      "noteLabel": "Note (optional)",
-      "cancel": "Cancel",
-      "save": "Save",
-      "pastDoseDesc": "Record a dose of",
-      "dateLabel": "Date",
-      "timeLabel": "Time",
-      "detailsLabel": "Details"
+      "reminderBody": "Time for your {time} dose"
+    },
+    "injectionZones": {
+      "injection_thigh_left": "Left thigh",
+      "injection_thigh_right": "Right thigh",
+      "injection_abdomen_left": "Left belly",
+      "injection_abdomen_right": "Right belly",
+      "injection_glute_left": "Left buttock",
+      "injection_glute_right": "Right buttock"
+    },
+    "edit": {
+      "statusActive": "Active",
+      "statusStopped": "Stopped"
     }
   },
   "bloodtests": {
-    "title": "Tests",
-    "add": "Add",
-    "loading": "Loading...",
-    "hormonesFem": "Hormones (feminizing HRT)",
-    "hormonesMas": "Hormones (masculinizing HRT)",
-    "hormoneTracking": "Hormone tracking",
-    "thsFem": "Feminizing HRT",
-    "thsMas": "Masculinizing HRT",
-    "addForChart": "Add at least one test to see the trend",
-    "lastAnalysis": "Latest test",
-    "target": "target",
-    "othersSuffix": "more",
-    "confirmDelete": "Delete this test?",
-    "notEnoughForChart": "Not enough data to display a chart",
-    "list": {
-      "subtitle": "Track your blood test results",
-      "safetyMarkers": "Safety markers",
-      "empty": "No tests",
-      "emptyDesc": "Add your blood test results to track your hormone progress",
-      "addOne": "Add a test",
-      "recorded": "test recorded",
-      "recordedPlural": "tests recorded",
-      "chartsTab": "Charts",
-      "historyTab": "History",
-      "detailsLabel": "Details"
-    },
-    "groups": {
-      "hormones": "Hormones",
-      "blood": "Blood health",
-      "organs": "Liver & kidneys"
-    },
     "new": {
-      "title": "New test",
-      "subtitle": "Add the results of a blood test",
-      "generalInfo": "General information",
-      "dateLabel": "Test date",
-      "labLabel": "Lab",
-      "labOptional": "Optional",
-      "notesTitle": "Notes",
-      "notesPlaceholder": "Observations, context of the test...",
-      "cancel": "Cancel",
-      "saving": "Saving...",
-      "save": "Save",
-      "noResultAlert": "Please enter at least one result",
-      "sourcePrefix": "Source:"
-    },
-    "edit": {
-      "title": "Edit test",
-      "subtitle": "Update the test information",
-      "saving": "Saving...",
-      "save": "Save changes"
-    },
-    "detail": {
-      "loading": "Loading...",
-      "notFound": "Test not found",
-      "deleteConfirm": "Delete this test?",
-      "labTitle": "Lab",
-      "resultsTitle": "Results",
-      "notesTitle": "Notes",
-      "statusNormal": "Normal",
-      "statusLow": "Low",
-      "statusHigh": "High",
-      "hormonesLabel": "Hormones",
-      "targetLabel": "Target",
-      "markerSingular": "marker recorded",
-      "markerPlural": "markers recorded",
-      "inTargetRange": "in target range"
+      "labOptional": "Optional"
     },
     "markers": {
       "estradiol": "Estradiol (E2)",
@@ -385,115 +185,15 @@
       "potassium": "Potassium",
       "dheas": "DHEA-S",
       "progesterone": "Progesterone"
-    },
-    "descriptions": {
-      "estradiol": "Primary feminizing hormone",
-      "testosterone": "Primary masculinizing hormone",
-      "lh": "Luteinizing hormone",
-      "fsh": "Follicle-stimulating hormone",
-      "prolactin": "Monitor with cyproterone",
-      "shbg": "Sex hormone-binding globulin",
-      "hematocrit": "Monitor with testosterone",
-      "hemoglobin": "Blood health",
-      "alt": "Liver function",
-      "ast": "Liver function",
-      "creatinine": "Kidney function",
-      "potassium": "Important with spironolactone",
-      "dheas": "Adrenal hormone precursor",
-      "progesterone": "Progestogen hormone"
     }
   },
   "dashboard": {
-    "welcome": "Welcome to your space",
-    "subtitle": "Private and caring medical tracking",
-    "todayDoses": "Today's doses",
-    "activeMeds": "Active medications",
-    "todayMeds": "Today's medications",
-    "viewAll": "View all",
-    "noMeds": "No medications configured",
-    "addMed": "Add a medication",
-    "upcomingAppts": "Upcoming appointments",
     "noAppts": "No upcoming appointments",
-    "addAppt": "Add an appointment",
-    "newMed": "New medication",
-    "newTest": "New test",
-    "greeting": "Hello",
-    "targetRange": "Target range",
-    "targetRangeSourceMasculinizing": "per Callen-Lorde",
-    "nextDose": "Next dose",
-    "thisWeek": "This week",
-    "stockEstimate": "Estimated to run out in {days} days",
-    "mood": "Mood:",
-    "recap": {
-      "title": "Summary",
-      "loading": "Loading summary...",
-      "transitionMonths": "months of transition",
-      "transitionDays": "days of transition",
-      "since": "Since",
-      "streak": "Dose streak",
-      "toStart": "To start",
-      "day": "day",
-      "days": "days",
-      "lastLevels": "Latest levels",
-      "objectives": "Goals",
-      "inProgress": "in progress",
-      "completed": "completed",
-      "encouragement": "Keep it up, you've got this! 💪"
-    }
+    "addAppt": "Add an appointment"
   },
   "journal": {
-    "title": "Journal",
-    "subtitle": "Your personal space",
-    "newEntry": "New entry",
-    "searchPlaceholder": "Search journal...",
-    "entries30d": "entries (30d)",
-    "avgMood": "avg. mood",
-    "perWeek": "/week",
-    "tagsUsed": "tags used",
-    "all": "All",
-    "noResults": "No results",
-    "noEntries": "No entries",
-    "tryOtherSearch": "Try a different search",
-    "noEntriesWithTag": "No entries with this tag",
-    "startWriting": "Start writing in your journal",
-    "result": "result",
-    "results": "results",
     "new": {
-      "title": "New entry",
-      "subtitle": "Express yourself freely",
-      "dateLabel": "Entry date",
-      "contentLabel": "What's on your mind?",
-      "contentPlaceholder": "Write here... your thoughts, feelings, what happened today...",
-      "howFeeling": "How are you feeling?",
-      "generalMood": "General mood",
-      "energyLevel": "Energy level",
-      "sleepQuality": "Sleep quality",
-      "tags": "Tags",
-      "addTags": "Add tags...",
-      "privateEntry": "Private entry",
-      "excludeExport": "Excluded from exports",
-      "saving": "Saving...",
-      "save": "Save"
-    },
-    "edit": {
-      "title": "Edit entry",
-      "subtitle": "Update your entry",
-      "content": "Content",
-      "placeholder": "Write here..."
-    },
-    "detail": {
-      "notFound": "Entry not found",
-      "notFoundDesc": "This entry doesn't exist or has been deleted.",
-      "backToJournal": "Back to journal",
-      "confirmDelete": "Delete this entry?",
-      "confirmDeleteDesc": "This action is irreversible. The entry will be permanently deleted.",
-      "deleting": "Deleting...",
-      "mood": "Mood",
-      "energy": "Energy",
-      "sleep": "Sleep",
-      "tags": "Tags",
-      "createdAt": "Created on",
-      "modifiedAt": "Modified on"
+      "addTags": "Add tags..."
     },
     "moods": {
       "1": "Very bad",
@@ -551,61 +251,14 @@
       "addOption": "Add \"{value}\"",
       "emptyResults": "No practitioner found"
     },
-    "title": "Practitioners",
     "add": "Add",
-    "addPractitioner": "Add a practitioner",
-    "registered": "practitioner registered",
-    "registeredPlural": "practitioners registered",
-    "countRDV": "{count} appt",
-    "siteWeb": "Website",
-    "email": "Email",
     "list": {
-      "filterByType": "Filter by type",
-      "allTypes": "All types",
-      "empty": "No practitioners",
-      "emptyDesc": "Add your practitioners to find them easily",
-      "emptyOfType": "No practitioners of this type"
-    },
-    "deleteDialog": {
-      "title": "Delete this practitioner?",
-      "description": "{name} will be removed from your directory. This action is irreversible.",
-      "cancel": "Cancel",
-      "confirm": "Delete"
-    },
-    "editPage": {
-      "title": "Edit practitioner",
-      "saving": "Saving...",
-      "save": "Save",
-      "cancel": "Cancel"
-    },
-    "edit": {
-      "title": "Edit practitioner",
-      "basicInfo": "Basic information",
-      "fullName": "Full name *",
-      "namePlaceholder": "Dr. First Last",
-      "specialty": "Specialty",
-      "transFriendly": "Trans-friendly",
-      "transFriendlyDesc": "This practitioner is known for supporting trans people",
-      "contact": "Contact",
-      "address": "Address",
-      "addressPlaceholder": "123 Health Street, City",
-      "phone": "Phone",
-      "phonePlaceholder": "+1 234 567 8900",
-      "email": "Email",
-      "emailPlaceholder": "contact@practitioner.com",
-      "website": "Website",
-      "websitePlaceholder": "www.practitioner.com or https://...",
-      "notes": "Notes",
-      "notesPlaceholder": "Personal notes about this practitioner..."
+      "allTypes": "All types"
     },
     "new": {
-      "title": "New practitioner",
-      "subtitle": "Add a practitioner to your directory",
-      "basicInfo": "Basic information",
       "fullName": "Full name *",
       "namePlaceholder": "Dr. First Last",
       "specialty": "Specialty",
-      "contact": "Contact",
       "address": "Address",
       "addressPlaceholder": "123 Health Street, City",
       "phone": "Phone",
@@ -613,31 +266,11 @@
       "email": "Email",
       "emailPlaceholder": "contact@practitioner.com",
       "website": "Website",
-      "websitePlaceholder": "www.practitioner.com or https://...",
-      "notes": "Notes",
-      "notesPlaceholder": "Personal notes about this practitioner...",
-      "transFriendly": "Trans-friendly",
-      "transFriendlyDesc": "This practitioner is known for supporting trans people",
-      "saving": "Saving...",
-      "save": "Save"
+      "websitePlaceholder": "www.practitioner.com or https://..."
     }
   },
   "objectives": {
-    "list": {
-      "allStatuses": "All statuses",
-      "allCategories": "All categories",
-      "empty": "No goals",
-      "noResults": "No results",
-      "emptyDescription": "Start by creating your first transition goal."
-    },
-    "title": "My Goals",
-    "subtitle": "Track your transition goals",
     "new": "New",
-    "globalProgress": "Overall progress",
-    "steps": "steps",
-    "objective": "goal",
-    "objectives": "goals",
-    "inProgress": "in progress",
     "newObjective": {
       "title": "New goal",
       "subtitle": "Define a goal for your transition",
@@ -658,15 +291,7 @@
       "method_change": "Method changed",
       "frequency_change": "Frequency changed"
     },
-    "prescribedByPrefix": "Prescribed by",
     "detail": {
-      "notFound": "Goal not found",
-      "notFoundDesc": "This goal doesn't exist or has been deleted.",
-      "backToObjectives": "Back to goals",
-      "deleteTitle": "Delete this goal?",
-      "deleteDesc": "This will delete the goal and all its steps. This action is irreversible.",
-      "deleting": "Deleting...",
-      "progression": "Progress",
       "status": "Status",
       "statuses": {
         "not_started": "Not started",
@@ -675,28 +300,11 @@
         "paused": "Paused",
         "cancelled": "Cancelled"
       },
-      "target": "Target",
-      "completedOn": "Completed on",
-      "createdOn": "Created on",
-      "milestonesTitle": "Steps",
-      "noMilestones": "No steps defined",
-      "addMilestone": "Add a step...",
-      "celebrationCompleted": "Goal reached!",
-      "celebrationAllSteps": "All steps completed!",
       "celebrationDesc": "You're making progress toward your goals, well done!"
     },
     "edit": {
       "title": "Edit goal",
-      "subtitle": "Update the information",
-      "titleLabel": "Title *",
       "titlePlaceholder": "E.g. Start HRT",
-      "description": "Description",
-      "descriptionPlaceholder": "Details about this goal...",
-      "categoryAndStatus": "Category & status",
-      "category": "Category",
-      "targetDate": "Target date (optional)",
-      "selectDate": "Select a date",
-      "removeDate": "Remove date",
       "notes": "Notes",
       "notesPlaceholder": "Personal notes..."
     },
@@ -706,12 +314,6 @@
       "social": "Social",
       "physical": "Physical",
       "mental": "Mental"
-    },
-    "timeline": {
-      "objectiveCreated": "Goal created",
-      "targetDate": "Target date",
-      "objectiveAchieved": "Goal reached!",
-      "doneOn": "Done on"
     },
     "templates": {
       "ths-feminisant": {
@@ -893,64 +495,10 @@
       "other": "Other"
     },
     "act": {
-      "title": "My medical procedures",
-      "subtitle": "Track your transition procedures",
-      "empty": "No procedures",
-      "emptyDescription": "Start your journey by adding your first medical procedure.",
-      "new": "New procedure",
-      "newTitle": "New procedure",
-      "newSubtitle": "Add a medical procedure to track",
-      "editTitle": "Edit procedure",
-      "titleLabel": "Title *",
       "categoryLabel": "Category *",
-      "statusLabel": "Status",
-      "informationLabel": "Information",
       "informationPlaceholder": "Practical info, quotes, contacts...",
       "envisagedPractitioners": "Considered practitioners",
-      "chosenPractitioners": "Chosen practitioners",
-      "todos": "To do",
-      "addTodo": "Add a task...",
-      "noTodos": "No tasks defined.",
-      "noNotes": "No notes.",
-      "statuses": {
-        "planning": "Planning",
-        "in_progress": "In progress",
-        "done": "Done",
-        "cancelled": "Cancelled"
-      }
-    }
-  },
-  "onboarding": {
-    "optional": "optional",
-    "welcome": {
-      "title": "Welcome to Chrysalide",
-      "subtitle": "Your caring and confidential transition companion",
-      "localTitle": "100% Local",
-      "localDesc": "All your data stays on your device. No servers, no accounts.",
-      "privacyTitle": "Maximum privacy",
-      "privacyDesc": "Your medical information never leaves your phone.",
-      "communityTitle": "Made by and for the community",
-      "communityDesc": "Designed with love to support your transition.",
-      "start": "Get started"
-    },
-    "profile": {
-      "title": "Your profile",
-      "subtitle": "This information is optional and stays private",
-      "pronouns": "Your pronouns (optional)",
-      "transitionType": "Transition type (optional)",
-      "skip": "Skip",
-      "continue": "Continue"
-    },
-    "medication": {
-      "title": "Your medications",
-      "subtitle": "Add your treatment to track your doses and stock",
-      "reminders": "Dose reminders",
-      "stockAlerts": "Stock tracking with alerts",
-      "changeHistory": "Treatment change history",
-      "calendar": "Dose calendar",
-      "addMed": "Add a medication",
-      "later": "Later",
-      "helpText": "You can always add medications later from the Medications menu"
+      "chosenPractitioners": "Chosen practitioners"
     }
   },
   "progress": {
@@ -963,18 +511,6 @@
       "energy": "energy",
       "mood": "mood"
     },
-    "title": "Progress",
-    "entry": "entry",
-    "entries": "entries",
-    "add": "Add",
-    "noEntries": "No entries",
-    "noEntriesDesc": "Document your physical progress with photos and measurements",
-    "addEntry": "Add an entry",
-    "tabs": {
-      "timeline": "Timeline",
-      "charts": "Charts",
-      "photos": "Photos"
-    },
     "measurements": {
       "weight": "Weight",
       "height": "Height",
@@ -983,30 +519,8 @@
       "hips": "Hips",
       "shoulders": "Shoulders"
     },
-    "stats": {
-      "entries": "Entries",
-      "photos": "Photos",
-      "days": "Days"
-    },
-    "noMeasurements": "No measurements recorded",
-    "noPhotos": "No photos recorded",
-    "bodyMeasurements": "Body measurements",
-    "bodyEvolution": "Body progress",
-    "measurementsLabel": "Measurements",
-    "evolution": "Progress",
-    "chestLabel": "Chest",
-    "underChestLabel": "Under-chest",
     "waistLabel": "Waist",
-    "hipsLabel": "Hips",
-    "weightLabel": "Weight",
     "new": {
-      "title": "New entry",
-      "subtitle": "Document your progress",
-      "date": "Date",
-      "photos": "Photos",
-      "addPhotos": "Add photos",
-      "photosLocal": "Photos are stored locally on your device",
-      "measurements": "Measurements",
       "weightField": "Weight",
       "heightField": "Height",
       "chestField": "Chest circumference",
@@ -1014,47 +528,18 @@
       "waistField": "Waist circumference",
       "hipsField": "Hip circumference",
       "shouldersField": "Shoulder width",
-      "tags": "Tags",
-      "customTag": "Custom tag...",
       "notes": "Notes",
-      "notesPlaceholder": "Observed changes, notes, feelings...",
-      "saving": "Saving...",
-      "save": "Save"
+      "notesPlaceholder": "Observed changes, notes, feelings..."
     },
     "detail": {
-      "photos": "Photos",
       "measurements": "Measurements",
-      "tags": "Tags",
-      "notes": "Notes",
       "deleteConfirm": "Delete this entry?"
-    },
-    "compare": {
-      "title": "Comparison",
-      "beforeAfter": "Before / After",
-      "daysDiff": "apart",
-      "day": "day",
-      "days": "days",
-      "notEnough": "Not enough entries",
-      "notEnoughDesc": "Add at least 2 entries with photos to compare",
-      "addEntry": "Add an entry",
-      "before": "Before",
-      "after": "After",
-      "firstToLast": "First → Last",
-      "oneMonth": "~1 month",
-      "threeMonths": "~3 months",
-      "measurementEvolution": "Measurement progress"
     }
   },
   "resources": {
     "title": "Resources",
-    "subtitle": "Useful links for the trans community",
     "searchPlaceholder": "Search for a resource...",
     "all": "All",
-    "faqCard": "Frequently asked questions",
-    "faqCardDesc": "App help and general information",
-    "resultCount": "{count} result",
-    "resultsCount": "{count} results",
-    "for": "for",
     "noResults": "No resources found",
     "disclaimer": "These resources are provided for informational purposes. Chrysalide is not affiliated with these organizations and cannot guarantee the accuracy of the information. For any medical advice, consult a healthcare professional.",
     "categories": {
@@ -1123,20 +608,6 @@
       }
     },
     "faq": {
-      "title": "FAQ",
-      "subtitle": "Frequently asked questions",
-      "all": "All",
-      "helpText": "Can't find the answer to your question?",
-      "consultPrefix": "Check out the",
-      "communityResources": "community resources",
-      "orReport": "or report an issue on GitHub.",
-      "categoriesLabels": {
-        "app": "App",
-        "medical": "Medical",
-        "general": "General"
-      },
-      "question": "question",
-      "questions": "questions",
       "items": {
         "app-data-privacy": {
           "q": "Is my data secure?",
@@ -1190,9 +661,6 @@
     }
   },
   "theme": {
-    "modeTitle": "Display mode",
-    "paletteTitle": "Color palette",
-    "a11yTitle": "Accessibility",
     "reducedMotion": "Reduce motion",
     "reducedMotionDescription": "Disables animations for a calmer experience",
     "modes": {
@@ -1207,24 +675,6 @@
       "system": {
         "label": "System",
         "description": "Follows system preferences"
-      }
-    },
-    "schemes": {
-      "trans": {
-        "label": "Trans",
-        "description": "Trans flag colors"
-      },
-      "blue": {
-        "label": "Ocean",
-        "description": "Soothing blue tones"
-      },
-      "pink": {
-        "label": "Rose",
-        "description": "Warm rosy tones"
-      },
-      "violet": {
-        "label": "Violet",
-        "description": "Mystical purple tones"
       }
     }
   },
@@ -1270,30 +720,15 @@
     "generatedBy": "Generated by Chrysalide - chrysalide.app",
     "disclaimer": "This document is informational and does not replace medical advice."
   },
-  "milestones": {
-    "title": "Title",
-    "titlePlaceholder": "Step title",
-    "targetDate": "Target date (optional)",
-    "selectDate": "Select a date",
-    "doneOn": "Done on"
-  },
   "appointments": {
     "title": "Appointments",
     "add": "Add",
-    "calendar": "Calendar",
     "reminder": "Reminder",
-    "practitionerInput": {
-      "addOption": "Add \"{value}\""
-    },
     "form": {
-      "dateAndTime": "Date and time",
-      "selectDate": "Select a date",
       "noReminder": "No reminder",
-      "selectType": "Select a type",
       "typeLabel": "Appointment type",
       "dateLabel": "Date *",
       "timeLabel": "Time",
-      "details": "Details",
       "practitionerLabel": "Doctor / practitioner",
       "practitionerPlaceholder": "Search or add...",
       "locationLabel": "Location",
@@ -1302,37 +737,12 @@
       "notesPlaceholder": "Additional information...",
       "costLabel": "Out-of-pocket cost",
       "costPlaceholder": "0.00",
-      "reminderConfig": "Set up a reminder",
       "reminderTitle": "Reminder",
-      "selectDateAlert": "Please select a date",
-      "saveError": "Error saving",
       "linkedObjective": "Linked objective (optional)",
       "noLinkedObjective": "No objective"
     },
-    "new": {
-      "title": "New appointment",
-      "subtitle": "Add a medical appointment",
-      "saving": "Saving...",
-      "save": "Save appointment",
-      "reminderTitle": "{type} appt",
-      "reminderMessage": "With {doctor}"
-    },
-    "edit": {
-      "title": "Edit appointment",
-      "subtitle": "Update the appointment information",
-      "saving": "Saving...",
-      "save": "Save changes"
-    },
     "detail": {
-      "loading": "Loading...",
-      "deleteConfirm": "Delete this appointment?",
       "pastBadge": "Past appointment",
-      "dateAndTime": "Date and time",
-      "information": "Information",
-      "practitionerLabel": "Practitioner",
-      "locationLabel": "Location",
-      "reminderTitle": "Reminder",
-      "costTitle": "Out-of-pocket cost",
       "notesTitle": "Notes"
     },
     "list": {
@@ -1360,16 +770,6 @@
       "inDays": "In {days} days",
       "past": "Past"
     },
-    "calendarPage": {
-      "title": "Yearly calendar",
-      "subtitle": "Overview of your appointments",
-      "total": "Total",
-      "upcoming": "Upcoming",
-      "thisYear": "This year",
-      "loading": "Loading calendar...",
-      "noneThisDay": "No appointments this day",
-      "addRdv": "Add appointment"
-    },
     "types": {
       "endocrinologist": "Endocrinologist",
       "psychiatrist": "Psychiatrist",
@@ -1394,6 +794,564 @@
       "120": "2 hours before",
       "1440": "1 day before",
       "2880": "2 days before"
+    }
+  },
+  "kit": {
+    "backToList": "Back to the list",
+    "form": {
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "checklist": {
+      "count": "{done} of {total}",
+      "remove": "Remove"
+    },
+    "stone": {
+      "done": "done",
+      "next": "next step",
+      "todo": "to do"
+    },
+    "chart": {
+      "date": "Date",
+      "value": "Value"
+    },
+    "reading": {
+      "in": "In your target",
+      "above": "Above your target",
+      "below": "Below your target"
+    }
+  },
+  "today": {
+    "status": {
+      "none": "Nothing planned today.",
+      "allDone": "Everything is done for today.",
+      "some": "{done} of {total} doses done."
+    },
+    "dosesTitle": "Today's doses",
+    "weekLabel": "This week",
+    "weekDay": "{day}: {done} of {due}",
+    "markDone": "Done",
+    "doneAt": "Done at {time}",
+    "undo": "Undo",
+    "undone": "Dose undone.",
+    "logged": "Dose logged.",
+    "zoneTitle": "Where did you apply it?",
+    "zoneSuggested": "Next zone",
+    "zoneSubmit": "Save the dose",
+    "noMedsText": "Add your first treatment to see your doses here.",
+    "addMed": "Add a treatment",
+    "lastBlood": "Last blood test",
+    "bloodDate": "Test of {date}.",
+    "bloodCount": "Values noted: {count}.",
+    "target": "Target: {min} to {max} {unit}.",
+    "noBlood": "No blood test yet.",
+    "addBlood": "Add a test",
+    "nextAppt": "Next appointment",
+    "stock": "Stock",
+    "stockDays": "{days} days",
+    "stockRestock": "{name}, buy more before {date}.",
+    "stockNone": "No stock tracked.",
+    "mood": "How are you feeling?",
+    "moodSaved": "Mood noted.",
+    "lastEntry": "Your last entry"
+  },
+  "meds": {
+    "title": "Treatments",
+    "add": "Add a treatment",
+    "timelineTitle": "Your treatment over time",
+    "timelineNow": "today",
+    "timelineOpen": "Open {name}",
+    "doseChange": "Dose change",
+    "stopped": "Stopped",
+    "stockDays": "{days} days of stock",
+    "stockLowTag": "Buy more",
+    "draft": "To complete",
+    "since": "Since {date}",
+    "logDose": "Log a dose",
+    "edit": "Edit",
+    "delete": "Delete this treatment",
+    "zonesTitle": "Where to apply it",
+    "zoneToday": "Today: {zone}",
+    "zoneNext": "Tomorrow: {zone}",
+    "zoneRotate": "Zones rotate to go easy on your skin.",
+    "rhythmTitle": "Your rhythm",
+    "rhythmTimes": "At {times}.",
+    "stockTitle": "Stock",
+    "stockLeft": "About {days} days left.",
+    "stockCount": "{stock} {unit} in stock.",
+    "stockLowHint": "Time to buy more.",
+    "stockUntracked": "No stock tracked.",
+    "restock": "I bought a box",
+    "boxSize": "How many in a box?",
+    "boxSizeSave": "Add to stock",
+    "restocked": "Stock updated.",
+    "monthTitle": "{month}, day by day",
+    "monthSummary": "{done} doses out of {due}.",
+    "monthMissed": "Skipped days are dashed.",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "validateMonth": "Validate the month",
+    "validateConfirm": "Mark every dose of {month} as done?",
+    "validated": "{count} doses added.",
+    "doseToggle": "Dose at {time}",
+    "logDelete": "Delete this dose",
+    "historyTitle": "Its story",
+    "noHistory": "Nothing recorded yet.",
+    "notedTitle": "What you noticed",
+    "noNoted": "Nothing noted.",
+    "empty": "No treatment yet.",
+    "emptyHint": "Add yours to follow your doses, your stock and its story.",
+    "pickOne": "Pick a treatment in the list.",
+    "logTitle": "Log a dose",
+    "logDate": "Day",
+    "logTime": "Time",
+    "logNote": "Note",
+    "logRemarked": "What you noticed",
+    "logSave": "Save the dose",
+    "logSaved": "Dose logged.",
+    "deleted": "Treatment deleted.",
+    "saved": "Treatment saved.",
+    "panelNew": "New treatment",
+    "panelEdit": "Edit the treatment",
+    "fromCommon": "Start from a common treatment",
+    "errors": {
+      "name": "Give the treatment a name.",
+      "dosage": "Enter a dose above 0.",
+      "startDate": "Pick a start date.",
+      "endDate": "The end cannot come before the start.",
+      "times": "Add at least one time, with no empty box.",
+      "number": "Enter a positive number."
+    },
+    "boxSizeOptional": "Box size (optional)",
+    "dayTaken": "taken",
+    "dayMissed": "skipped",
+    "dayNone": "nothing planned",
+    "dayFuture": "upcoming"
+  },
+  "appts": {
+    "title": "Appointments",
+    "add": "New appointment",
+    "yearTitle": "Your {year}",
+    "prevYear": "Previous year",
+    "nextYear": "Next year",
+    "monthDots": "{month}: {upcoming} upcoming, {past} past",
+    "clearMonth": "See all",
+    "costTitle": "Paid out of pocket",
+    "costYear": "in {year}",
+    "tabUpcoming": "Upcoming",
+    "tabPast": "Past",
+    "noneUpcoming": "Nothing planned for now.",
+    "nonePast": "No past appointment.",
+    "emptyHint": "Note the next one so you don't forget it.",
+    "pickOne": "Pick an appointment in the list.",
+    "noneInMonth": "No appointment this month.",
+    "whoWhere": "With whom, where",
+    "directions": "Directions",
+    "call": "Call",
+    "practitionerPage": "See their page",
+    "prepTitle": "To prepare",
+    "prepAdd": "Add something to prepare",
+    "reminderTitle": "Reminder",
+    "noReminder": "No reminder",
+    "objectiveTitle": "Linked to a goal",
+    "costDetail": "Out of pocket",
+    "edit": "Edit",
+    "cancel": "Cancel this appointment",
+    "cancelConfirm": "Cancel this appointment and delete it?",
+    "cancelled": "Appointment deleted.",
+    "pastTitle": "How did it go?",
+    "pastPlaceholder": "What was said, decided, worth remembering...",
+    "pastSave": "Keep this note",
+    "pastSaved": "Note kept.",
+    "rebook": "Book again",
+    "panelNew": "New appointment",
+    "panelEdit": "Edit the appointment",
+    "saved": "Appointment saved.",
+    "saveError": "Could not save the appointment.",
+    "errors": {
+      "date": "Pick a date."
+    }
+  },
+  "jrnl": {
+    "title": "Journal",
+    "composerTitle": "How are you feeling?",
+    "contentLabel": "Your entry of the day",
+    "contentPlaceholder": "Tell, if you want. One line is enough.",
+    "energy": "Energy",
+    "sleep": "Sleep last night",
+    "levelOf": "{label}: {value} out of 5",
+    "tagsTitle": "What is it about?",
+    "effects": "What you noticed",
+    "effectsHint": "Separate with commas",
+    "day": "Day",
+    "private": "Keep this entry out of exports",
+    "keep": "Keep this entry",
+    "kept": "Entry kept.",
+    "updated": "Entry updated.",
+    "chartTitle": "Your mood, last 30 days",
+    "chartLabel": "Mood",
+    "chartCaption": "Mood per day",
+    "chartUnit": "out of 5",
+    "chartEmpty": "Not enough moods for a curve yet.",
+    "stats": "Average mood: {mood} out of 5. Entries per week: {perWeek}.",
+    "statsNone": "Entries per week: {perWeek}.",
+    "memoryTitle": "A year ago, on {date}",
+    "searchTitle": "Find an entry",
+    "searchLabel": "Search the journal",
+    "searchPlaceholder": "Search a word...",
+    "all": "All",
+    "feedTitle": "Your entries",
+    "empty": "Nothing written yet.",
+    "emptyHint": "Pick a mood above to start.",
+    "noResults": "No entry matches.",
+    "moodOnly": "Mood: {mood}",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this entry? This is final.",
+    "deleted": "Entry deleted.",
+    "panelEdit": "Edit the entry",
+    "privateBadge": "Kept out of exports"
+  },
+  "bloods": {
+    "title": "Blood tests",
+    "add": "Add a test",
+    "verdictTitle": "Last test, {date}",
+    "verdict": "In your target: {inRange} of {total}.",
+    "watch": "To look at: {list}.",
+    "above": "above",
+    "below": "below",
+    "verdictNone": "No value in this test has a target to compare with.",
+    "verdictNoPath": "Tell us your path in Settings to compare with a target.",
+    "noTestYet": "No test yet.",
+    "noTestHint": "Add the first one to follow your values.",
+    "nextTitle": "Next test",
+    "nextNone": "No blood test planned.",
+    "nextAdd": "Plan an appointment",
+    "pickOne": "Pick a value in the list.",
+    "target": "Your target: {min} to {max} {unit}.",
+    "noTarget": "No target for this value.",
+    "noTargetPath": "No target until your path is chosen.",
+    "sourceTitle": "Where does this target come from?",
+    "sourceCited": "Source: {source}.",
+    "sourceNone": "This range is a common reference with no source cited here. It does not replace your doctor's advice.",
+    "chartCaption": "{marker}, all values",
+    "changeMarker": "{name}, {type}",
+    "testsTitle": "Your tests",
+    "testOf": "Test of {date}",
+    "lab": "Lab",
+    "notes": "Notes",
+    "resultsTitle": "Results",
+    "photo": "Report",
+    "photoAlt": "Photo of the report",
+    "edit": "Edit",
+    "delete": "Delete this test",
+    "deleteConfirm": "Delete this test?",
+    "deleted": "Test deleted.",
+    "saved": "Test saved.",
+    "panelNew": "New test",
+    "panelEdit": "Edit the test",
+    "date": "Date",
+    "labField": "Lab",
+    "unitFor": "Unit of {marker}",
+    "attach": "Attach a photo of the report",
+    "removePhoto": "Remove the photo",
+    "notesField": "Notes",
+    "errors": {
+      "date": "Pick a date.",
+      "results": "Enter at least one result."
+    },
+    "group": {
+      "hormones": "Hormones",
+      "blood": "Blood",
+      "organs": "Organs"
+    }
+  },
+  "team": {
+    "title": "Practitioners",
+    "add": "Add a practitioner",
+    "bubblesTitle": "Your team",
+    "searchLabel": "Search your team",
+    "searchPlaceholder": "A name, a place...",
+    "specialtyFilter": "Specialty",
+    "empty": "Nobody in your team yet.",
+    "emptyHint": "Add the professionals who follow you to find them quickly.",
+    "noResults": "Nobody matches.",
+    "pickOne": "Pick someone in the list.",
+    "bookIt": "Book an appointment",
+    "call": "Call",
+    "directions": "Directions",
+    "copy": "Copy the card",
+    "copied": "Card copied.",
+    "copyFailed": "Could not copy the card.",
+    "togetherTitle": "Your appointments together",
+    "togetherCount": "Appointments: {count}",
+    "togetherLast": "Last: {date}",
+    "togetherNext": "Next: {date}",
+    "togetherNone": "No appointment together yet.",
+    "togetherCost": "Out of pocket: {amount}",
+    "contactTitle": "Contact",
+    "notesTitle": "What you want to remember",
+    "noNotes": "Nothing noted.",
+    "friendly": "Respectful welcome, I recommend",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Remove {name} from your team? Appointments stay.",
+    "deleted": "Removed from your team.",
+    "saved": "Card saved.",
+    "panelNew": "New card",
+    "panelEdit": "Edit the card",
+    "errors": {
+      "name": "Give a name."
+    }
+  },
+  "goals": {
+    "title": "Goals",
+    "add": "New goal",
+    "whereTitle": "Where you are",
+    "noActive": "No goal in progress.",
+    "emptyHint": "Pick a template or write your own to move forward step by step.",
+    "filterAll": "All",
+    "doneTitle": "Already achieved",
+    "pickOne": "Pick a goal in the list.",
+    "dueOn": "By {date}",
+    "nextStep": "Next step",
+    "allStepsDone": "Every step is done.",
+    "noSteps": "No step yet.",
+    "stepsTitle": "Steps",
+    "stepAdd": "Add a step",
+    "withWhom": "With whom",
+    "linkedAppts": "Linked appointments",
+    "notesTitle": "Notes",
+    "infoTitle": "Information",
+    "statusLabel": "Status",
+    "edit": "Edit",
+    "pause": "Pause",
+    "resume": "Resume",
+    "delete": "Delete this goal",
+    "deleteConfirm": "Delete this goal and all its steps? This is final.",
+    "deleted": "Goal deleted.",
+    "saved": "Goal saved.",
+    "paused": "Goal paused.",
+    "celebrationDone": "Goal reached!",
+    "progressLabel": "Progress: {percent}%",
+    "stepsCount": "{done} steps of {total}",
+    "panelNew": "New goal",
+    "panelEdit": "Edit the goal",
+    "templatesTitle": "Start from a template",
+    "customTitle": "Write your own",
+    "titleLabel": "Title",
+    "descriptionLabel": "Description",
+    "categoryLabel": "Category",
+    "targetLabel": "Target date",
+    "removeDate": "Remove the date",
+    "stepsAtStart": "Starting steps",
+    "errors": {
+      "title": "Give the goal a title."
+    }
+  },
+  "prog": {
+    "title": "Progress",
+    "monthsOnly": "{months} months of treatment",
+    "oneYear": "1 year of treatment",
+    "oneYearMonths": "1 year and {months} months of treatment",
+    "years": "{years} years of treatment",
+    "yearsMonths": "{years} years and {months} months of treatment",
+    "compareTitle": "Before and after",
+    "p3m": "3 months",
+    "p1y": "1 year",
+    "pAll": "Since the start",
+    "hidePhotos": "Hide photos",
+    "photosLocal": "Your photos stay on this device.",
+    "before": "Before",
+    "after": "After",
+    "slider": "Drag to compare",
+    "noPhoto": "No photo yet.",
+    "addPhoto": "Add a photo",
+    "needTwo": "You need at least two milestones to compare.",
+    "deltasTitle": "Changes over the period",
+    "noDeltas": "No shared measure to compare.",
+    "hidden": "Photo hidden",
+    "sinceStart": "since the start",
+    "zoomNote": "Tight scale: the curve shows changes, not zero.",
+    "tableCaption": "{measure}, all values",
+    "noMeasures": "No measure noted.",
+    "entriesTitle": "Your milestones",
+    "galleryTitle": "Gallery",
+    "noGallery": "No photo yet.",
+    "add": "Add a milestone",
+    "empty": "No milestone yet.",
+    "emptyHint": "Note a measure or add a photo to follow your progress.",
+    "pickOne": "Pick a measure in the list.",
+    "entryOf": "Milestone of {date}",
+    "edit": "Edit",
+    "delete": "Delete this milestone",
+    "deleted": "Milestone deleted.",
+    "saved": "Milestone saved.",
+    "panelNew": "New milestone",
+    "panelEdit": "Edit the milestone",
+    "date": "Date",
+    "addPhotos": "Add photos",
+    "removePhoto": "Remove the photo",
+    "photoAlt": "Photo of {date}",
+    "notes": "Notes",
+    "tags": "Labels",
+    "customTag": "Add a label",
+    "errors": {
+      "empty": "Add at least a photo, a measure or a note.",
+      "date": "Pick a date."
+    }
+  },
+  "res": {
+    "searchLabel": "Search resources and the FAQ",
+    "savedTitle": "What you kept",
+    "savedNone": "Nothing kept yet.",
+    "save": "Keep",
+    "unsave": "Remove",
+    "saveLabel": "Keep {name}",
+    "unsaveLabel": "Remove {name}",
+    "suggestionsTitle": "Based on where you are",
+    "suggestionsNone": "Add a goal to see suggestions here.",
+    "urgentTitle": "Need to talk to someone, right now?",
+    "urgentText": "3114 is the French national suicide prevention number. It is free and answers day and night.",
+    "urgentCall": "Call 3114",
+    "faqTitle": "Frequently asked questions",
+    "free": "Free",
+    "online": "Online",
+    "english": "In English",
+    "multi": "Several languages",
+    "open": "Open the site",
+    "noFaq": "No question matches.",
+    "themes": "Themes"
+  },
+  "sett": {
+    "title": "Settings",
+    "sections": "Sections",
+    "banner": {
+      "never": "Your data only exists on this device. You have not made a backup yet.",
+      "days": "Your data only exists on this device. Your last backup is {days} days old.",
+      "today": "Your data only exists on this device. Your last backup is from today.",
+      "action": "Make a backup"
+    },
+    "nav": {
+      "you": "You",
+      "appearance": "Appearance",
+      "reminders": "Reminders",
+      "visible": "What you see",
+      "data": "Your data",
+      "danger": "Sensitive zone",
+      "about": "About"
+    },
+    "you": {
+      "firstName": "First name",
+      "pronouns": "Pronouns",
+      "start": "Treatment start",
+      "path": "Your path",
+      "feminizing": "Feminizing",
+      "masculinizing": "Masculinizing",
+      "nonBinary": "Non-binary",
+      "undecided": "Not decided yet",
+      "pathHint": "Your path is used to compare your blood tests with a target. Without a path, no target is shown.",
+      "save": "Save",
+      "saved": "Profile saved."
+    },
+    "appearance": {
+      "theme": "Theme",
+      "language": "Language",
+      "hidePhotos": "Hide photos when opening",
+      "hidePhotosDesc": "Progress photos stay hidden until you show them."
+    },
+    "reminders": {
+      "discreet": "Discreet reminders",
+      "discreetDesc": "Reminders do not name the treatment.",
+      "upcoming": "{count} upcoming appointments",
+      "manage": "Manage my appointments"
+    },
+    "visible": {
+      "progress": "Progress",
+      "progressDesc": "Measures, photos and before and after comparison",
+      "costs": "Cost tracking",
+      "costsDesc": "Show the out-of-pocket cost on appointments"
+    },
+    "data": {
+      "inventory": "What this device holds",
+      "includePhotos": "Include photos in the backup",
+      "export": "Export a file",
+      "exported": "Backup exported.",
+      "qr": "Transfer by QR code",
+      "import": "Import a backup",
+      "inventoryLabels": {
+        "medications": "Treatments",
+        "medicationLogs": "Doses",
+        "bloodTests": "Tests",
+        "appointments": "Appointments",
+        "journalEntries": "Journal entries",
+        "objectives": "Goals",
+        "practitioners": "Practitioners",
+        "physicalProgress": "Milestones"
+      }
+    },
+    "danger": {
+      "word": "DELETE",
+      "desc": "Delete all the data on this device. This is final.",
+      "type": "Type {word} to unlock",
+      "typeLabel": "Confirmation word",
+      "erase": "Erase everything"
+    },
+    "about": {
+      "version": "Version",
+      "text": "Chrysalide is a personal medical tracker for trans people. Everything stays on your device, no server."
+    }
+  },
+  "onb": {
+    "stepOf": "Step {n} of {total}",
+    "blahaj": "Blåhaj, {percent}%",
+    "back": "Back",
+    "next": "Continue",
+    "skip": "Skip",
+    "open": "Open Chrysalide",
+    "opening": "Opening the door...",
+    "welcome": {
+      "title": "Welcome to Chrysalide",
+      "lead": "Your tracking, at your pace. A few questions, all optional but one, and off you go.",
+      "p1": "Everything stays on your device. No account, no server.",
+      "p2": "You choose what you see, and can change it all later.",
+      "p3": "Made by and for the trans community.",
+      "haveBackup": "I already have a backup",
+      "chooseFile": "Choose a file",
+      "scanQr": "Scan QR codes",
+      "importError": "This file could not be imported."
+    },
+    "name": {
+      "title": "What should we call you?",
+      "firstName": "First name",
+      "pronouns": "Pronouns",
+      "hint": "It stays on this device and is used to greet you."
+    },
+    "path": {
+      "title": "Where are you at?",
+      "feminizing": "Feminizing",
+      "masculinizing": "Masculinizing",
+      "nonBinary": "Non-binary",
+      "undecided": "Not decided yet, or I'd rather not say",
+      "hint": "Your path is used to compare your blood tests with a target. Without a path, no target is shown.",
+      "start": "Treatment start"
+    },
+    "pages": {
+      "title": "What do you want to follow?",
+      "hint": "Untick what you don't need. You can put it back in the settings."
+    },
+    "medication": {
+      "title": "Your first treatment",
+      "name": "Treatment name",
+      "hint": "The name is enough. You will complete the dose and rhythm afterwards, and nothing will remind you until then."
+    },
+    "summary": {
+      "title": "All set",
+      "name": "First name",
+      "path": "Path",
+      "pages": "Pages followed",
+      "medication": "First treatment",
+      "none": "Nothing filled in"
     }
   }
 }

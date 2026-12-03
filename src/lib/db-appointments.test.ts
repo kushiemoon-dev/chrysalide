@@ -11,7 +11,6 @@ import {
   updateAppointment,
   deleteAppointment,
   getTotalAppointmentsCost,
-  getAppointmentsByAct,
   getAppointmentsByObjective,
   addReminder,
   addPractitioner,
@@ -152,15 +151,7 @@ describe('getTotalAppointmentsCost', () => {
   })
 })
 
-describe('getAppointmentsByAct / getAppointmentsByObjective', () => {
-  it('getAppointmentsByAct (deprecated) filtre par actId', async () => {
-    await addAppointment({ ...baseAppointment, actId: 1 })
-    await addAppointment({ ...baseAppointment, actId: 2 })
-
-    const apts = await getAppointmentsByAct(1)
-    expect(apts).toHaveLength(1)
-  })
-
+describe('getAppointmentsByObjective', () => {
   it('getAppointmentsByObjective filtre par objectiveId', async () => {
     await addAppointment({ ...baseAppointment, objectiveId: 1 })
     await addAppointment({ ...baseAppointment, objectiveId: 2 })

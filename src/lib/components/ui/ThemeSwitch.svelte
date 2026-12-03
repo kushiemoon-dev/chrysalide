@@ -33,18 +33,18 @@
     border: none;
     background: transparent;
     font-family: inherit;
-    font-size: 11px;
-    padding: 5px 11px;
+    font-size: 14px;
+    padding: 6px 12px;
     border-radius: 999px;
-    color: var(--ink-soft);
+    color: var(--muted);
     cursor: pointer;
     transition:
       background 0.2s ease,
       color 0.2s ease;
   }
   .ts-btn.active {
-    background: var(--bg);
+    background: var(--surface);
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 700;
   }
 </style>

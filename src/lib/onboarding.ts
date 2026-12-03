@@ -66,55 +66,16 @@ export function isOnboardingComplete(): boolean {
 // ═══════════════════════════════════════════════════════════════════════════
 
 export interface OnboardingStep {
-  id: string
-  title: string
-  description: string
-  optional: boolean
+  id: 'welcome' | 'name' | 'path' | 'pages' | 'medication' | 'summary'
+  /** Everything can be skipped except the choice of pages, which builds the menu. */
+  skippable: boolean
 }
 
 export const ONBOARDING_STEPS: OnboardingStep[] = [
-  {
-    id: 'welcome',
-    title: 'Bienvenue',
-    description: 'Chrysalide, ton compagnon de transition',
-    optional: false,
-  },
-  {
-    id: 'profile',
-    title: 'Ton profil',
-    description: 'Personnalise ton expérience',
-    optional: true,
-  },
-  {
-    id: 'medication',
-    title: 'Premier médicament',
-    description: 'Ajoute ton traitement',
-    optional: true,
-  },
-  {
-    id: 'tour',
-    title: 'Découverte',
-    description: 'Explore les fonctionnalités',
-    optional: false,
-  },
-]
-
-// ═══════════════════════════════════════════════════════════════════════════
-// PROFILE OPTIONS
-// ═══════════════════════════════════════════════════════════════════════════
-
-export const PRONOUNS_OPTIONS = [
-  { value: 'elle', label: 'Elle/She' },
-  { value: 'il', label: 'Il/He' },
-  { value: 'iel', label: 'Iel/They' },
-  { value: 'autre', label: 'Autre' },
-  { value: 'prefer-not-say', label: 'Ne pas préciser' },
-]
-
-export const TRANSITION_TYPES = [
-  { value: 'mtf', label: 'MtF (Transféminines)', emoji: '💜' },
-  { value: 'ftm', label: 'FtM (Transmasculins)', emoji: '💙' },
-  { value: 'non-binary', label: 'Non-binaire', emoji: '💛' },
-  { value: 'other', label: 'Autre parcours', emoji: '🌈' },
-  { value: 'prefer-not-say', label: 'Ne pas préciser', emoji: '🦋' },
+  { id: 'welcome', skippable: true },
+  { id: 'name', skippable: true },
+  { id: 'path', skippable: true },
+  { id: 'pages', skippable: false },
+  { id: 'medication', skippable: true },
+  { id: 'summary', skippable: true },
 ]

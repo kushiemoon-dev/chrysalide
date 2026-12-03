@@ -92,19 +92,54 @@ export async function getTodayLogsForMedication(medicationId: number) {
 }
 
 export async function addMedicationLog(log: Omit<MedicationLog, 'id'>) {
-  const id = await db.medicationLogs.add(log)
+  const medication = log.taken ? await db.medications.get(log.medicationId) : undefined
+  const consumes = !!medication && medication.stock !== undefined && medication.stock > 0
+  const id = await db.medicationLogs.add(
+    log.taken && !consumes ? { ...log, stockUntouched: true } : log
+  )
 
-  if (log.taken) {
-    const medication = await db.medications.get(log.medicationId)
-    if (medication && medication.stock !== undefined && medication.stock > 0) {
-      await db.medications.update(log.medicationId, {
-        stock: medication.stock - 1,
-        updatedAt: new Date(),
-      })
-    }
+  if (consumes && medication) {
+    await db.medications.update(log.medicationId, {
+      stock: medication.stock! - 1,
+      updatedAt: new Date(),
+    })
   }
 
   return id
+}
+
+/** Delete a log and give back the unit it consumed (tracked stock only). */
+export async function undoMedicationLog(logId: number): Promise<void> {
+  const log = await db.medicationLogs.get(logId)
+  if (!log) return
+  await db.medicationLogs.delete(logId)
+  if (!log.taken || log.stockUntouched) return
+
+  const medication = await db.medications.get(log.medicationId)
+  if (medication?.stock === undefined) return
+  await db.medications.update(log.medicationId, {
+    stock: medication.stock + 1,
+    updatedAt: new Date(),
+  })
+}
+
+/** Add one box to the stock. The box size is remembered for next time. */
+export async function restockMedication(id: number, boxSize?: number): Promise<void> {
+  const medication = await db.medications.get(id)
+  if (!medication) throw new Error(`Medication ${id} not found`)
+  const size = boxSize ?? medication.boxSize
+  if (!size || size <= 0) throw new Error('Box size is required to restock')
+
+  await db.medications.update(id, {
+    stock: (medication.stock ?? 0) + size,
+    boxSize: size,
+    updatedAt: new Date(),
+  })
+}
+
+/** Drafts have no reminders and no auto-validation. */
+export function isSchedulable(med: Medication): boolean {
+  return !med.draft
 }
 
 export async function updateMedicationLog(id: number, updates: Partial<MedicationLog>) {

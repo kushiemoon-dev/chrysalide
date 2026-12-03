@@ -7,11 +7,9 @@ describe('Schéma Dexie', () => {
     await db.open()
 
     expect(db.name).toBe('ChrysalideDB')
-    expect(db.verno).toBe(8)
+    expect(db.verno).toBe(9)
     expect(db.tables.map((t) => t.name).sort()).toEqual(
       [
-        'acts',
-        'actTodos',
         'appointments',
         'bloodTests',
         'journalEntries',
@@ -21,6 +19,7 @@ describe('Schéma Dexie', () => {
         'objectives',
         'physicalProgress',
         'practitioners',
+        'preferences',
         'reminders',
         'treatmentChanges',
         'userProfile',

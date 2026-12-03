@@ -1,6 +1,7 @@
 import { db } from './db-schema'
+import { endOfDay, startOfDay } from 'date-fns'
 import { fuzzySearch } from './utils'
-import type { JournalEntry } from './types'
+import type { JournalEntry, MoodLevel } from './types'
 
 // === JOURNAL ENTRIES ===
 
@@ -24,7 +25,7 @@ export async function searchJournalEntries(query: string, limit = 50) {
   return db.journalEntries
     .filter(
       (entry) =>
-        fuzzySearch(entry.content, query) || entry.tags.some((tag) => fuzzySearch(tag, query))
+        fuzzySearch(entry.content ?? '', query) || entry.tags.some((tag) => fuzzySearch(tag, query))
     )
     .limit(limit)
     .toArray()
@@ -37,6 +38,33 @@ export async function addJournalEntry(entry: Omit<JournalEntry, 'id' | 'createdA
     createdAt: now,
     updatedAt: now,
   })
+}
+
+/**
+ * Set today's mood without touching written entries: the "quick entry" is the
+ * day's non-private entry with no content. Returns its id.
+ */
+export async function upsertQuickMood(
+  mood: MoodLevel,
+  day: Date = new Date(),
+  extra: Pick<JournalEntry, 'energyLevel' | 'sleepQuality' | 'tags' | 'sideEffects'> = { tags: [] }
+): Promise<number> {
+  const sameDay = await getJournalEntriesByDateRange(startOfDay(day), endOfDay(day))
+  const quick = sameDay.find((entry) => !entry.isPrivate && !entry.content)
+  const union = (a: string[] = [], b: string[] = []) => [...new Set([...a, ...b])]
+
+  if (quick?.id !== undefined) {
+    // What an earlier mood on this day already noted is kept; only what is given is added.
+    await updateJournalEntry(quick.id, {
+      mood,
+      energyLevel: extra.energyLevel ?? quick.energyLevel,
+      sleepQuality: extra.sleepQuality ?? quick.sleepQuality,
+      tags: union(quick.tags, extra.tags),
+      sideEffects: union(quick.sideEffects, extra.sideEffects),
+    })
+    return quick.id
+  }
+  return (await addJournalEntry({ date: day, mood, ...extra })) as number
 }
 
 export async function updateJournalEntry(id: number, updates: Partial<JournalEntry>) {

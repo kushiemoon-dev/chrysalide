@@ -229,3 +229,29 @@ export function searchResources(query: string): Resource[] {
       r.tags.some((t) => fuzzySearch(t, query))
   )
 }
+
+// === FAQ ===
+// Questions and answers are read from the translations by id; the tags help the search.
+
+export type FAQCategory = 'app' | 'medical' | 'general'
+
+export interface FaqItem {
+  id: string
+  category: FAQCategory
+  tags: string[]
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  { id: 'app-data-privacy', category: 'app', tags: ['confidentialité', 'données', 'sécurité'] },
+  { id: 'app-offline', category: 'app', tags: ['hors ligne', 'internet'] },
+  { id: 'app-backup', category: 'app', tags: ['sauvegarde', 'export', 'import'] },
+  { id: 'app-install', category: 'app', tags: ['installer', 'application', 'pwa'] },
+  { id: 'app-notifications', category: 'app', tags: ['rappels', 'notifications'] },
+  { id: 'app-delete-data', category: 'app', tags: ['effacer', 'supprimer', 'données'] },
+  { id: 'med-ranges', category: 'medical', tags: ['cibles', 'hormones', 'plages'] },
+  { id: 'med-tracking', category: 'medical', tags: ['suivi', 'bilan', 'prise de sang'] },
+  { id: 'med-not-advice', category: 'medical', tags: ['avis médical', 'médecin'] },
+  { id: 'gen-name', category: 'general', tags: ['nom', 'chrysalide'] },
+  { id: 'gen-contribute', category: 'general', tags: ['contribuer', 'github'] },
+  { id: 'gen-support', category: 'general', tags: ['soutien', 'aide'] },
+]

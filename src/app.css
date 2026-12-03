@@ -1,53 +1,135 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/atkinson-hyperlegible-400-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/atkinson-hyperlegible-400-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/atkinson-hyperlegible-700-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/atkinson-hyperlegible-700-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
+  /* Redesign tokens */
+  --bg: #eef3f8;
+  --surface: #ffffff;
+  --ink: #14202e;
+  --muted: #5b6878;
+  --line: rgb(20 32 46 / 11%);
+  --blue: #5bcefa;
+  --pink: #f5a9b8;
+  --accent: #c2356b;
+  --accent-ink: #ffffff;
+  --tint-b: #dff3fd;
+  --tint-p: #fde6ec;
+  --chart: #1479b8;
+  --ok: #2f7d57;
+  --watch: #a8650f;
+  --alert: #b3261e;
+  --radius-block: 24px;
+  --radius-field: 14px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', sans-serif;
+  --grad-flag: linear-gradient(90deg, var(--blue), var(--pink));
+  --stripe-w: #ffffff;
+  /* Older tokens, removed in lot 6 once no page uses them */
   --page: #ebe6f5;
-  --bg: #f8f4fd;
-  --ink: #171a21;
   --ink-soft: #6b6f79;
   --ink-faint: #a6a9b2;
-  --blue: #8fc6e8;
   --blue-deep: #4e9bc7;
-  --pink: #f0aac7;
   --pink-deep: #d66a9b;
   --gold: #f3d9a8;
-  --neutral-zone: #e2dfeb;
-  --ok: #6e9b6b;
-  --watch: #c98a3d;
-  --alert: #c15b4a;
-  --line: #e4e1ec;
-  --glass-bg: rgb(255 255 255 / 55%);
-  --glass-border: rgb(255 255 255 / 70%);
-  --aurora-opacity: 0.35;
-  --aurora-blend: normal;
-  --grain-opacity: 0;
-  --vignette-opacity: 0;
   --shadow: rgb(23 26 33 / 25%);
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
+  /* Redesign tokens */
+  --bg: #0f1620;
+  --surface: #18212e;
+  --ink: #eef3f8;
+  --muted: #93a1b3;
+  --line: rgb(238 243 248 / 13%);
+  --blue: #5bcefa;
+  --pink: #f5a9b8;
+  --accent: #f7a8c4;
+  --accent-ink: #0f1620;
+  --tint-b: #143143;
+  --tint-p: #3b1d2a;
+  --chart: #6cc4f5;
+  --ok: #7fcfa4;
+  --watch: #e0ac66;
+  --alert: #ff9a8f;
+  --stripe-w: #eef3f8;
+  /* Older tokens, removed in lot 6 once no page uses them */
   --page: #100c18;
-  --bg: #1c1728;
-  --ink: #f2f1f5;
   --ink-soft: #9a9da8;
   --ink-faint: #63666f;
-  --blue: #6fb4de;
   --blue-deep: #8fcbef;
-  --pink: #e39cc0;
   --pink-deep: #f0b4d2;
   --gold: #e0c182;
-  --neutral-zone: #322d3d;
-  --ok: #8bc088;
-  --watch: #e0ac66;
-  --alert: #e08a78;
-  --line: #2b2536;
-  --glass-bg: rgb(255 255 255 / 6%);
-  --glass-border: rgb(255 255 255 / 14%);
-  --aurora-opacity: 0.18;
-  --aurora-blend: normal;
-  --grain-opacity: 0.06;
-  --vignette-opacity: 1;
   --shadow: rgb(0 0 0 / 50%);
   color-scheme: dark;
 }
@@ -63,9 +145,10 @@ body {
 }
 
 body {
-  background: var(--page);
+  background: var(--bg);
   color: var(--ink);
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-body);
+  font-size: 16px;
   transition:
     background 0.3s ease,
     color 0.3s ease;

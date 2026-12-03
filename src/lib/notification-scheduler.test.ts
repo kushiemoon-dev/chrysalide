@@ -7,6 +7,7 @@ import {
   getTodayReminders,
   checkReminders,
   getReminderNotificationBody,
+  getReminderTitle,
 } from './notification-scheduler'
 import { db, addMedication } from './db'
 import { i18n } from './i18n.svelte'
@@ -206,5 +207,20 @@ describe('checkReminders', () => {
     await checkReminders()
 
     expect(getShownReminderIds()).toContain(`${medId}-${currentTime}`)
+  })
+})
+
+describe('rappels des brouillons et titre discret', () => {
+  it('getTodayReminders ignore un médicament brouillon', async () => {
+    await db.medications.clear()
+    await addMedication({ ...baseMedicationInput, draft: true })
+
+    expect(await getTodayReminders()).toEqual([])
+  })
+
+  it('getReminderTitle cache le nom du médicament en mode discret', () => {
+    i18n.setLocale('fr')
+    expect(getReminderTitle('Estradiol', true)).not.toContain('Estradiol')
+    expect(getReminderTitle('Estradiol', false)).toContain('Estradiol')
   })
 })

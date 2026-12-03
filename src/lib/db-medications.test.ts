@@ -18,7 +18,11 @@ import {
   getMedicationLog,
   getGelApplicationHistory,
   getMedicationsWithLowStock,
+  undoMedicationLog,
+  restockMedication,
+  isSchedulable,
 } from './db'
+import { setDoseTaken } from './db-medication-days'
 import type { Medication } from './types'
 
 const baseMedication: Omit<Medication, 'id' | 'createdAt' | 'updatedAt'> = {
@@ -251,5 +255,107 @@ describe('Stock alerts', () => {
     const lowStock = await getMedicationsWithLowStock()
     expect(lowStock).toHaveLength(1)
     expect(lowStock[0]!.name).toBe('Bas')
+  })
+})
+
+describe('undoMedicationLog', () => {
+  it('supprime la prise et rend 1 au stock suivi', async () => {
+    const medId = (await addMedication({ ...baseMedication, stock: 10 })) as number
+    const logId = (await addMedicationLog({
+      medicationId: medId,
+      timestamp: new Date(),
+      taken: true,
+    })) as number
+    expect((await getMedication(medId))!.stock).toBe(9)
+
+    await undoMedicationLog(logId)
+
+    expect(await getMedicationLog(logId)).toBeUndefined()
+    expect((await getMedication(medId))!.stock).toBe(10)
+  })
+
+  it('laisse un stock non suivi à undefined', async () => {
+    const medId = (await addMedication(baseMedication)) as number
+    const logId = (await addMedicationLog({
+      medicationId: medId,
+      timestamp: new Date(),
+      taken: true,
+    })) as number
+
+    await undoMedicationLog(logId)
+
+    expect((await getMedication(medId))!.stock).toBeUndefined()
+  })
+
+  it('ne rend rien pour une prise validée depuis le calendrier du mois', async () => {
+    const medId = (await addMedication({ ...baseMedication, stock: 10 })) as number
+    const med = (await getMedication(medId))!
+    await setDoseTaken(med, new Date(), '08:00', 0, true)
+    const log = (await db.medicationLogs.where('medicationId').equals(medId).first())!
+
+    await undoMedicationLog(log.id!)
+
+    expect((await getMedication(medId))!.stock).toBe(10)
+  })
+
+  it('ne rend rien pour une prise faite quand le stock était à 0', async () => {
+    const medId = (await addMedication({ ...baseMedication, stock: 0 })) as number
+    const logId = (await addMedicationLog({
+      medicationId: medId,
+      timestamp: new Date(),
+      taken: true,
+    })) as number
+
+    await undoMedicationLog(logId)
+
+    expect((await getMedication(medId))!.stock).toBe(0)
+  })
+
+  it('ne touche pas au stock quand la prise était sautée', async () => {
+    const medId = (await addMedication({ ...baseMedication, stock: 10 })) as number
+    const logId = (await addMedicationLog({
+      medicationId: medId,
+      timestamp: new Date(),
+      taken: false,
+    })) as number
+
+    await undoMedicationLog(logId)
+
+    expect((await getMedication(medId))!.stock).toBe(10)
+  })
+})
+
+describe('restockMedication', () => {
+  it('ajoute une boîte au stock et mémorise sa taille', async () => {
+    const medId = (await addMedication({ ...baseMedication, stock: 3 })) as number
+
+    await restockMedication(medId, 28)
+    expect(await getMedication(medId)).toMatchObject({ stock: 31, boxSize: 28 })
+
+    await restockMedication(medId)
+    expect((await getMedication(medId))!.stock).toBe(59)
+  })
+
+  it('part de zéro quand le stock était non suivi', async () => {
+    const medId = (await addMedication(baseMedication)) as number
+
+    await restockMedication(medId, 10)
+
+    expect((await getMedication(medId))!.stock).toBe(10)
+  })
+
+  it('rejette sans taille de boîte passée ni mémorisée', async () => {
+    const medId = (await addMedication({ ...baseMedication, stock: 3 })) as number
+
+    await expect(restockMedication(medId)).rejects.toThrow()
+    expect((await getMedication(medId))!.stock).toBe(3)
+  })
+})
+
+describe('isSchedulable', () => {
+  it('exclut un brouillon', () => {
+    const med = { ...baseMedication, createdAt: new Date(), updatedAt: new Date() }
+    expect(isSchedulable(med)).toBe(true)
+    expect(isSchedulable({ ...med, draft: true })).toBe(false)
   })
 })

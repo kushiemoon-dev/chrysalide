@@ -32,7 +32,16 @@ export type GelApplicationZone =
 // Patch application zones
 export type PatchApplicationZone = 'thigh_left' | 'abdomen' | 'thigh_right' | 'buttock'
 
-export type ApplicationZone = GelApplicationZone | PatchApplicationZone
+// Injection sites
+export type InjectionApplicationZone =
+  | 'injection_thigh_left'
+  | 'injection_thigh_right'
+  | 'injection_abdomen_left'
+  | 'injection_abdomen_right'
+  | 'injection_glute_left'
+  | 'injection_glute_right'
+
+export type ApplicationZone = GelApplicationZone | PatchApplicationZone | InjectionApplicationZone
 
 export interface Medication {
   id?: number
@@ -47,6 +56,8 @@ export interface Medication {
   stock?: number
   stockUnit?: string // Unit for stock (tablets, tubes, boxes, etc.)
   stockAlert?: number
+  boxSize?: number // Units per box, remembered for restocking
+  draft?: boolean // Draft: no reminders, no auto-validation
   notes?: string
   isActive: boolean
   // Advanced mode for multiple doses
@@ -74,6 +85,8 @@ export interface MedicationLog {
   doseIndex?: number // 0, 1, 2... index within scheduledTimes
   notes?: string
   sideEffects?: string
+  // True when this taken log did not use a unit of stock (month calendar, or stock was empty)
+  stockUntouched?: boolean
   // Application zone for gels and patches
   applicationZone?: ApplicationZone
 }
@@ -154,6 +167,8 @@ export type AppointmentType =
   | 'hairdresser'
   | 'other'
 
+export type PrepItem = { text: string; done: boolean }
+
 export interface Appointment {
   id?: number
   date: Date
@@ -163,10 +178,10 @@ export interface Appointment {
   doctor?: string // Fallback if no practitioner is linked
   location?: string // Fallback if no practitioner is linked
   notes?: string
+  prepNotes?: PrepItem[] // "To prepare" checklist
   reminderMinutes?: number
   cost?: number // Out-of-pocket cost in euros (optional)
-  actId?: number // @deprecated: use objectiveId since v1.3.0
-  objectiveId?: number // Link to a medical objective (replaces actId)
+  objectiveId?: number // Link to a medical objective
   createdAt: Date
 }
 
@@ -223,7 +238,7 @@ export type JournalTagCategory =
 export interface JournalEntry {
   id?: number
   date: Date
-  content: string // free-form entry text
+  content?: string // free-form entry text (empty for a quick mood entry)
   mood?: MoodLevel // mood level 1-5
   tags: string[] // list of tag names
   sideEffects?: string[] // noted side effects
@@ -323,8 +338,8 @@ export type ActCategory =
 
 type ActStatus = 'planning' | 'in_progress' | 'done' | 'cancelled'
 
-/** @deprecated Merged into Objective since v1.3.0 */
-export interface Act {
+/** Kept only to import old backups; folded into objectives on import */
+export interface LegacyAct {
   id?: number
   title: string
   category: ActCategory
@@ -337,14 +352,21 @@ export interface Act {
   updatedAt: Date
 }
 
-/** @deprecated Merged into Milestone since v1.3.0 */
-export interface ActTodo {
+/** Kept only to import old backups; folded into milestones on import */
+export interface LegacyActTodo {
   id?: number
   actId: number
   text: string
   done: boolean
   order: number
   createdAt: Date
+}
+
+// === PREFERENCES ===
+
+export interface PreferenceRecord {
+  key: string
+  value: unknown
 }
 
 // === PRACTITIONERS (Directory) ===

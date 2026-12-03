@@ -152,11 +152,6 @@ export async function getTotalAppointmentsCost(): Promise<{
   return result
 }
 
-/** @deprecated Use getAppointmentsByObjective since v1.3.0 */
-export async function getAppointmentsByAct(actId: number) {
-  return db.appointments.where('actId').equals(actId).sortBy('date')
-}
-
 export async function getAppointmentsByObjective(objectiveId: number): Promise<Appointment[]> {
   const appointments = await db.appointments.where('objectiveId').equals(objectiveId).toArray()
   return appointments.sort(

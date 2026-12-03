@@ -1,3 +1,4 @@
+import 'fake-indexeddb/auto'
 import { describe, it, expect, beforeEach } from 'vitest'
 import { splitIntoChunks, reassembleChunks, QRScanSession } from './qr-sync'
 import type { DataChunk } from './qr-sync'
@@ -136,5 +137,35 @@ describe('QRScanSession', () => {
 
     expect(session.isComplete()).toBe(false)
     expect(session.getChunks()).toHaveLength(0)
+  })
+})
+
+describe('QR et préférences', () => {
+  it('le QR transporte les préférences', async () => {
+    const { db } = await import('./db-schema')
+    const { setPreference, getPreference } = await import('./db-preferences')
+    const { generateExportQRData, importFromQRData } = await import('./qr-sync')
+    await db.preferences.clear()
+    await db.medications.clear()
+    await db.medications.add({
+      name: 'Estradiol',
+      type: 'estrogen',
+      dosage: 2,
+      unit: 'mg',
+      frequency: '1x/jour',
+      method: 'pill',
+      startDate: new Date(),
+      isActive: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    })
+    await setPreference('savedResources', ['wiki-trans'])
+
+    const { chunks } = await generateExportQRData()
+    await db.preferences.clear()
+    const result = await importFromQRData(chunks)
+
+    expect(result.success).toBe(true)
+    expect(await getPreference('savedResources')).toEqual(['wiki-trans'])
   })
 })

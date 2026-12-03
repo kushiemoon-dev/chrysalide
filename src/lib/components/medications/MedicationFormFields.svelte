@@ -9,6 +9,8 @@
     INJECTION_ROUTES,
     getFrequenciesForMethod,
   } from '#lib/constants.ts'
+  import Switch from '#lib/components/kit/Switch.svelte'
+  import type { FieldErrors } from '#lib/components/kit/form-errors.ts'
   import type {
     MedicationType,
     AdministrationMethod,
@@ -16,9 +18,6 @@
     PillAdministrationRoute,
     InjectionAdministrationRoute,
   } from '#lib/types.ts'
-  import Clock from '@lucide/svelte/icons/clock'
-  import Plus from '@lucide/svelte/icons/plus'
-  import Trash2 from '@lucide/svelte/icons/trash-2'
 
   let {
     name = $bindable(),
@@ -35,11 +34,12 @@
     stock = $bindable(),
     stockUnit = $bindable(),
     stockAlert = $bindable(),
-    saving,
-    backHref,
-    endDate = $bindable(undefined),
-    isActive = $bindable(undefined),
-    notes = $bindable(undefined),
+    boxSize = $bindable(),
+    endDate = $bindable(),
+    isActive = $bindable(),
+    notes = $bindable(),
+    editing,
+    errors,
   }: {
     name: string
     type: MedicationType
@@ -55,417 +55,307 @@
     stock: string
     stockUnit: string
     stockAlert: string
-    saving: boolean
-    backHref: string
-    endDate?: string
-    isActive?: boolean
-    notes?: string
+    boxSize: string
+    endDate: string
+    isActive: boolean
+    notes: string
+    /** The edit panel also shows the end date, the active switch and the notes. */
+    editing: boolean
+    errors: FieldErrors
   } = $props()
 
-  function handleMethodChange(e: Event & { currentTarget: HTMLSelectElement }) {
-    const newMethod = e.currentTarget.value as AdministrationMethod
-    method = newMethod
-    const valid = getFrequenciesForMethod(newMethod)
+  function changeMethod(next: AdministrationMethod) {
+    method = next
+    const valid = getFrequenciesForMethod(next)
     if (!valid.includes(frequency)) frequency = valid[0]!
   }
 
-  function handleAddTime() {
-    scheduledTimes = [...scheduledTimes, '12:00']
-  }
-
-  function handleRemoveTime(index: number) {
-    if (scheduledTimes.length > 1) {
-      scheduledTimes = scheduledTimes.filter((_, i) => i !== index)
-    }
-  }
+  const setTime = (index: number, value: string) =>
+    (scheduledTimes = scheduledTimes.map((t, i) => (i === index ? value : t)))
+  const removeTime = (index: number) =>
+    (scheduledTimes = scheduledTimes.filter((_, i) => i !== index))
 </script>
 
-<div class="card">
-  <p class="card-title">{i18n.t('medications.new.generalInfo')}</p>
+{#snippet error(field: string)}
+  {#if errors[field]}<p class="error" id={`err-${field}`}>{i18n.t(errors[field])}</p>{/if}
+{/snippet}
 
-  <div class="field">
-    <label for="name">{i18n.t('medications.form.medicationName')}</label>
+<div>
+  <label for="med-name">{i18n.t('medications.form.medicationName')}</label>
+  <input
+    id="med-name"
+    name="name"
+    bind:value={name}
+    placeholder={i18n.t('medications.new.namePlaceholder')}
+    aria-invalid={Boolean(errors.name)}
+    aria-describedby={errors.name ? 'err-name' : undefined}
+  />
+  {@render error('name')}
+</div>
+
+<div>
+  <label for="med-type">{i18n.t('medications.form.type')}</label>
+  <select id="med-type" bind:value={type}>
+    {#each Object.keys(MEDICATION_TYPES) as key (key)}
+      <option value={key}>{i18n.t(`medications.types.${key}`)}</option>
+    {/each}
+  </select>
+</div>
+
+<div class="pair">
+  <div>
+    <label for="med-dosage">{i18n.t('medications.form.dosage')}</label>
     <input
-      id="name"
-      bind:value={name}
-      placeholder={i18n.t('medications.new.namePlaceholder')}
-      required
+      id="med-dosage"
+      name="dosage"
+      type="number"
+      step="0.1"
+      bind:value={dosage}
+      placeholder="2"
+      aria-invalid={Boolean(errors.dosage)}
+      aria-describedby={errors.dosage ? 'err-dosage' : undefined}
     />
+    {@render error('dosage')}
   </div>
-
-  <div class="field">
-    <label for="type">{i18n.t('medications.form.type')}</label>
-    <select id="type" bind:value={type}>
-      {#each Object.keys(MEDICATION_TYPES) as key (key)}
-        <option value={key}>{i18n.t(`medications.types.${key}`)}</option>
-      {/each}
+  <div>
+    <label for="med-unit">{i18n.t('medications.form.unit')}</label>
+    <select id="med-unit" bind:value={unit}>
+      {#each DOSAGE_UNITS as u (u)}<option value={u}>{u}</option>{/each}
     </select>
   </div>
-
-  <div class="field-row">
-    <div class="field">
-      <label for="dosage">{i18n.t('medications.form.dosage')}</label>
-      <input id="dosage" type="number" step="0.1" bind:value={dosage} placeholder="2" required />
-    </div>
-    <div class="field">
-      <label for="unit">{i18n.t('medications.form.unit')}</label>
-      <select id="unit" bind:value={unit}>
-        {#each DOSAGE_UNITS as u (u)}
-          <option value={u}>{u}</option>
-        {/each}
-      </select>
-    </div>
-  </div>
-
-  <div class="field">
-    <label for="method">{i18n.t('medications.form.method')}</label>
-    <select id="method" value={method} onchange={handleMethodChange}>
-      {#each Object.keys(ADMINISTRATION_METHODS) as key (key)}
-        <option value={key}>{i18n.t(`medications.methods.${key}`)}</option>
-      {/each}
-    </select>
-  </div>
-
-  {#if method === 'pill'}
-    <div class="field">
-      <label for="pillRoute">{i18n.t('medications.form.pillRoute')}</label>
-      <select
-        id="pillRoute"
-        value={pillRoute ?? ''}
-        onchange={(e) =>
-          (pillRoute = (e.currentTarget.value as PillAdministrationRoute) || undefined)}
-      >
-        <option value="">{i18n.t('medications.form.selectPlaceholder')}</option>
-        {#each Object.keys(PILL_ROUTES) as key (key)}
-          <option value={key}>{i18n.t(`medications.pillRoutes.${key}`)}</option>
-        {/each}
-      </select>
-    </div>
-  {/if}
-
-  {#if method === 'injection'}
-    <div class="field">
-      <label for="injectionRoute">{i18n.t('medications.form.injectionRoute')}</label>
-      <select
-        id="injectionRoute"
-        value={injectionRoute ?? ''}
-        onchange={(e) =>
-          (injectionRoute = (e.currentTarget.value as InjectionAdministrationRoute) || undefined)}
-      >
-        <option value="">{i18n.t('medications.form.selectPlaceholder')}</option>
-        {#each Object.keys(INJECTION_ROUTES) as key (key)}
-          <option value={key}>{i18n.t(`medications.injectionRoutes.${key}`)}</option>
-        {/each}
-      </select>
-    </div>
-  {/if}
-
-  <div class="field">
-    <label for="frequency">{i18n.t('medications.form.frequency')}</label>
-    <select id="frequency" bind:value={frequency}>
-      {#each getFrequenciesForMethod(method) as f (f)}
-        <option value={f}>{i18n.t(`medications.frequencies.${f}`)}</option>
-      {/each}
-    </select>
-  </div>
-
-  {#if endDate !== undefined}
-    <div class="field-row">
-      <div class="field">
-        <label for="startDate">{i18n.t('medications.form.startDate')}</label>
-        <input id="startDate" type="date" bind:value={startDate} required />
-      </div>
-      <div class="field">
-        <label for="endDate">{i18n.t('medications.form.endDate')}</label>
-        <input id="endDate" type="date" bind:value={endDate} />
-      </div>
-    </div>
-  {:else}
-    <div class="field">
-      <label for="startDate">{i18n.t('medications.form.startDate')}</label>
-      <input id="startDate" type="date" bind:value={startDate} required />
-    </div>
-  {/if}
-
-  {#if isActive !== undefined}
-    <div class="switch-row">
-      <div>
-        <p class="switch-label">{i18n.t('medications.form.activeLabel')}</p>
-        <p class="switch-desc">{i18n.t('medications.form.activeDescription')}</p>
-      </div>
-      <label class="switch">
-        <input type="checkbox" bind:checked={isActive} />
-        <span class="track"></span>
-        <span class="thumb"></span>
-      </label>
-    </div>
-  {/if}
 </div>
 
-<div class="card">
-  <p class="card-title"><Clock size={14} /> {i18n.t('medications.new.schedulingTitle')}</p>
+<div>
+  <label for="med-method">{i18n.t('medications.form.method')}</label>
+  <select
+    id="med-method"
+    value={method}
+    onchange={(e) => changeMethod(e.currentTarget.value as AdministrationMethod)}
+  >
+    {#each Object.keys(ADMINISTRATION_METHODS) as key (key)}
+      <option value={key}>{i18n.t(`medications.methods.${key}`)}</option>
+    {/each}
+  </select>
+</div>
 
-  <div class="switch-row">
+{#if method === 'pill'}
+  <div>
+    <label for="med-pill-route">{i18n.t('medications.form.pillRoute')}</label>
+    <select
+      id="med-pill-route"
+      value={pillRoute ?? ''}
+      onchange={(e) =>
+        (pillRoute = (e.currentTarget.value as PillAdministrationRoute) || undefined)}
+    >
+      <option value="">{i18n.t('medications.form.selectPlaceholder')}</option>
+      {#each Object.keys(PILL_ROUTES) as key (key)}
+        <option value={key}>{i18n.t(`medications.pillRoutes.${key}`)}</option>
+      {/each}
+    </select>
+  </div>
+{/if}
+
+{#if method === 'injection'}
+  <div>
+    <label for="med-injection-route">{i18n.t('medications.form.injectionRoute')}</label>
+    <select
+      id="med-injection-route"
+      value={injectionRoute ?? ''}
+      onchange={(e) =>
+        (injectionRoute = (e.currentTarget.value as InjectionAdministrationRoute) || undefined)}
+    >
+      <option value="">{i18n.t('medications.form.selectPlaceholder')}</option>
+      {#each Object.keys(INJECTION_ROUTES) as key (key)}
+        <option value={key}>{i18n.t(`medications.injectionRoutes.${key}`)}</option>
+      {/each}
+    </select>
+  </div>
+{/if}
+
+<div>
+  <label for="med-frequency">{i18n.t('medications.form.frequency')}</label>
+  <select id="med-frequency" bind:value={frequency}>
+    {#each getFrequenciesForMethod(method) as f (f)}
+      <option value={f}>{i18n.t(`medications.frequencies.${f}`)}</option>
+    {/each}
+  </select>
+</div>
+
+<div class="pair">
+  <div>
+    <label for="med-start">{i18n.t('medications.form.startDate')}</label>
+    <input
+      id="med-start"
+      name="startDate"
+      type="date"
+      bind:value={startDate}
+      aria-invalid={Boolean(errors.startDate)}
+      aria-describedby={errors.startDate ? 'err-startDate' : undefined}
+    />
+    {@render error('startDate')}
+  </div>
+  {#if editing}
     <div>
-      <p class="switch-label">{i18n.t('medications.new.advancedMode')}</p>
-      <p class="switch-desc">{i18n.t('medications.new.advancedModeDescription')}</p>
-    </div>
-    <label class="switch">
+      <label for="med-end">{i18n.t('medications.form.endDate')}</label>
       <input
-        type="checkbox"
-        checked={schedulingMode === 'advanced'}
-        onchange={(e) => (schedulingMode = e.currentTarget.checked ? 'advanced' : 'simple')}
+        id="med-end"
+        name="endDate"
+        type="date"
+        bind:value={endDate}
+        aria-invalid={Boolean(errors.endDate)}
+        aria-describedby={errors.endDate ? 'err-endDate' : undefined}
       />
-      <span class="track"></span>
-      <span class="thumb"></span>
-    </label>
-  </div>
-
-  {#if schedulingMode === 'advanced'}
-    <div class="times">
-      <p class="times-hint">{i18n.t('medications.new.advancedModeHint')}</p>
-      {#each scheduledTimes as time, index (index)}
-        <div class="time-row">
-          <input
-            type="time"
-            value={time}
-            onchange={(e) => {
-              const next = [...scheduledTimes]
-              next[index] = e.currentTarget.value
-              scheduledTimes = next
-            }}
-          />
-          {#if scheduledTimes.length > 1}
-            <button type="button" class="icon-btn" onclick={() => handleRemoveTime(index)}>
-              <Trash2 size={16} />
-            </button>
-          {/if}
-        </div>
-      {/each}
-      <button type="button" class="btn btn-outline btn-block" onclick={handleAddTime}>
-        <Plus size={16} />
-        {i18n.t('medications.new.addTime')}
-      </button>
+      {@render error('endDate')}
     </div>
   {/if}
 </div>
 
-<div class="card">
-  <p class="card-title">{i18n.t('medications.new.stockTitle')}</p>
+{#if editing}
+  <Switch
+    checked={isActive}
+    label={i18n.t('medications.form.activeLabel')}
+    description={i18n.t('medications.form.activeDescription')}
+    onchange={(value) => (isActive = value)}
+  />
+{/if}
 
-  <div class="field-row">
-    <div class="field">
-      <label for="stock">{i18n.t('medications.form.stock')}</label>
-      <input id="stock" type="number" step="0.1" bind:value={stock} placeholder="30" />
-    </div>
-    <div class="field">
-      <label for="stockUnit">{i18n.t('medications.form.stockUnit')}</label>
-      <select id="stockUnit" bind:value={stockUnit}>
-        <option value="">{i18n.t('medications.form.selectPlaceholder')}</option>
-        {#each STOCK_UNITS as u (u)}
-          <option value={u}>{i18n.t(`medications.stockUnits.${u}`)}</option>
-        {/each}
-      </select>
-    </div>
+<Switch
+  checked={schedulingMode === 'advanced'}
+  label={i18n.t('medications.new.advancedMode')}
+  description={i18n.t('medications.new.advancedModeDescription')}
+  onchange={(value) => (schedulingMode = value ? 'advanced' : 'simple')}
+/>
+
+{#if schedulingMode === 'advanced'}
+  <div class="times">
+    <p class="hint">{i18n.t('medications.new.advancedModeHint')}</p>
+    {#each scheduledTimes as time, index (index)}
+      <div class="time-row">
+        <input
+          type="time"
+          name={index === 0 ? 'scheduledTimes' : undefined}
+          aria-label={`${i18n.t('meds.logTime')} ${index + 1}`}
+          value={time}
+          aria-invalid={Boolean(errors.scheduledTimes) && !time}
+          oninput={(e) => setTime(index, e.currentTarget.value)}
+        />
+        {#if scheduledTimes.length > 1}
+          <button type="button" class="ghost" onclick={() => removeTime(index)}>
+            {i18n.t('common.delete')}
+          </button>
+        {/if}
+      </div>
+    {/each}
+    {@render error('scheduledTimes')}
+    <button
+      type="button"
+      class="ghost"
+      onclick={() => (scheduledTimes = [...scheduledTimes, '12:00'])}
+    >
+      {i18n.t('medications.new.addTime')}
+    </button>
   </div>
+{/if}
 
-  <div class="field">
-    <label for="stockAlert">{i18n.t('medications.form.lowStockAlert')}</label>
-    <input id="stockAlert" type="number" step="0.1" bind:value={stockAlert} placeholder="7" />
+<div class="pair">
+  <div>
+    <label for="med-stock">{i18n.t('medications.form.stock')}</label>
+    <input
+      id="med-stock"
+      name="stock"
+      type="number"
+      step="0.1"
+      bind:value={stock}
+      placeholder="30"
+      aria-invalid={Boolean(errors.stock)}
+      aria-describedby={errors.stock ? 'err-stock' : undefined}
+    />
+    {@render error('stock')}
+  </div>
+  <div>
+    <label for="med-stock-unit">{i18n.t('medications.form.stockUnit')}</label>
+    <select id="med-stock-unit" bind:value={stockUnit}>
+      <option value="">{i18n.t('medications.form.selectPlaceholder')}</option>
+      {#each STOCK_UNITS as u (u)}
+        <option value={u}>{i18n.t(`medications.stockUnits.${u}`)}</option>
+      {/each}
+    </select>
   </div>
 </div>
 
-{#if notes !== undefined}
-  <div class="card">
-    <p class="card-title">{i18n.t('medications.form.notesTitle')}</p>
-    <textarea bind:value={notes} placeholder={i18n.t('medications.form.notesPlaceholder')} rows="3"
+<div class="pair">
+  <div>
+    <label for="med-alert">{i18n.t('medications.form.lowStockAlert')}</label>
+    <input
+      id="med-alert"
+      name="stockAlert"
+      type="number"
+      step="0.1"
+      bind:value={stockAlert}
+      placeholder="7"
+      aria-invalid={Boolean(errors.stockAlert)}
+      aria-describedby={errors.stockAlert ? 'err-stockAlert' : undefined}
+    />
+    {@render error('stockAlert')}
+  </div>
+  <div>
+    <label for="med-box">{i18n.t('meds.boxSizeOptional')}</label>
+    <input
+      id="med-box"
+      name="boxSize"
+      type="number"
+      bind:value={boxSize}
+      aria-invalid={Boolean(errors.boxSize)}
+      aria-describedby={errors.boxSize ? 'err-boxSize' : undefined}
+    />
+    {@render error('boxSize')}
+  </div>
+</div>
+
+{#if editing}
+  <div>
+    <label for="med-notes">{i18n.t('medications.form.notesTitle')}</label>
+    <textarea
+      id="med-notes"
+      bind:value={notes}
+      placeholder={i18n.t('medications.form.notesPlaceholder')}
     ></textarea>
   </div>
 {/if}
 
-<div class="actions">
-  <a href={backHref} class="btn btn-outline btn-block">{i18n.t('common.cancel')}</a>
-  <button type="submit" class="btn btn-primary btn-block" disabled={saving}>
-    {saving ? i18n.t('common.saving') : i18n.t('common.save')}
-  </button>
-</div>
-
 <style>
-  .card {
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  .card-title {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    margin: 0 0 14px;
-  }
-  .field {
-    margin-bottom: 14px;
-  }
-  .field:last-child {
-    margin-bottom: 0;
-  }
-  .field-row {
+  .pair {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    margin-bottom: 14px;
-  }
-  .field-row:last-child {
-    margin-bottom: 0;
-  }
-  label {
-    display: block;
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    margin-bottom: 6px;
-  }
-  input,
-  select,
-  textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--page);
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 14px;
-  }
-  textarea {
-    resize: vertical;
-  }
-  .switch-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 4px 0;
-  }
-  .switch-label {
-    font-size: 14px;
-    font-weight: 600;
-    margin: 0;
-  }
-  .switch-desc {
-    font-size: 12px;
-    color: var(--ink-soft);
-    margin: 2px 0 0;
-  }
-  .switch {
-    position: relative;
-    width: 44px;
-    height: 26px;
-    flex-shrink: 0;
-  }
-  .switch input {
-    opacity: 0;
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    margin: 0;
-    cursor: pointer;
-    z-index: 1;
-  }
-  .switch .track {
-    position: absolute;
-    inset: 0;
-    background: var(--line);
-    border-radius: 999px;
-    transition: background 0.2s ease;
-  }
-  .switch input:checked + .track {
-    background: linear-gradient(135deg, var(--blue-deep), var(--pink-deep));
-  }
-  .switch .thumb {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 20px;
-    height: 20px;
-    background: #fff;
-    border-radius: 50%;
-    transition: transform 0.2s ease;
-    box-shadow: 0 1px 3px var(--shadow);
-  }
-  .switch input:checked ~ .thumb {
-    transform: translateX(18px);
   }
   .times {
-    border-top: 1px solid var(--line);
-    margin-top: 12px;
-    padding-top: 12px;
+    display: grid;
+    gap: 8px;
   }
-  .times-hint {
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    margin: 0 0 10px;
+  .hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
   }
   .time-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 8px;
   }
   .time-row input {
-    flex: 1;
+    margin-top: 0;
   }
-  .icon-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    border: 1px solid var(--line);
-    background: var(--page);
-    color: var(--alert);
-    border-radius: 10px;
-    cursor: pointer;
-  }
-  .btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 12px 18px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--bg);
+  .ghost {
+    align-self: start;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 99px;
+    background: none;
     color: var(--ink);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
+    font: inherit;
+    font-weight: 700;
     cursor: pointer;
-    text-decoration: none;
-  }
-  .btn:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-  .btn-block {
-    width: 100%;
-  }
-  .btn-outline {
-    background: transparent;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--blue-deep), var(--pink-deep));
-    color: #fff;
-    border: none;
-  }
-  .actions {
-    display: flex;
-    gap: 12px;
-  }
-  .actions .btn {
-    flex: 1;
   }
 </style>

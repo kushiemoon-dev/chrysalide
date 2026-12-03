@@ -1,21 +1,24 @@
 <script lang="ts">
   import '../app.css'
   import { page } from '$app/state'
+  import { goto } from '$app/navigation'
   import { theme } from '#lib/theme.svelte.ts'
   import { i18n } from '#lib/i18n.svelte.ts'
+  import { prefs } from '#lib/preferences.svelte.ts'
+  import { syncLegacyProfile, markStartupDone } from '#lib/profile.ts'
+  import { completeOnboarding, isOnboardingComplete } from '#lib/onboarding.ts'
+  import { hasAnyData, shouldRedirectToOnboarding } from '#lib/nav.ts'
   import {
     isNotificationEnabled,
     startReminderService,
     stopReminderService,
   } from '#lib/notification-scheduler.ts'
-  import AuroraBackground from '#lib/components/ui/AuroraBackground.svelte'
-  import GlassNav from '#lib/components/ui/GlassNav.svelte'
-  import DesktopNav from '#lib/components/ui/DesktopNav.svelte'
-  import { getContentWidthClass } from '#lib/content-width.ts'
+  import SideNav from '#lib/components/shell/SideNav.svelte'
+  import BottomBar from '#lib/components/shell/BottomBar.svelte'
+  import Toast from '#lib/components/kit/Toast.svelte'
 
   let { children } = $props()
 
-  let widthClass = $derived(getContentWidthClass(page.url.pathname))
   let isOnboarding = $derived(page.url.pathname.startsWith('/onboarding'))
 
   $effect(() => {
@@ -28,6 +31,26 @@
 
   $effect(() => {
     document.documentElement.classList.toggle('reduce-motion', theme.config.reducedMotion)
+  })
+
+  // First load: preferences, v2 profile catch-up, then the first-run guard.
+  // An account that already holds data is marked as done, never sent to the first steps.
+  $effect(() => {
+    void (async () => {
+      try {
+        await prefs.load()
+        await syncLegacyProfile()
+        const data = await hasAnyData()
+        if (data && !isOnboardingComplete()) completeOnboarding()
+        if (shouldRedirectToOnboarding(page.url.pathname, isOnboardingComplete(), data)) {
+          await goto('/onboarding', { replaceState: true })
+        }
+      } catch (error) {
+        console.error('[Shell] Startup checks failed:', error)
+      } finally {
+        markStartupDone()
+      }
+    })()
   })
 
   $effect(() => {
@@ -45,55 +68,45 @@
   })
 </script>
 
-<AuroraBackground />
-
-<div class="content {widthClass}">
-  {@render children()}
-</div>
-
-<GlassNav />
-{#if !isOnboarding}
-  <DesktopNav />
+{#if isOnboarding}
+  <main class="solo">
+    {@render children()}
+  </main>
+{:else}
+  <div class="app">
+    <SideNav />
+    <main>
+      {@render children()}
+    </main>
+  </div>
+  <BottomBar />
 {/if}
+<Toast />
 
 <style>
-  .content {
-    position: relative;
-    z-index: 1;
-    max-width: 480px;
+  .app {
+    display: grid;
+    grid-template-columns: 216px minmax(0, 1fr);
+    gap: 36px;
+    max-width: 1260px;
     margin: 0 auto;
-    padding: 26px 22px 110px;
+    padding: 0 24px;
+  }
+  main {
+    min-width: 0;
+    padding: 26px 0 60px;
+  }
+  .solo {
     min-height: 100vh;
   }
 
-  @media (min-width: 1024px) {
-    .content {
-      --rail: 260px;
-      margin: 0 auto 0 var(--rail);
-      padding: 56px 24px 70px;
+  @media (max-width: 860px) {
+    .app {
+      display: block;
+      padding: 0 14px;
     }
-    .content.standard {
-      --content-max: 640px;
-    }
-    .content.large {
-      --content-max: 960px;
-    }
-    .content.dashboard {
-      --content-max: 1180px;
-    }
-    /* Centred in the space that remains to the right of the fixed nav rail.
-       `margin: 0 auto` would centre in the full viewport instead, which pins the
-       box to the left edge of that remaining space on wide screens. */
-    .content.standard,
-    .content.large,
-    .content.dashboard {
-      max-width: var(--content-max);
-      margin-left: calc(var(--rail) + max(0px, (100% - var(--rail) - var(--content-max)) / 2));
-    }
-    .content.onboarding {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 26px 22px 110px;
+    main {
+      padding: 18px 0 110px;
     }
   }
 </style>
