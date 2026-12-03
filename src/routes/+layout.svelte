@@ -95,9 +95,7 @@
     padding: 26px 0 60px;
   }
   .solo {
-    max-width: 560px;
-    margin: 0 auto;
-    padding: 26px 22px 60px;
+    min-height: 100vh;
   }
 
   @media (max-width: 860px) {

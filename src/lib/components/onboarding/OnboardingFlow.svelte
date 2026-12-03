@@ -117,7 +117,7 @@
   }
 </script>
 
-<main>
+<div class="flow">
   <header>
     <StonePath steps={stones} />
     <p class="count">{i18n.tf('onb.stepOf', { n: index + 1, total: ONBOARDING_STEPS.length })}</p>
@@ -239,7 +239,7 @@
       <Blahaj {percent} label={i18n.tf('onb.blahaj', { percent })} />
     </div>
   </div>
-</main>
+</div>
 
 <Confetti fire={celebrate} />
 <QRImportDialog
@@ -248,7 +248,7 @@
 />
 
 <style>
-  main {
+  .flow {
     display: grid;
     gap: 28px;
     min-height: 100vh;

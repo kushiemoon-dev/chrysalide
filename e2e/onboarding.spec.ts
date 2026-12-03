@@ -23,6 +23,13 @@ test.describe('Premiers pas', () => {
     await expect(page.getByTestId('side-nav')).toHaveCount(0)
   })
 
+  test('à 1280 px la page prend la largeur de la grille, pas celle du texte', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.goto('/onboarding', { waitUntil: 'networkidle' })
+    const box = await page.locator('main').first().boundingBox()
+    expect(box?.width ?? 0).toBeGreaterThan(900)
+  })
+
   test('parcours complet jusqu’aux confettis et à Aujourd’hui', async ({ page }) => {
     await page.goto('/onboarding', { waitUntil: 'networkidle' })
     await page.getByRole('button', { name: 'Continuer' }).click()
