@@ -25,6 +25,7 @@
   import { estimateStockDaysRemaining } from '#lib/notifications.ts'
   import { runAutoValidationCatchUp } from '#lib/auto-validation-catchup.ts'
   import { getNextApplicationZone } from '#lib/utils.ts'
+  import { zoneLabel } from '#lib/zone-labels.ts'
   import { rangeContextFor } from '#lib/profile.ts'
   import { rangeFor, readValue } from '#lib/charts/range.ts'
   import {
@@ -230,9 +231,9 @@
                     <p>
                       {doseText(med)}{slot.time ? `, ${slot.time}` : ''}
                       {#if !slot.takenAt && zonesFor(med.method)}
-                        <br />{i18n.t('today.zoneSuggested')}&nbsp;: {zonesFor(med.method)?.labels[
-                          suggestedZone(med) ?? ''
-                        ]}
+                        <br />{i18n.t('today.zoneSuggested')}&nbsp;: {zoneLabel(
+                          suggestedZone(med) ?? zonesFor(med.method)!.order[0]!
+                        )}
                       {/if}
                     </p>
                   </div>
@@ -347,7 +348,7 @@
         {#each zoneList.order as zone (zone)}
           <label class="zone">
             <input type="radio" name="zone" value={zone} bind:group={chosenZone} />
-            {zoneList.labels[zone]}
+            {zoneLabel(zone)}
           </label>
         {/each}
       </fieldset>
