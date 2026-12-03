@@ -24,21 +24,23 @@ _Local-first web app to manage HRT, blood tests, and physical progress_
 
 ## Features
 
-- **HRT Tracking**: Medications, doses, daily intake, stock estimate, patch rotation, missed-dose catch-up
-- **Blood Tests**: Hormone results with context-aware evolution charts and a hematocrit safety threshold
+- **Today**: one page with the day's doses, the next appointment, the latest blood test and a quick mood
+- **HRT Tracking**: Medications, doses, daily intake, undo, stock estimate and restock, injection and patch rotation, missed-dose catch-up, month calendar per medication
+- **Blood Tests**: Hormone results with hand-drawn evolution charts (keyboard and touch crosshair) and a hematocrit safety threshold
 - **Practitioner Export**: PDF/PNG export of blood test and progress charts
 - **Device Sync**: QR code export/import to move your data between devices, no server involved
-- **Resources**: Built-in FAQ and reference pages
-- **Reference Ranges**: Visualization of hormone targets (feminizing/masculinizing)
-- **Physical Progress**: Secure photos, measurements, comparative timeline
-- **Appointments**: Annual calendar, reminders, practitioner management
+- **Resources**: One searchable page for community resources and the FAQ
+- **Reference Ranges**: Hormone targets shown for the feminizing and masculinizing paths, none when no path is chosen
+- **Physical Progress**: Photos that stay on the device, measurements, before/after comparer, option to hide photos
+- **Appointments**: Upcoming and past, reminders, things to prepare, linked practitioners
 - **Practitioner Directory**: Contact info, autocomplete, history
-- **Journal**: Mood tracking, side effects, custom tags
-- **Objectives**: BLAHAJ visual progress, pre-configured templates (HRT, surgeries, legal documents)
+- **Journal**: Mood tracking, side effects, custom tags, private entries
+- **Objectives**: BLAHAJ visual progress, steps with planned dates, pre-configured templates (HRT, surgeries, legal documents)
 - **Multilingual**: available in French, English and German, auto-detected from the browser
 - **100% Local**: Data stored only on your device
 - **PWA**: Installable on mobile/desktop, works offline
-- **Dark Mode**: Dark theme by default, trans flag colors
+- **Your pages**: Choose which pages the menu shows (for example hide Progress)
+- **Dark Mode**: Dark theme by default, light theme available, trans flag colors
 
 ---
 
@@ -152,17 +154,18 @@ Other scripts: `pnpm run check` (svelte-check), `pnpm run lint`, `pnpm run test:
 
 ## Tech Stack
 
-| Component | Technology                                              |
-| --------- | ------------------------------------------------------- |
-| Framework | SvelteKit 2 + Svelte 5, static adapter                  |
-| Language  | TypeScript                                              |
-| UI        | Tailwind CSS v4 + bits-ui                               |
-| Database  | Dexie.js (IndexedDB)                                    |
-| Icons     | Lucide (`@lucide/svelte`)                               |
-| Dates     | date-fns                                                |
-| Export    | jsPDF + modern-screenshot (PDF/PNG), qrcode (QR sync)   |
-| i18n      | Built-in rune-based store, JSON messages (FR / EN / DE) |
-| Tests     | Vitest + Testing Library, Playwright (E2E)              |
+| Component | Technology                                               |
+| --------- | -------------------------------------------------------- |
+| Framework | SvelteKit 3 + Svelte 5, static adapter                   |
+| Language  | TypeScript                                               |
+| UI        | Tailwind CSS v4 + bits-ui                                |
+| Database  | Dexie.js (IndexedDB)                                     |
+| Icons     | Lucide (`@lucide/svelte`)                                |
+| Dates     | date-fns                                                 |
+| Export    | jsPDF + modern-screenshot (PDF/PNG), qrcode (QR sync)    |
+| i18n      | Built-in rune-based store, JSON messages (FR / EN / DE)  |
+| Fonts     | Bricolage Grotesque, Atkinson Hyperlegible (self-hosted) |
+| Tests     | Vitest + Testing Library, Playwright (E2E)               |
 
 ---
 
@@ -171,23 +174,26 @@ Other scripts: `pnpm run check` (svelte-check), `pnpm run lint`, `pnpm run test:
 ```
 src/
 ├── routes/
-│   ├── +page.svelte      # Dashboard
-│   ├── medications/      # Medications module
+│   ├── +page.svelte      # Today
+│   ├── medications/      # Treatments
 │   ├── bloodtests/       # Blood tests
 │   ├── progress/         # Physical progress
-│   ├── appointments/     # Appointments + annual calendar
+│   ├── appointments/     # Appointments
 │   ├── practitioners/    # Practitioner directory
 │   ├── journal/          # Personal journal
 │   ├── objectives/       # Transition objectives
 │   ├── resources/        # Resources + FAQ
-│   ├── onboarding/       # First-run flow
+│   ├── onboarding/       # First steps
 │   └── settings/         # Settings, export/import, QR sync
 ├── lib/
-│   ├── components/       # One folder per module, plus ui/ primitives
-│   ├── db.ts             # Dexie configuration
-│   ├── db-*.ts           # One data-access module per table
+│   ├── components/       # One folder per page, plus kit/ (shared) and shell/ (menu)
+│   ├── pages/            # Page logic in plain TypeScript, unit-tested
+│   ├── charts/           # Scales and reference ranges for the SVG charts
+│   ├── db-schema.ts      # Dexie schema (v9)
+│   ├── db.ts             # Re-exports of the db-*.ts data-access modules
 │   ├── types.ts          # TypeScript types
-│   ├── constants.ts      # Constants
+│   ├── nav.ts            # Menu model and first-run guard
+│   ├── profile.ts        # Transition path and reference-range context
 │   ├── objective-templates.ts  # Pre-configured objective templates
 │   ├── notifications.ts  # Notifications + scheduler
 │   ├── qr-sync.ts        # QR code data transfer
@@ -202,13 +208,14 @@ src/
 
 ## Design
 
-"Soft & Cozy" theme with trans flag colors:
+A calm look where the trans flag colors stay discreet: they mark what is done, never fill a block.
 
-| Color | Hex       | Usage             |
-| ----- | --------- | ----------------- |
-| Blue  | `#5BCEFA` | Accents, links    |
-| Pink  | `#F5A9B8` | Secondary accents |
-| White | `#FFFFFF` | Text, contrasts   |
+| Color  | Hex                                 | Usage             |
+| ------ | ----------------------------------- | ----------------- |
+| Blue   | `#5BCEFA`                           | Accents, links    |
+| Pink   | `#F5A9B8`                           | Secondary accents |
+| Accent | `#C2356B` (light), `#F7A8C4` (dark) | Buttons, focus    |
+| White  | `#FFFFFF`                           | Text, contrasts   |
 
 ---
 
@@ -222,6 +229,6 @@ MIT License. See [LICENSE](LICENSE).
 
 Made with love for the trans community
 
-[Codeberg](https://codeberg.org/kushiemoon-dev/chrysalide) · [GitHub](https://github.com/kushiemoon-dev/chrysalide)
+[GitHub](https://github.com/kushiemoon-dev/chrysalide)
 
 </div>
