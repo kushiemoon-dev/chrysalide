@@ -1856,5 +1856,84 @@
     "open": "Ouvrir le site",
     "noFaq": "Aucune question ne correspond.",
     "themes": "Thèmes"
+  },
+  "sett": {
+    "title": "Réglages",
+    "sections": "Sections",
+    "banner": {
+      "never": "Tes données n'existent que sur cet appareil. Tu n'as pas encore fait de sauvegarde.",
+      "days": "Tes données n'existent que sur cet appareil. Ta dernière sauvegarde date de {days} jours.",
+      "today": "Tes données n'existent que sur cet appareil. Ta dernière sauvegarde date d'aujourd'hui.",
+      "action": "Faire une sauvegarde"
+    },
+    "nav": {
+      "you": "Toi",
+      "appearance": "Apparence",
+      "reminders": "Rappels",
+      "visible": "Ce que tu vois",
+      "data": "Tes données",
+      "danger": "Zone sensible",
+      "about": "À propos"
+    },
+    "you": {
+      "firstName": "Prénom",
+      "pronouns": "Pronoms",
+      "start": "Début du traitement",
+      "path": "Ton parcours",
+      "feminizing": "Féminisant",
+      "masculinizing": "Masculinisant",
+      "nonBinary": "Non binaire",
+      "undecided": "Pas encore décidé",
+      "pathHint": "Ton parcours sert à comparer tes prises de sang à une cible. Sans parcours, aucune cible n'est affichée.",
+      "save": "Enregistrer",
+      "saved": "Profil enregistré."
+    },
+    "appearance": {
+      "theme": "Thème",
+      "language": "Langue",
+      "hidePhotos": "Masquer les photos à l'ouverture",
+      "hidePhotosDesc": "Les photos de Progression restent cachées tant que tu ne les affiches pas."
+    },
+    "reminders": {
+      "discreet": "Rappels discrets",
+      "discreetDesc": "Les rappels ne nomment pas le traitement.",
+      "upcoming": "{count} rendez-vous à venir",
+      "manage": "Gérer mes rendez-vous"
+    },
+    "visible": {
+      "progress": "Progression",
+      "progressDesc": "Mesures, photos et comparaison avant et après",
+      "costs": "Suivi des coûts",
+      "costsDesc": "Afficher le reste à charge sur les rendez-vous"
+    },
+    "data": {
+      "inventory": "Ce que contient cet appareil",
+      "includePhotos": "Inclure les photos dans la sauvegarde",
+      "export": "Exporter un fichier",
+      "exported": "Sauvegarde exportée.",
+      "qr": "Transférer par code QR",
+      "import": "Importer une sauvegarde",
+      "inventoryLabels": {
+        "medications": "Traitements",
+        "medicationLogs": "Prises",
+        "bloodTests": "Bilans",
+        "appointments": "Rendez-vous",
+        "journalEntries": "Entrées de journal",
+        "objectives": "Objectifs",
+        "practitioners": "Praticiens",
+        "physicalProgress": "Points d'étape"
+      }
+    },
+    "danger": {
+      "word": "EFFACER",
+      "desc": "Supprimer toutes les données de cet appareil. C'est définitif.",
+      "type": "Écris {word} pour débloquer",
+      "typeLabel": "Mot de confirmation",
+      "erase": "Tout effacer"
+    },
+    "about": {
+      "version": "Version",
+      "text": "Chrysalide est un suivi médical personnel pour les personnes trans. Tout reste sur ton appareil, aucun serveur."
+    }
   }
 }

@@ -1861,5 +1861,84 @@
     "open": "Website öffnen",
     "noFaq": "Keine Frage passt.",
     "themes": "Themen"
+  },
+  "sett": {
+    "title": "Einstellungen",
+    "sections": "Bereiche",
+    "banner": {
+      "never": "Deine Daten existieren nur auf diesem Gerät. Du hast noch keine Sicherung gemacht.",
+      "days": "Deine Daten existieren nur auf diesem Gerät. Deine letzte Sicherung ist {days} Tage alt.",
+      "today": "Deine Daten existieren nur auf diesem Gerät. Deine letzte Sicherung ist von heute.",
+      "action": "Sicherung erstellen"
+    },
+    "nav": {
+      "you": "Du",
+      "appearance": "Aussehen",
+      "reminders": "Erinnerungen",
+      "visible": "Was du siehst",
+      "data": "Deine Daten",
+      "danger": "Sensibler Bereich",
+      "about": "Über"
+    },
+    "you": {
+      "firstName": "Vorname",
+      "pronouns": "Pronomen",
+      "start": "Beginn der Behandlung",
+      "path": "Dein Weg",
+      "feminizing": "Feminisierend",
+      "masculinizing": "Maskulinisierend",
+      "nonBinary": "Nicht binär",
+      "undecided": "Noch nicht entschieden",
+      "pathHint": "Dein Weg dient dazu, deine Blutwerte mit einem Zielbereich zu vergleichen. Ohne Weg wird kein Zielbereich angezeigt.",
+      "save": "Speichern",
+      "saved": "Profil gespeichert."
+    },
+    "appearance": {
+      "theme": "Design",
+      "language": "Sprache",
+      "hidePhotos": "Fotos beim Öffnen ausblenden",
+      "hidePhotosDesc": "Die Fotos im Fortschritt bleiben verborgen, bis du sie einblendest."
+    },
+    "reminders": {
+      "discreet": "Diskrete Erinnerungen",
+      "discreetDesc": "Erinnerungen nennen die Behandlung nicht.",
+      "upcoming": "{count} bevorstehende Termine",
+      "manage": "Meine Termine verwalten"
+    },
+    "visible": {
+      "progress": "Fortschritt",
+      "progressDesc": "Maße, Fotos und Vorher-nachher-Vergleich",
+      "costs": "Kostenverfolgung",
+      "costsDesc": "Den Eigenanteil bei Terminen anzeigen"
+    },
+    "data": {
+      "inventory": "Was dieses Gerät enthält",
+      "includePhotos": "Fotos in die Sicherung aufnehmen",
+      "export": "Datei exportieren",
+      "exported": "Sicherung exportiert.",
+      "qr": "Per QR-Code übertragen",
+      "import": "Sicherung importieren",
+      "inventoryLabels": {
+        "medications": "Behandlungen",
+        "medicationLogs": "Einnahmen",
+        "bloodTests": "Befunde",
+        "appointments": "Termine",
+        "journalEntries": "Tagebucheinträge",
+        "objectives": "Ziele",
+        "practitioners": "Behandler·innen",
+        "physicalProgress": "Meilensteine"
+      }
+    },
+    "danger": {
+      "word": "LÖSCHEN",
+      "desc": "Alle Daten auf diesem Gerät löschen. Das ist endgültig.",
+      "type": "Tippe {word} zum Entsperren",
+      "typeLabel": "Bestätigungswort",
+      "erase": "Alles löschen"
+    },
+    "about": {
+      "version": "Version",
+      "text": "Chrysalide ist eine persönliche medizinische Begleitung für trans Personen. Alles bleibt auf deinem Gerät, kein Server."
+    }
   }
 }

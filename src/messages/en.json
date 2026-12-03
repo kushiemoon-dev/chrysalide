@@ -1850,5 +1850,84 @@
     "open": "Open the site",
     "noFaq": "No question matches.",
     "themes": "Themes"
+  },
+  "sett": {
+    "title": "Settings",
+    "sections": "Sections",
+    "banner": {
+      "never": "Your data only exists on this device. You have not made a backup yet.",
+      "days": "Your data only exists on this device. Your last backup is {days} days old.",
+      "today": "Your data only exists on this device. Your last backup is from today.",
+      "action": "Make a backup"
+    },
+    "nav": {
+      "you": "You",
+      "appearance": "Appearance",
+      "reminders": "Reminders",
+      "visible": "What you see",
+      "data": "Your data",
+      "danger": "Sensitive zone",
+      "about": "About"
+    },
+    "you": {
+      "firstName": "First name",
+      "pronouns": "Pronouns",
+      "start": "Treatment start",
+      "path": "Your path",
+      "feminizing": "Feminizing",
+      "masculinizing": "Masculinizing",
+      "nonBinary": "Non-binary",
+      "undecided": "Not decided yet",
+      "pathHint": "Your path is used to compare your blood tests with a target. Without a path, no target is shown.",
+      "save": "Save",
+      "saved": "Profile saved."
+    },
+    "appearance": {
+      "theme": "Theme",
+      "language": "Language",
+      "hidePhotos": "Hide photos when opening",
+      "hidePhotosDesc": "Progress photos stay hidden until you show them."
+    },
+    "reminders": {
+      "discreet": "Discreet reminders",
+      "discreetDesc": "Reminders do not name the treatment.",
+      "upcoming": "{count} upcoming appointments",
+      "manage": "Manage my appointments"
+    },
+    "visible": {
+      "progress": "Progress",
+      "progressDesc": "Measures, photos and before and after comparison",
+      "costs": "Cost tracking",
+      "costsDesc": "Show the out-of-pocket cost on appointments"
+    },
+    "data": {
+      "inventory": "What this device holds",
+      "includePhotos": "Include photos in the backup",
+      "export": "Export a file",
+      "exported": "Backup exported.",
+      "qr": "Transfer by QR code",
+      "import": "Import a backup",
+      "inventoryLabels": {
+        "medications": "Treatments",
+        "medicationLogs": "Doses",
+        "bloodTests": "Tests",
+        "appointments": "Appointments",
+        "journalEntries": "Journal entries",
+        "objectives": "Goals",
+        "practitioners": "Practitioners",
+        "physicalProgress": "Milestones"
+      }
+    },
+    "danger": {
+      "word": "DELETE",
+      "desc": "Delete all the data on this device. This is final.",
+      "type": "Type {word} to unlock",
+      "typeLabel": "Confirmation word",
+      "erase": "Erase everything"
+    },
+    "about": {
+      "version": "Version",
+      "text": "Chrysalide is a personal medical tracker for trans people. Everything stays on your device, no server."
+    }
   }
 }

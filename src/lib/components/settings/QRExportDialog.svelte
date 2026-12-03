@@ -1,6 +1,8 @@
 <script lang="ts">
   import QRCode from 'qrcode'
   import { generateExportQRData, type DataChunk } from '#lib/qr-sync.ts'
+  import { markBackupDone } from '#lib/db-export-import.ts'
+  import { prefs } from '#lib/preferences.svelte.ts'
   import { i18n } from '#lib/i18n.svelte.ts'
   import QrCode from '@lucide/svelte/icons/qr-code'
   import ChevronLeft from '@lucide/svelte/icons/chevron-left'
@@ -45,6 +47,9 @@
       const { chunks: exportChunks } = await generateExportQRData()
       chunks = exportChunks
       currentIndex = 0
+      // Showing the codes counts as a backup (D13)
+      await markBackupDone()
+      await prefs.load()
     } catch (e) {
       error = e instanceof Error ? e.message : i18n.t('sync.export.generationError')
     } finally {
