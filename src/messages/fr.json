@@ -20,12 +20,9 @@
     "saving": "Enregistrement..."
   },
   "nav": {
-    "home": "Accueil",
     "medications": "Traitements",
     "bloodtests": "Prises de sang",
-    "more": "Plus",
     "settings": "Réglages",
-    "evolution": "Évolution",
     "journal": "Journal",
     "objectives": "Objectifs",
     "appointments": "Rendez-vous",
@@ -37,7 +34,8 @@
       "daily": "Quotidien",
       "health": "Santé",
       "path": "Parcours"
-    }
+    },
+    "label": "Navigation principale"
   },
   "settings": {
     "title": "Réglages",

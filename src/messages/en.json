@@ -20,12 +20,9 @@
     "saving": "Saving..."
   },
   "nav": {
-    "home": "Home",
     "medications": "Treatments",
     "bloodtests": "Blood tests",
-    "more": "More",
     "settings": "Settings",
-    "evolution": "Progress",
     "journal": "Journal",
     "objectives": "Goals",
     "appointments": "Appointments",
@@ -37,7 +34,8 @@
       "daily": "Daily",
       "health": "Health",
       "path": "Path"
-    }
+    },
+    "label": "Main navigation"
   },
   "settings": {
     "title": "Settings",

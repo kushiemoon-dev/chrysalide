@@ -259,7 +259,7 @@ test.describe('Rattrapage de la validation automatique', () => {
 
     await createMedicationWithStartDate(page, 'Dashboard E2E', daysAgo(5))
 
-    await page.getByRole('link', { name: 'Accueil' }).click()
+    await page.getByRole('link', { name: "Aujourd'hui", exact: true }).click()
     await expect(page).toHaveURL('/')
 
     await waitForLogCount(page, 6)
@@ -284,13 +284,13 @@ test.describe('Rattrapage de la validation automatique', () => {
 
     // Successive visits, each screen triggering its own catch-up: dashboard,
     // then calendar, then back to the medications list.
-    await page.getByRole('link', { name: 'Accueil' }).click()
+    await page.getByRole('link', { name: "Aujourd'hui", exact: true }).click()
     await expect(page).toHaveURL('/')
-    await page.getByRole('link', { name: 'Medocs' }).click()
+    await page.getByRole('link', { name: 'Traitements', exact: true }).click()
     await expect(page).toHaveURL('/medications')
     await page.getByRole('link', { name: 'Calendrier des prises' }).click()
     await expect(page).toHaveURL('/medications/calendar')
-    await page.getByRole('link', { name: 'Medocs' }).click()
+    await page.getByRole('link', { name: 'Traitements', exact: true }).click()
     await expect(page).toHaveURL('/medications')
 
     // Doses due since day -5, excluding today (see AC-9 above); the
@@ -316,9 +316,9 @@ test.describe('Rattrapage désactivé', () => {
   test('ne valide aucune prise quand le rattrapage est désactivé (AC-12)', async ({ page }) => {
     await createMedicationWithStartDate(page, 'Désactivé E2E', daysAgo(5))
 
-    await page.getByRole('link', { name: 'Accueil' }).click()
+    await page.getByRole('link', { name: "Aujourd'hui", exact: true }).click()
     await expect(page).toHaveURL('/')
-    await page.getByRole('link', { name: 'Medocs' }).click()
+    await page.getByRole('link', { name: 'Traitements', exact: true }).click()
     await expect(page).toHaveURL('/medications')
     await page.getByRole('link', { name: 'Calendrier des prises' }).click()
     await expect(page).toHaveURL('/medications/calendar')

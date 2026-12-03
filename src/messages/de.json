@@ -20,12 +20,9 @@
     "saving": "Wird gespeichert..."
   },
   "nav": {
-    "home": "Start",
     "medications": "Behandlungen",
     "bloodtests": "Blutwerte",
-    "more": "Mehr",
     "settings": "Einstellungen",
-    "evolution": "Fortschritt",
     "journal": "Tagebuch",
     "objectives": "Ziele",
     "appointments": "Termine",
@@ -37,7 +34,8 @@
       "daily": "Alltag",
       "health": "Gesundheit",
       "path": "Weg"
-    }
+    },
+    "label": "Hauptnavigation"
   },
   "settings": {
     "title": "Einstellungen",

@@ -13,9 +13,9 @@ describe('i18n', () => {
 
   it('t() resolves a nested key for the current locale', () => {
     i18n.setLocale('en')
-    expect(i18n.t('nav.home')).toBe('Home')
+    expect(i18n.t('nav.today')).toBe('Today')
     i18n.setLocale('fr')
-    expect(i18n.t('nav.home')).toBe('Accueil')
+    expect(i18n.t('nav.today')).toBe("Aujourd'hui")
   })
 
   it('t() returns the key itself when missing everywhere', () => {

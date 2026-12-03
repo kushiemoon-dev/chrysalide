@@ -22,3 +22,39 @@ export async function resetDatabase(page: Page) {
     indexedDB.deleteDatabase('ChrysalideDB')
   })
 }
+
+/**
+ * Add a record straight into an IndexedDB store of the app database. Waits for
+ * the app to create the database first (Dexie multiplies its version by 10).
+ */
+export async function seedRecord(page: Page, store: string, value: Record<string, unknown>) {
+  await page.evaluate(
+    async ([name, record]) => {
+      const ready = async () => {
+        const all = await indexedDB.databases()
+        return all.some((d) => d.name === 'ChrysalideDB' && (d.version ?? 0) >= 90)
+      }
+      for (let i = 0; i < 100 && !(await ready()); i++) {
+        await new Promise((r) => setTimeout(r, 50))
+      }
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const open = indexedDB.open('ChrysalideDB')
+        open.onerror = () => reject(open.error)
+        open.onsuccess = () => resolve(open.result)
+      })
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(name as string, 'readwrite')
+        tx.objectStore(name as string).put(record)
+        tx.oncomplete = () => resolve()
+        tx.onerror = () => reject(tx.error)
+      })
+      db.close()
+    },
+    [store, value] as const
+  )
+}
+
+/** Write a Dexie preference (table `preferences`, key/value). */
+export async function setPreferenceRaw(page: Page, key: string, value: unknown) {
+  await seedRecord(page, 'preferences', { key, value })
+}

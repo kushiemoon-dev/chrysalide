@@ -24,21 +24,15 @@ test.describe('Navigation principale', () => {
     await expect(page.getByRole('link', { name: 'Ajouter un RDV' })).toBeVisible()
   })
 
-  test('la barre de navigation inférieure est visible', async ({ page }) => {
+  test('navigation vers Traitements via le menu', async ({ page }) => {
     await page.goto('/')
-    const nav = page.getByRole('navigation')
-    await expect(nav).toBeVisible()
-  })
-
-  test('navigation vers Médicaments via la bottom nav', async ({ page }) => {
-    await page.goto('/')
-    await page.getByRole('link', { name: /Medocs/i }).click()
+    await page.getByTestId('side-nav').getByRole('link', { name: 'Traitements' }).click()
     await expect(page).toHaveURL(/\/medications/)
   })
 
-  test('navigation vers Analyses via la bottom nav', async ({ page }) => {
+  test('navigation vers Prises de sang via le menu', async ({ page }) => {
     await page.goto('/')
-    await page.getByRole('link', { name: /Analyses/i }).click()
+    await page.getByTestId('side-nav').getByRole('link', { name: 'Prises de sang' }).click()
     await expect(page).toHaveURL(/\/bloodtests/)
   })
 
