@@ -1410,6 +1410,11 @@
     },
     "checklist": {
       "count": "{done} of {total}"
+    },
+    "stone": {
+      "done": "done",
+      "next": "next step",
+      "todo": "to do"
     }
   }
 }

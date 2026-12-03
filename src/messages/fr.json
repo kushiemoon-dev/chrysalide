@@ -1416,6 +1416,11 @@
     },
     "checklist": {
       "count": "{done} sur {total}"
+    },
+    "stone": {
+      "done": "faite",
+      "next": "prochaine étape",
+      "todo": "à faire"
     }
   }
 }
