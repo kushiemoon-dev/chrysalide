@@ -1828,5 +1828,27 @@
       "empty": "Add at least a photo, a measure or a note.",
       "date": "Pick a date."
     }
+  },
+  "res": {
+    "searchLabel": "Search resources and the FAQ",
+    "savedTitle": "What you kept",
+    "savedNone": "Nothing kept yet.",
+    "save": "Keep",
+    "unsave": "Remove",
+    "saveLabel": "Keep {name}",
+    "unsaveLabel": "Remove {name}",
+    "suggestionsTitle": "Based on where you are",
+    "suggestionsNone": "Add a goal to see suggestions here.",
+    "urgentTitle": "Need to talk to someone, right now?",
+    "urgentText": "3114 is the French national suicide prevention number. It is free and answers day and night.",
+    "urgentCall": "Call 3114",
+    "faqTitle": "Frequently asked questions",
+    "free": "Free",
+    "online": "Online",
+    "english": "In English",
+    "multi": "Several languages",
+    "open": "Open the site",
+    "noFaq": "No question matches.",
+    "themes": "Themes"
   }
 }

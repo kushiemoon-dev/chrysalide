@@ -1834,5 +1834,27 @@
       "empty": "Ajoute au moins une photo, une mesure ou une note.",
       "date": "Choisis une date."
     }
+  },
+  "res": {
+    "searchLabel": "Chercher dans les ressources et la FAQ",
+    "savedTitle": "Ce que tu as gardé",
+    "savedNone": "Rien de gardé pour l'instant.",
+    "save": "Garder",
+    "unsave": "Retirer",
+    "saveLabel": "Garder {name}",
+    "unsaveLabel": "Retirer {name}",
+    "suggestionsTitle": "Selon où tu en es",
+    "suggestionsNone": "Ajoute un objectif pour voir des suggestions ici.",
+    "urgentTitle": "Besoin de parler à quelqu'un, tout de suite ?",
+    "urgentText": "Le 3114 est le numéro national de prévention du suicide. Il est gratuit et répond jour et nuit.",
+    "urgentCall": "Appeler le 3114",
+    "faqTitle": "Questions fréquentes",
+    "free": "Gratuit",
+    "online": "En ligne",
+    "english": "En anglais",
+    "multi": "Plusieurs langues",
+    "open": "Ouvrir le site",
+    "noFaq": "Aucune question ne correspond.",
+    "themes": "Thèmes"
   }
 }

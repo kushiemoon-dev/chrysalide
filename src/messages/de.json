@@ -1839,5 +1839,27 @@
       "empty": "Füge mindestens ein Foto, ein Maß oder eine Notiz hinzu.",
       "date": "Wähle ein Datum."
     }
+  },
+  "res": {
+    "searchLabel": "Ressourcen und FAQ durchsuchen",
+    "savedTitle": "Was du behalten hast",
+    "savedNone": "Noch nichts behalten.",
+    "save": "Behalten",
+    "unsave": "Entfernen",
+    "saveLabel": "{name} behalten",
+    "unsaveLabel": "{name} entfernen",
+    "suggestionsTitle": "Passend zu deinem Stand",
+    "suggestionsNone": "Füge ein Ziel hinzu, um hier Vorschläge zu sehen.",
+    "urgentTitle": "Du musst jetzt mit jemandem sprechen?",
+    "urgentText": "Die 3114 ist die französische nationale Nummer zur Suizidprävention. Sie ist kostenlos und Tag und Nacht erreichbar.",
+    "urgentCall": "3114 anrufen",
+    "faqTitle": "Häufige Fragen",
+    "free": "Kostenlos",
+    "online": "Online",
+    "english": "Auf Englisch",
+    "multi": "Mehrere Sprachen",
+    "open": "Website öffnen",
+    "noFaq": "Keine Frage passt.",
+    "themes": "Themen"
   }
 }
