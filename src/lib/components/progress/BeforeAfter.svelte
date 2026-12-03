@@ -163,6 +163,16 @@
     );
     color: var(--muted);
     font-weight: 700;
+    text-align: center;
+    box-sizing: border-box;
+    padding-inline: 12px;
+  }
+  /* Centre the text in the half that shows, not across the whole picture */
+  .before .flat {
+    padding-right: calc(100% - var(--cut) + 12px);
+  }
+  .after .flat {
+    padding-left: calc(var(--cut) + 12px);
   }
   .tag {
     position: absolute;

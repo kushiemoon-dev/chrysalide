@@ -1,7 +1,7 @@
 <script lang="ts">
   import { format } from 'date-fns'
   import { i18n, getDateLocale } from '#lib/i18n.svelte.ts'
-  import type { TimelineBar } from '#lib/pages/medications.ts'
+  import { timelineTickFormat, type TimelineBar } from '#lib/pages/medications.ts'
 
   let { bars, selectedId, now }: { bars: TimelineBar[]; selectedId?: number; now: Date } = $props()
 
@@ -40,7 +40,7 @@
       <span>
         {i === ticks.length - 1
           ? i18n.t('meds.timelineNow')
-          : format(tick, 'MMM yyyy', { locale: locale() })}
+          : format(tick, timelineTickFormat(span), { locale: locale() })}
       </span>
     {/each}
   </div>

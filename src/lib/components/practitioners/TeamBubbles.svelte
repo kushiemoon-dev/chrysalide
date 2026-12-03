@@ -20,14 +20,18 @@
     <li>
       <a
         href={`/practitioners/${bubble.id}`}
-        class={bubble.tint}
         aria-current={bubble.id === selectedId}
         aria-label={nameOf(bubble.id)}
         title={nameOf(bubble.id)}
-        style:width={`${bubble.size}px`}
-        style:height={`${bubble.size}px`}
       >
-        {bubble.initials}
+        <span
+          class={`dot ${bubble.tint}`}
+          style:width={`${bubble.size}px`}
+          style:height={`${bubble.size}px`}>{bubble.initials}</span
+        >
+        <span class="name" style:max-width={`${Math.max(bubble.size, 88)}px`}
+          >{nameOf(bubble.id)}</span
+        >
       </a>
     </li>
   {/each}
@@ -37,44 +41,58 @@
   ul {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
+    align-items: flex-start;
+    gap: 14px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
   a {
     display: grid;
+    justify-items: center;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .dot {
+    display: grid;
     place-items: center;
     border-radius: 50%;
     color: #14202e;
     font-family: var(--font-display);
     font-weight: 700;
-    text-decoration: none;
     border: 3px solid transparent;
     transition: transform 0.2s var(--ease);
   }
-  a.b {
+  .dot.b {
     background: var(--tint-b);
   }
-  a.p {
+  .dot.p {
     background: var(--tint-p);
   }
-  a:hover {
+  a:hover .dot {
     transform: scale(1.06);
   }
-  a[aria-current='true'] {
+  a[aria-current='true'] .dot {
     border-color: var(--ink);
+  }
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 700;
   }
   a:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
+    border-radius: 12px;
   }
   @media (prefers-reduced-motion: reduce) {
-    a {
+    .dot {
       transition: none;
     }
-    a:hover {
+    a:hover .dot {
       transform: none;
     }
   }

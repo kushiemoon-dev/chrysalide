@@ -73,6 +73,26 @@ test.describe('Progression', () => {
     await expect(page.getByText('1 an et 9 mois de traitement')).toBeVisible()
   })
 
+  test('comparateur : le texte « pas de photo » reste du côté visible, à gauche du curseur', async ({
+    page,
+  }) => {
+    await seedEntries(page, series)
+    await page.goto('/progress', { waitUntil: 'networkidle' })
+    await expect(page.getByText('Pas encore de photo.')).toBeVisible()
+    const edges = await page.evaluate(() => {
+      const flat = [...document.querySelectorAll('.flat')].find((e) =>
+        e.textContent?.includes('Pas encore')
+      )!
+      const range = document.createRange()
+      range.selectNodeContents(flat)
+      return {
+        textRight: range.getBoundingClientRect().right,
+        handleLeft: document.querySelector('.handle')!.getBoundingClientRect().left,
+      }
+    })
+    expect(edges.textRight).toBeLessThanOrEqual(edges.handleLeft + 1)
+  })
+
   test('le comparateur : deux photos, poignée au clavier, périodes', async ({ page }) => {
     await seedEntries(page, series)
     await page.goto('/progress')

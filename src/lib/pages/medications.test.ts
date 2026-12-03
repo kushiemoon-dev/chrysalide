@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { treatmentTimeline, monthGrid, stockLabel, nextZoneSentence } from './medications'
+import { format } from 'date-fns'
+import {
+  treatmentTimeline,
+  monthGrid,
+  stockLabel,
+  nextZoneSentence,
+  timelineTickFormat,
+} from './medications'
 import type { Medication, MedicationLog, TreatmentChange } from '../types'
 
 function med(overrides: Partial<Medication> = {}): Medication {
@@ -149,5 +156,26 @@ describe('nextZoneSentence', () => {
   it('loops over the order', () => {
     expect(nextZoneSentence(order, 'c' as never)).toEqual({ today: 'a', next: 'b' })
     expect(nextZoneSentence(order, 'b' as never)).toEqual({ today: 'c', next: 'a' })
+  })
+})
+
+describe('timelineTickFormat', () => {
+  const day = 86_400_000
+  it('donne le jour et le mois quand la période tient dans l’année', () => {
+    expect(timelineTickFormat(30 * day)).toBe('d MMM')
+    expect(timelineTickFormat(200 * day)).toBe('d MMM')
+  })
+  it('donne le mois et l’année quand la période dépasse un an', () => {
+    expect(timelineTickFormat(400 * day)).toBe('MMM yyyy')
+  })
+  it('deux repères voisins ne portent jamais la même étiquette', () => {
+    for (const days of [10, 30, 120, 364, 366, 900]) {
+      const span = days * day
+      const start = new Date(2026, 0, 3).getTime()
+      const labels = [0, 0.25, 0.5, 0.75].map((f) =>
+        format(new Date(start + span * f), timelineTickFormat(span))
+      )
+      expect(new Set(labels).size).toBe(4)
+    }
   })
 })

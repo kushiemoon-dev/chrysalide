@@ -7,6 +7,7 @@
   import PageHeader from '#lib/components/kit/PageHeader.svelte'
   import Block from '#lib/components/kit/Block.svelte'
   import ListDetail from '#lib/components/kit/ListDetail.svelte'
+  import FilterChips from '#lib/components/kit/FilterChips.svelte'
   import TeamBubbles from './TeamBubbles.svelte'
   import PractitionerList from './PractitionerList.svelte'
   import PractitionerDetail from './PractitionerDetail.svelte'
@@ -76,12 +77,14 @@
               placeholder={i18n.t('team.searchPlaceholder')}
               bind:value={query}
             />
-            <select aria-label={i18n.t('team.specialtyFilter')} bind:value={specialty}>
-              <option value="all">{i18n.t('practitioners.list.allTypes')}</option>
-              {#each specialties as s (s)}
-                <option value={s}>{i18n.t(`appointments.types.${s}`)}</option>
-              {/each}
-            </select>
+            <FilterChips
+              options={[
+                { value: 'all', label: i18n.t('practitioners.list.allTypes') },
+                ...specialties.map((s) => ({ value: s, label: i18n.t(`appointments.types.${s}`) })),
+              ]}
+              value={specialty}
+              onchange={(value) => (specialty = value as 'all' | AppointmentType)}
+            />
           </div>
           {#if shown.length === 0}
             <p class="hint pad">{i18n.t('team.noResults')}</p>
@@ -150,8 +153,7 @@
     gap: 8px;
     padding: 8px;
   }
-  input,
-  select {
+  input {
     width: 100%;
     padding: 11px 14px;
     border: 1.5px solid var(--line);
@@ -160,8 +162,7 @@
     color: var(--ink);
     font: inherit;
   }
-  input:focus-visible,
-  select:focus-visible {
+  input:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 2px;
   }
