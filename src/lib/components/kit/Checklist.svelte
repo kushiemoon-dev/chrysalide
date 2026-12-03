@@ -14,7 +14,7 @@
   let doneCount = $derived(items.filter((item) => item.done).length)
 
   function toggle(index: number, done: boolean) {
-    onchange(items.map((item, i) => (i === index ? { ...item, done } : item)))
+    onchange(items.map((item, i) => ({ text: item.text, done: i === index ? done : item.done })))
   }
 
   function add(event: KeyboardEvent) {
@@ -22,7 +22,7 @@
     event.preventDefault()
     const text = draft.trim()
     if (!text) return
-    onchange([...items, { text, done: false }])
+    onchange([...items.map(({ text: t, done }) => ({ text: t, done })), { text, done: false }])
     draft = ''
   }
 </script>

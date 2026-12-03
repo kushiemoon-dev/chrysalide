@@ -36,6 +36,15 @@ describe('Checklist', () => {
     expect(items).toHaveLength(2)
   })
 
+  it('rend de nouveaux objets, jamais ceux reçus (un proxy $state ne se clone pas en IndexedDB)', async () => {
+    const onchange = setup()
+    const field = screen.getByLabelText('Ajouter une ligne')
+    await fireEvent.input(field, { target: { value: 'Mutuelle' } })
+    await fireEvent.keyDown(field, { key: 'Enter' })
+    const emitted = onchange.mock.calls[0]![0] as object[]
+    for (const item of emitted) expect(items).not.toContain(item)
+  })
+
   it('refuse une ligne vide ou faite d’espaces', async () => {
     const onchange = setup()
     const field = screen.getByLabelText('Ajouter une ligne')

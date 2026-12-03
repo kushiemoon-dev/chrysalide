@@ -9,6 +9,7 @@ test.describe('Redirections des anciennes routes', () => {
   for (const [from, to] of [
     ['/medications/calendar', '/medications'],
     ['/medications/history', '/medications'],
+    ['/appointments/calendar', '/appointments'],
   ]) {
     test(`${from} mène à ${to}`, async ({ page }) => {
       await page.goto(from)
