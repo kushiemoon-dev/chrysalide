@@ -160,6 +160,10 @@
       "injection_abdomen_right": "Ventre droit",
       "injection_glute_left": "Fesse gauche",
       "injection_glute_right": "Fesse droite"
+    },
+    "edit": {
+      "statusActive": "Actif",
+      "statusStopped": "Arrêté"
     }
   },
   "bloodtests": {
@@ -923,7 +927,11 @@
       "times": "Ajoute au moins une heure, sans case vide.",
       "number": "Indique un nombre positif."
     },
-    "boxSizeOptional": "Taille d'une boîte (facultatif)"
+    "boxSizeOptional": "Taille d'une boîte (facultatif)",
+    "dayTaken": "prise",
+    "dayMissed": "sautée",
+    "dayNone": "rien de prévu",
+    "dayFuture": "à venir"
   },
   "appts": {
     "title": "Rendez-vous",

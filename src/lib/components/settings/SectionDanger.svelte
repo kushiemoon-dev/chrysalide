@@ -1,12 +1,15 @@
 <script lang="ts">
   import { i18n } from '#lib/i18n.svelte.ts'
   import { canErase } from '#lib/pages/settings.ts'
+  import { resetOnboarding } from '#lib/onboarding.ts'
 
   let typed = $state('')
 
   function erase() {
     if (!canErase(typed)) return
     indexedDB.deleteDatabase('ChrysalideDB')
+    // The v2 profile lives here too: left behind, it would be copied back on the next start
+    resetOnboarding()
     window.location.reload()
   }
 </script>

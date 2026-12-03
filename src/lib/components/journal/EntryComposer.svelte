@@ -1,6 +1,6 @@
 <script lang="ts">
   import { i18n } from '#lib/i18n.svelte.ts'
-  import { addJournalEntry, updateJournalEntry, upsertQuickMood } from '#lib/db.ts'
+  import { addJournalEntry, upsertQuickMood } from '#lib/db.ts'
   import { showToast } from '#lib/components/kit/toast.svelte.ts'
   import { emptyDraft, draftToFields, canKeep } from '#lib/pages/journal.ts'
   import EntryFields from './EntryFields.svelte'
@@ -17,8 +17,7 @@
       const fields = draftToFields(draft)
       // A mood with nothing written goes to the day's quick entry, never a second one (D4)
       if (!fields.content && !fields.isPrivate && fields.mood !== undefined) {
-        const id = await upsertQuickMood(fields.mood, fields.date)
-        await updateJournalEntry(id, {
+        await upsertQuickMood(fields.mood, fields.date, {
           energyLevel: fields.energyLevel,
           sleepQuality: fields.sleepQuality,
           tags: fields.tags,

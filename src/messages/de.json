@@ -160,6 +160,10 @@
       "injection_abdomen_right": "Rechte Bauchseite",
       "injection_glute_left": "Linke Gesäßseite",
       "injection_glute_right": "Rechte Gesäßseite"
+    },
+    "edit": {
+      "statusActive": "Aktiv",
+      "statusStopped": "Gestoppt"
     }
   },
   "bloodtests": {
@@ -929,7 +933,11 @@
       "times": "Füge mindestens eine Uhrzeit hinzu, ohne leeres Feld.",
       "number": "Gib eine positive Zahl an."
     },
-    "boxSizeOptional": "Packungsgröße (optional)"
+    "boxSizeOptional": "Packungsgröße (optional)",
+    "dayTaken": "genommen",
+    "dayMissed": "ausgelassen",
+    "dayNone": "nichts geplant",
+    "dayFuture": "bevorstehend"
   },
   "appts": {
     "title": "Termine",

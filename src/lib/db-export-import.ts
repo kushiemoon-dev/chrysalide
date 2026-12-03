@@ -81,7 +81,40 @@ function deserializeDates<T>(records: T[], dateFields: (keyof T)[]): T[] {
   })
 }
 
+const BACKUP_TABLES = [
+  'medications',
+  'medicationLogs',
+  'bloodTests',
+  'physicalProgress',
+  'appointments',
+  'reminders',
+  'userProfile',
+  'journalEntries',
+  'objectives',
+  'milestones',
+  'treatmentChanges',
+  'practitioners',
+  'preferences',
+  'acts',
+  'actTodos',
+]
+
+/** A backup is a plain object with a numeric version, and lists wherever it has tables. */
+function assertIsBackup(data: unknown): asserts data is ImportableData {
+  const record = data as Record<string, unknown> | null
+  if (!record || typeof record !== 'object' || Array.isArray(record)) {
+    throw new Error('Not a backup file')
+  }
+  if (typeof record.version !== 'number') throw new Error('Not a backup file: no version')
+  for (const table of BACKUP_TABLES) {
+    if (record[table] !== undefined && !Array.isArray(record[table])) {
+      throw new Error(`Not a backup file: ${table} is not a list`)
+    }
+  }
+}
+
 export async function importAllData(data: ImportableData) {
+  assertIsBackup(data)
   await db.transaction(
     'rw',
     [

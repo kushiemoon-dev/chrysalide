@@ -129,6 +129,18 @@ describe('upsertQuickMood', () => {
     expect(entries[0]!.mood).toBe(5)
   })
 
+  it('fusionne une deuxième humeur avec l’entrée rapide au lieu de l’écraser', async () => {
+    const day = new Date()
+    await upsertQuickMood(2, day, { energyLevel: 1, tags: ['fatigue'], sideEffects: ['nausée'] })
+    const id = await upsertQuickMood(4, day, { tags: ['joie'], sideEffects: [] })
+
+    const entry = (await getJournalEntry(id))!
+    expect(entry.mood).toBe(4)
+    expect(entry.energyLevel).toBe(1)
+    expect([...entry.tags].sort()).toEqual(['fatigue', 'joie'])
+    expect(entry.sideEffects).toEqual(['nausée'])
+  })
+
   it('laisse intacte une entrée écrite du jour et crée une entrée rapide à part', async () => {
     const writtenId = (await addJournalEntry({ ...baseEntry, content: 'texte', mood: 2 })) as number
 

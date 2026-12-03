@@ -22,6 +22,7 @@ import {
   restockMedication,
   isSchedulable,
 } from './db'
+import { setDoseTaken } from './db-medication-days'
 import type { Medication } from './types'
 
 const baseMedication: Omit<Medication, 'id' | 'createdAt' | 'updatedAt'> = {
@@ -284,6 +285,30 @@ describe('undoMedicationLog', () => {
     await undoMedicationLog(logId)
 
     expect((await getMedication(medId))!.stock).toBeUndefined()
+  })
+
+  it('ne rend rien pour une prise validée depuis le calendrier du mois', async () => {
+    const medId = (await addMedication({ ...baseMedication, stock: 10 })) as number
+    const med = (await getMedication(medId))!
+    await setDoseTaken(med, new Date(), '08:00', 0, true)
+    const log = (await db.medicationLogs.where('medicationId').equals(medId).first())!
+
+    await undoMedicationLog(log.id!)
+
+    expect((await getMedication(medId))!.stock).toBe(10)
+  })
+
+  it('ne rend rien pour une prise faite quand le stock était à 0', async () => {
+    const medId = (await addMedication({ ...baseMedication, stock: 0 })) as number
+    const logId = (await addMedicationLog({
+      medicationId: medId,
+      timestamp: new Date(),
+      taken: true,
+    })) as number
+
+    await undoMedicationLog(logId)
+
+    expect((await getMedication(medId))!.stock).toBe(0)
   })
 
   it('ne touche pas au stock quand la prise était sautée', async () => {

@@ -28,6 +28,20 @@ export function legacyTransitionToTargetGender(t?: string): TargetGender {
   return t ? LEGACY_TRANSITION_MAP[t] : undefined
 }
 
+let markDone: () => void = () => {}
+const startupDone = new Promise<void>((resolve) => (markDone = resolve))
+
+/** The shell calls this once its startup work (v2 profile catch-up included) is over. */
+export function markStartupDone(): void {
+  markDone()
+}
+
+/** Pages read the profile through this so they never see it before the v2 catch-up. */
+export async function getStartupProfile(): Promise<UserProfile | null> {
+  await startupDone
+  return getUserProfile()
+}
+
 /** Copy the v2 localStorage profile into the database when the database has none. */
 export async function syncLegacyProfile(): Promise<void> {
   if (await getUserProfile()) return

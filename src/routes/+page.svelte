@@ -11,7 +11,6 @@
   import { showToast } from '#lib/components/kit/toast.svelte.ts'
   import { MOOD_LEVELS } from '#lib/components/journal/mood-config.ts'
   import {
-    getUserProfile,
     getMedications,
     getMedicationLogsBetween,
     getBloodTests,
@@ -26,7 +25,7 @@
   import { runAutoValidationCatchUp } from '#lib/auto-validation-catchup.ts'
   import { getNextApplicationZone } from '#lib/utils.ts'
   import { zoneLabel } from '#lib/zone-labels.ts'
-  import { rangeContextFor } from '#lib/profile.ts'
+  import { rangeContextFor, getStartupProfile } from '#lib/profile.ts'
   import { rangeFor, readValue } from '#lib/charts/range.ts'
   import {
     dosesForDay,
@@ -92,7 +91,7 @@
       today.getDate() - ((today.getDay() + 6) % 7)
     )
     const [profile, activeMeds, logs, tests, appointments, entries] = await Promise.all([
-      getUserProfile(),
+      getStartupProfile(),
       getMedications(true),
       getMedicationLogsBetween(monday, addDays(monday, 7)),
       getBloodTests(1),

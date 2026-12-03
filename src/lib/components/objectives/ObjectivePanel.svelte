@@ -1,6 +1,7 @@
 <script lang="ts">
   import { i18n } from '#lib/i18n.svelte.ts'
-  import { addObjective, addMilestone, updateObjective, getUserProfile } from '#lib/db.ts'
+  import { addObjective, addMilestone, updateObjective } from '#lib/db.ts'
+  import { getStartupProfile } from '#lib/profile.ts'
   import { toDateInput, fromDateInput } from '#lib/date-input.ts'
   import { getTemplatesForContext, type ObjectiveTemplate } from '#lib/objective-templates.ts'
   import { focusFirstError, type FieldErrors } from '#lib/components/kit/form-errors.ts'
@@ -63,7 +64,7 @@
     information = objective?.information ?? ''
     startSteps = []
     tab = objective ? 'custom' : 'template'
-    void getUserProfile().then((p) => (profile = p ?? null))
+    void getStartupProfile().then((p) => (profile = p ?? null))
   })
 
   function applyTemplate(template: ObjectiveTemplate) {

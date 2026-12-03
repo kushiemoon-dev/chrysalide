@@ -27,7 +27,7 @@ export async function setDoseTaken(
   if (med.id === undefined) throw new Error('Medication has no id')
   const existing = (await logsOfDay(med.id, day)).find((l) => l.scheduledTime === time)
   if (existing?.id !== undefined) {
-    await db.medicationLogs.update(existing.id, { taken })
+    await db.medicationLogs.update(existing.id, taken ? { taken, stockUntouched: true } : { taken })
     return
   }
   await db.medicationLogs.add({
@@ -36,6 +36,7 @@ export async function setDoseTaken(
     taken,
     scheduledTime: time,
     doseIndex,
+    ...(taken ? { stockUntouched: true } : {}),
   })
 }
 

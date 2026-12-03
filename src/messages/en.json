@@ -160,6 +160,10 @@
       "injection_abdomen_right": "Right belly",
       "injection_glute_left": "Left buttock",
       "injection_glute_right": "Right buttock"
+    },
+    "edit": {
+      "statusActive": "Active",
+      "statusStopped": "Stopped"
     }
   },
   "bloodtests": {
@@ -918,7 +922,11 @@
       "times": "Add at least one time, with no empty box.",
       "number": "Enter a positive number."
     },
-    "boxSizeOptional": "Box size (optional)"
+    "boxSizeOptional": "Box size (optional)",
+    "dayTaken": "taken",
+    "dayMissed": "skipped",
+    "dayNone": "nothing planned",
+    "dayFuture": "upcoming"
   },
   "appts": {
     "title": "Appointments",

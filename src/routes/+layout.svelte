@@ -5,7 +5,7 @@
   import { theme } from '#lib/theme.svelte.ts'
   import { i18n } from '#lib/i18n.svelte.ts'
   import { prefs } from '#lib/preferences.svelte.ts'
-  import { syncLegacyProfile } from '#lib/profile.ts'
+  import { syncLegacyProfile, markStartupDone } from '#lib/profile.ts'
   import { completeOnboarding, isOnboardingComplete } from '#lib/onboarding.ts'
   import { hasAnyData, shouldRedirectToOnboarding } from '#lib/nav.ts'
   import {
@@ -47,6 +47,8 @@
         }
       } catch (error) {
         console.error('[Shell] Startup checks failed:', error)
+      } finally {
+        markStartupDone()
       }
     })()
   })

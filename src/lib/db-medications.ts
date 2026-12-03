@@ -92,16 +92,17 @@ export async function getTodayLogsForMedication(medicationId: number) {
 }
 
 export async function addMedicationLog(log: Omit<MedicationLog, 'id'>) {
-  const id = await db.medicationLogs.add(log)
+  const medication = log.taken ? await db.medications.get(log.medicationId) : undefined
+  const consumes = !!medication && medication.stock !== undefined && medication.stock > 0
+  const id = await db.medicationLogs.add(
+    log.taken && !consumes ? { ...log, stockUntouched: true } : log
+  )
 
-  if (log.taken) {
-    const medication = await db.medications.get(log.medicationId)
-    if (medication && medication.stock !== undefined && medication.stock > 0) {
-      await db.medications.update(log.medicationId, {
-        stock: medication.stock - 1,
-        updatedAt: new Date(),
-      })
-    }
+  if (consumes && medication) {
+    await db.medications.update(log.medicationId, {
+      stock: medication.stock! - 1,
+      updatedAt: new Date(),
+    })
   }
 
   return id
@@ -112,7 +113,7 @@ export async function undoMedicationLog(logId: number): Promise<void> {
   const log = await db.medicationLogs.get(logId)
   if (!log) return
   await db.medicationLogs.delete(logId)
-  if (!log.taken) return
+  if (!log.taken || log.stockUntouched) return
 
   const medication = await db.medications.get(log.medicationId)
   if (medication?.stock === undefined) return

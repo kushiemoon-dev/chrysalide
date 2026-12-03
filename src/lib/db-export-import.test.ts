@@ -55,6 +55,33 @@ describe('exportAllData', () => {
   })
 })
 
+describe('importAllData, fichier qui n’est pas une sauvegarde', () => {
+  it.each([
+    ['un objet vide', {}],
+    ['un tableau', []],
+    ['un package.json', { name: 'app', version: '1.0.0', dependencies: {} }],
+    ['des tables qui ne sont pas des listes', { version: 5, medications: 'x' }],
+  ])('refuse %s sans rien effacer', async (_label, bad) => {
+    await db.medications.clear()
+    await db.medications.add({
+      name: 'Estradiol',
+      type: 'estrogen',
+      dosage: 2,
+      unit: 'mg',
+      frequency: '1x/jour',
+      method: 'pill',
+      startDate: new Date('2024-01-01'),
+      isActive: true,
+      createdAt: new Date('2024-01-01'),
+      updatedAt: new Date('2024-01-01'),
+    })
+
+    await expect(importAllData(bad as never)).rejects.toThrow()
+
+    expect(await db.medications.count()).toBe(1)
+  })
+})
+
 describe('importAllData', () => {
   it('vide les tables puis réimporte les données en désérialisant les dates (round-trip JSON)', async () => {
     await db.medications.add({

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { i18n } from '#lib/i18n.svelte.ts'
-  import { getUserProfile, saveUserProfile } from '#lib/db.ts'
-  import { parcoursToTargetGender, type Parcours } from '#lib/profile.ts'
+  import { saveUserProfile } from '#lib/db.ts'
+  import { parcoursToTargetGender, getStartupProfile, type Parcours } from '#lib/profile.ts'
   import { toDateInput, fromDateInput } from '#lib/date-input.ts'
   import { showToast } from '#lib/components/kit/toast.svelte.ts'
 
@@ -19,7 +19,7 @@
   let loaded = $state(false)
 
   $effect(() => {
-    void getUserProfile().then((p) => {
+    void getStartupProfile().then((p) => {
       firstName = p?.firstName ?? ''
       pronouns = p?.pronouns ?? ''
       start = p?.transitionStartDate ? toDateInput(new Date(p.transitionStartDate)) : ''

@@ -200,7 +200,11 @@ test.describe('Réglages', () => {
     // Import the full backup back into an emptied database
     await page.evaluate(() => indexedDB.deleteDatabase('ChrysalideDB'))
     await page.reload({ waitUntil: 'networkidle' })
-    await page.locator('input[type="file"]').setInputFiles((await first.path())!)
+    // The import ends with a page reload: wait for it before reading the database
+    await Promise.all([
+      page.waitForEvent('load'),
+      page.locator('input[type="file"]').setInputFiles((await first.path())!),
+    ])
     await page.waitForLoadState('networkidle')
     await expect.poll(async () => (await readStore(page, 'physicalProgress')).length).toBe(1)
   })
@@ -222,5 +226,23 @@ test.describe('Réglages', () => {
     await page.goto('/settings', { waitUntil: 'networkidle' })
     await page.getByRole('link', { name: 'Apparence' }).click()
     await expect(page.getByRole('link', { name: 'Retour à la liste' })).toBeVisible()
+  })
+})
+
+test.describe('Réglages, zone sensible', () => {
+  test('Tout effacer vide aussi le profil v2 gardé dans le navigateur', async ({ page }) => {
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem('seeded')) return
+      sessionStorage.setItem('seeded', '1')
+      localStorage.setItem(
+        'chrysalide-onboarding',
+        JSON.stringify({ completed: true, currentStep: 3, profile: { transitionType: 'mtf' } })
+      )
+    })
+    await page.goto('/settings?section=danger', { waitUntil: 'networkidle' })
+    await page.getByLabel('Mot de confirmation').fill('EFFACER')
+    await page.getByRole('button', { name: 'Tout effacer' }).click()
+    await expect(page).toHaveURL(/\/onboarding/)
+    expect(await page.evaluate(() => localStorage.getItem('chrysalide-onboarding'))).toBeNull()
   })
 })

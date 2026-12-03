@@ -4,7 +4,8 @@
   import { goto } from '$app/navigation'
   import { format } from 'date-fns'
   import { i18n, getDateLocale } from '#lib/i18n.svelte.ts'
-  import { getPhysicalProgress, getUserProfile } from '#lib/db.ts'
+  import { getPhysicalProgress } from '#lib/db.ts'
+  import { getStartupProfile } from '#lib/profile.ts'
   import { prefs } from '#lib/preferences.svelte.ts'
   import { treatmentDuration, measurementRows } from '#lib/pages/progress.ts'
   import PageHeader from '#lib/components/kit/PageHeader.svelte'
@@ -52,7 +53,7 @@
   const locale = () => getDateLocale(i18n.locale)
 
   async function load() {
-    const [list, profile] = await Promise.all([getPhysicalProgress(1000), getUserProfile()])
+    const [list, profile] = await Promise.all([getPhysicalProgress(1000), getStartupProfile()])
     entries = list
     start = profile?.transitionStartDate ? new Date(profile.transitionStartDate) : undefined
     loaded = true

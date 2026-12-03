@@ -85,6 +85,8 @@ export interface MedicationLog {
   doseIndex?: number // 0, 1, 2... index within scheduledTimes
   notes?: string
   sideEffects?: string
+  // True when this taken log did not use a unit of stock (month calendar, or stock was empty)
+  stockUntouched?: boolean
   // Application zone for gels and patches
   applicationZone?: ApplicationZone
 }
