@@ -1688,5 +1688,43 @@
       "blood": "Blood",
       "organs": "Organs"
     }
+  },
+  "team": {
+    "title": "Practitioners",
+    "add": "Add a practitioner",
+    "bubblesTitle": "Your team",
+    "searchLabel": "Search your team",
+    "searchPlaceholder": "A name, a place...",
+    "specialtyFilter": "Specialty",
+    "empty": "Nobody in your team yet.",
+    "emptyHint": "Add the professionals who follow you to find them quickly.",
+    "noResults": "Nobody matches.",
+    "pickOne": "Pick someone in the list.",
+    "bookIt": "Book an appointment",
+    "call": "Call",
+    "directions": "Directions",
+    "copy": "Copy the card",
+    "copied": "Card copied.",
+    "copyFailed": "Could not copy the card.",
+    "togetherTitle": "Your appointments together",
+    "togetherCount": "Appointments: {count}",
+    "togetherLast": "Last: {date}",
+    "togetherNext": "Next: {date}",
+    "togetherNone": "No appointment together yet.",
+    "togetherCost": "Out of pocket: {amount}",
+    "contactTitle": "Contact",
+    "notesTitle": "What you want to remember",
+    "noNotes": "Nothing noted.",
+    "friendly": "Respectful welcome, I recommend",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Remove {name} from your team? Appointments stay.",
+    "deleted": "Removed from your team.",
+    "saved": "Card saved.",
+    "panelNew": "New card",
+    "panelEdit": "Edit the card",
+    "errors": {
+      "name": "Give a name."
+    }
   }
 }

@@ -43,6 +43,7 @@
   let shown = $derived(tab === 'upcoming' ? upcoming : past)
   let dots = $derived(yearDots(all, year, now))
   let rebookFrom = $derived(Number(page.url.searchParams.get('from')) || undefined)
+  let forPractitioner = $derived(Number(page.url.searchParams.get('practitioner')) || undefined)
   let panelOpen = $derived(panel === 'new' || (panel === 'edit' && selected !== undefined))
 
   async function load() {
@@ -143,6 +144,7 @@
   open={panelOpen}
   appointment={panel === 'edit' ? selected : undefined}
   rebookFrom={panel === 'new' ? rebookFrom : undefined}
+  forPractitioner={panel === 'new' ? forPractitioner : undefined}
   onclose={closePanel}
   onsaved={saved}
 />

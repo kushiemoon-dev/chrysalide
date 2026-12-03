@@ -4,6 +4,7 @@
     addAppointment,
     updateAppointment,
     getAppointment,
+    getPractitioner,
     getObjectives,
     findOrCreatePractitioner,
     incrementPractitionerUsage,
@@ -20,6 +21,7 @@
     open,
     appointment,
     rebookFrom,
+    forPractitioner,
     onclose,
     onsaved,
   }: {
@@ -27,6 +29,8 @@
     appointment?: Appointment
     /** Pre-fill a new appointment from a past one (who, where, what kind, cost). */
     rebookFrom?: number
+    /** Pre-fill a new appointment with a practitioner from the team. */
+    forPractitioner?: number
     onclose: () => void
     onsaved: (id: number) => void
   } = $props()
@@ -65,6 +69,14 @@
     if (appointment) fill(appointment)
     else if (rebookFrom !== undefined)
       void getAppointment(rebookFrom).then((past) => fill(past ? rebookDraft(past) : undefined))
+    else if (forPractitioner !== undefined)
+      void getPractitioner(forPractitioner).then((p) =>
+        fill(
+          p
+            ? { type: p.specialty, doctor: p.name, practitionerId: p.id, location: p.location }
+            : undefined
+        )
+      )
     else fill(undefined)
   })
 

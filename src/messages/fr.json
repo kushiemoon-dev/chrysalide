@@ -1694,5 +1694,43 @@
       "blood": "Sang",
       "organs": "Organes"
     }
+  },
+  "team": {
+    "title": "Praticiens",
+    "add": "Ajouter un·e praticien·ne",
+    "bubblesTitle": "Ton équipe",
+    "searchLabel": "Chercher dans ton équipe",
+    "searchPlaceholder": "Un nom, un lieu...",
+    "specialtyFilter": "Spécialité",
+    "empty": "Personne dans ton équipe pour l'instant.",
+    "emptyHint": "Ajoute les professionnel·les qui te suivent pour les retrouver vite.",
+    "noResults": "Personne ne correspond.",
+    "pickOne": "Choisis quelqu'un dans la liste.",
+    "bookIt": "Prendre rendez-vous",
+    "call": "Appeler",
+    "directions": "Itinéraire",
+    "copy": "Copier la fiche",
+    "copied": "Fiche copiée.",
+    "copyFailed": "Impossible de copier la fiche.",
+    "togetherTitle": "Tes rendez-vous ensemble",
+    "togetherCount": "Rendez-vous : {count}",
+    "togetherLast": "Dernier : {date}",
+    "togetherNext": "Prochain : {date}",
+    "togetherNone": "Aucun rendez-vous ensemble pour l'instant.",
+    "togetherCost": "Reste à charge : {amount}",
+    "contactTitle": "Coordonnées",
+    "notesTitle": "Ce que tu veux retenir",
+    "noNotes": "Rien de noté.",
+    "friendly": "Accueil respectueux, je recommande",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteConfirm": "Supprimer {name} de ton équipe ? Les rendez-vous restent.",
+    "deleted": "Retiré de ton équipe.",
+    "saved": "Fiche enregistrée.",
+    "panelNew": "Nouvelle fiche",
+    "panelEdit": "Modifier la fiche",
+    "errors": {
+      "name": "Donne un nom."
+    }
   }
 }

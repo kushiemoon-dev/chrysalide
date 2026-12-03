@@ -1699,5 +1699,43 @@
       "blood": "Blut",
       "organs": "Organe"
     }
+  },
+  "team": {
+    "title": "Behandler·innen",
+    "add": "Behandler·in hinzufügen",
+    "bubblesTitle": "Dein Team",
+    "searchLabel": "In deinem Team suchen",
+    "searchPlaceholder": "Ein Name, ein Ort...",
+    "specialtyFilter": "Fachgebiet",
+    "empty": "Noch niemand in deinem Team.",
+    "emptyHint": "Füge die Fachleute hinzu, die dich begleiten, um sie schnell wiederzufinden.",
+    "noResults": "Niemand passt.",
+    "pickOne": "Wähle jemanden aus der Liste.",
+    "bookIt": "Termin vereinbaren",
+    "call": "Anrufen",
+    "directions": "Route",
+    "copy": "Karte kopieren",
+    "copied": "Karte kopiert.",
+    "copyFailed": "Die Karte konnte nicht kopiert werden.",
+    "togetherTitle": "Eure gemeinsamen Termine",
+    "togetherCount": "Termine: {count}",
+    "togetherLast": "Letzter: {date}",
+    "togetherNext": "Nächster: {date}",
+    "togetherNone": "Noch kein gemeinsamer Termin.",
+    "togetherCost": "Selbst bezahlt: {amount}",
+    "contactTitle": "Kontakt",
+    "notesTitle": "Was du dir merken willst",
+    "noNotes": "Nichts notiert.",
+    "friendly": "Respektvoller Empfang, ich empfehle",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "deleteConfirm": "{name} aus deinem Team entfernen? Die Termine bleiben.",
+    "deleted": "Aus deinem Team entfernt.",
+    "saved": "Karte gespeichert.",
+    "panelNew": "Neue Karte",
+    "panelEdit": "Karte bearbeiten",
+    "errors": {
+      "name": "Gib einen Namen an."
+    }
   }
 }
