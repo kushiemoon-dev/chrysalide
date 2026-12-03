@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto'
 import { describe, it, expect, beforeEach } from 'vitest'
+import fr from '../messages/fr.json'
 import { db } from './db-schema'
 import { addMedication } from './db-medications'
 import {
@@ -117,5 +118,13 @@ describe('hasAnyData', () => {
       isActive: true,
     })
     expect(await hasAnyData()).toBe(true)
+  })
+})
+
+describe('libellés', () => {
+  it('chaque entrée du menu a son libellé en français', () => {
+    const labels = NAV_GROUPS.flatMap((g) => g.items.map((i) => i.labelKey))
+    const nav = fr.nav as Record<string, unknown>
+    for (const key of labels) expect(typeof nav[key.replace('nav.', '')], key).toBe('string')
   })
 })

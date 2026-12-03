@@ -35,7 +35,8 @@
       "health": "Health",
       "path": "Path"
     },
-    "label": "Main navigation"
+    "label": "Main navigation",
+    "progress": "Progress"
   },
   "settings": {
     "title": "Settings",
@@ -1425,5 +1426,39 @@
       "above": "Above your target",
       "below": "Below your target"
     }
+  },
+  "today": {
+    "status": {
+      "none": "Nothing planned today.",
+      "allDone": "Everything is done for today.",
+      "some": "{done} of {total} doses done."
+    },
+    "dosesTitle": "Today's doses",
+    "weekLabel": "This week",
+    "weekDay": "{day}: {done} of {due}",
+    "markDone": "Done",
+    "doneAt": "Done at {time}",
+    "undo": "Undo",
+    "undone": "Dose undone.",
+    "logged": "Dose logged.",
+    "zoneTitle": "Where did you apply it?",
+    "zoneSuggested": "Next zone",
+    "zoneSubmit": "Save the dose",
+    "noMedsText": "Add your first treatment to see your doses here.",
+    "addMed": "Add a treatment",
+    "lastBlood": "Last blood test",
+    "bloodDate": "Test of {date}.",
+    "bloodCount": "Values noted: {count}.",
+    "target": "Target: {min} to {max} {unit}.",
+    "noBlood": "No blood test yet.",
+    "addBlood": "Add a test",
+    "nextAppt": "Next appointment",
+    "stock": "Stock",
+    "stockDays": "{days} days",
+    "stockRestock": "{name}, buy more before {date}.",
+    "stockNone": "No stock tracked.",
+    "mood": "How are you feeling?",
+    "moodSaved": "Mood noted.",
+    "lastEntry": "Your last entry"
   }
 }

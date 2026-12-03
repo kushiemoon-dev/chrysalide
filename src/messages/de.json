@@ -35,7 +35,8 @@
       "health": "Gesundheit",
       "path": "Weg"
     },
-    "label": "Hauptnavigation"
+    "label": "Hauptnavigation",
+    "progress": "Fortschritt"
   },
   "settings": {
     "title": "Einstellungen",
@@ -1436,5 +1437,39 @@
       "above": "Über dem Zielbereich",
       "below": "Unter dem Zielbereich"
     }
+  },
+  "today": {
+    "status": {
+      "none": "Heute ist nichts geplant.",
+      "allDone": "Für heute ist alles erledigt.",
+      "some": "{done} von {total} Einnahmen erledigt."
+    },
+    "dosesTitle": "Deine Einnahmen heute",
+    "weekLabel": "Diese Woche",
+    "weekDay": "{day}: {done} von {due}",
+    "markDone": "Erledigt",
+    "doneAt": "Erledigt um {time}",
+    "undo": "Rückgängig",
+    "undone": "Einnahme rückgängig gemacht.",
+    "logged": "Einnahme gespeichert.",
+    "zoneTitle": "Wo hast du es angewendet?",
+    "zoneSuggested": "Nächste Stelle",
+    "zoneSubmit": "Einnahme speichern",
+    "noMedsText": "Füge deine erste Behandlung hinzu, um hier deine Einnahmen zu sehen.",
+    "addMed": "Behandlung hinzufügen",
+    "lastBlood": "Letzte Blutuntersuchung",
+    "bloodDate": "Untersuchung vom {date}.",
+    "bloodCount": "Erfasste Werte: {count}.",
+    "target": "Zielbereich: {min} bis {max} {unit}.",
+    "noBlood": "Noch keine Blutuntersuchung.",
+    "addBlood": "Befund hinzufügen",
+    "nextAppt": "Nächster Termin",
+    "stock": "Vorrat",
+    "stockDays": "{days} Tage",
+    "stockRestock": "{name}, vor dem {date} nachkaufen.",
+    "stockNone": "Kein Vorrat erfasst.",
+    "mood": "Wie fühlst du dich?",
+    "moodSaved": "Stimmung erfasst.",
+    "lastEntry": "Dein letzter Eintrag"
   }
 }

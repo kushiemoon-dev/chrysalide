@@ -22,6 +22,12 @@ describe('i18n', () => {
     expect(i18n.t('does.not.exist')).toBe('does.not.exist')
   })
 
+  it('tf() fills placeholders and keeps unknown ones', () => {
+    i18n.setLocale('fr')
+    expect(i18n.tf('today.status.some', { done: 1, total: 2 })).toBe('1 prises faites sur 2.')
+    expect(i18n.tf('today.status.some', { done: 1 })).toBe('1 prises faites sur {total}.')
+  })
+
   it('setLocale persists the choice', () => {
     i18n.setLocale('de')
     expect(localStorage.getItem('chrysalide-locale')).toBe('de')

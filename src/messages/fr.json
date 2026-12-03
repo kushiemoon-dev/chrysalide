@@ -35,7 +35,8 @@
       "health": "Santé",
       "path": "Parcours"
     },
-    "label": "Navigation principale"
+    "label": "Navigation principale",
+    "progress": "Progression"
   },
   "settings": {
     "title": "Réglages",
@@ -1431,5 +1432,39 @@
       "above": "Au-dessus de ta cible",
       "below": "Sous ta cible"
     }
+  },
+  "today": {
+    "status": {
+      "none": "Rien de prévu aujourd'hui.",
+      "allDone": "Tout est fait pour aujourd'hui.",
+      "some": "{done} prises faites sur {total}."
+    },
+    "dosesTitle": "Tes prises du jour",
+    "weekLabel": "Cette semaine",
+    "weekDay": "{day} : {done} sur {due}",
+    "markDone": "C'est fait",
+    "doneAt": "Fait à {time}",
+    "undo": "Annuler",
+    "undone": "Prise annulée.",
+    "logged": "Prise notée.",
+    "zoneTitle": "Où tu l'as appliqué ?",
+    "zoneSuggested": "Zone suivante",
+    "zoneSubmit": "Enregistrer la prise",
+    "noMedsText": "Ajoute ton premier traitement pour voir tes prises ici.",
+    "addMed": "Ajouter un traitement",
+    "lastBlood": "Dernière prise de sang",
+    "bloodDate": "Bilan du {date}.",
+    "bloodCount": "Valeurs notées : {count}.",
+    "target": "Cible : {min} à {max} {unit}.",
+    "noBlood": "Pas encore de prise de sang.",
+    "addBlood": "Ajouter un bilan",
+    "nextAppt": "Prochain rendez-vous",
+    "stock": "Stock",
+    "stockDays": "{days} jours",
+    "stockRestock": "{name}, à racheter avant le {date}.",
+    "stockNone": "Pas de stock suivi.",
+    "mood": "Comment tu te sens ?",
+    "moodSaved": "Humeur notée.",
+    "lastEntry": "Ta dernière entrée"
   }
 }

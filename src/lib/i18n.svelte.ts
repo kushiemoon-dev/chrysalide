@@ -58,6 +58,12 @@ class I18n {
     )
   }
 
+  /** Translation with `{name}` placeholders filled from `params`. */
+  tf = (path: string, params: Record<string, string | number>): string =>
+    this.t(path).replace(/\{(\w+)\}/g, (match, name: string) =>
+      name in params ? String(params[name]) : match
+    )
+
   /** Non-string values (arrays, objects) at a translation path, e.g. a template's milestone list. */
   raw = <T>(path: string): T | undefined => {
     return (readPathRaw(messagesByLocale[this.locale], path) ??
