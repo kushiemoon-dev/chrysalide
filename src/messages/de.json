@@ -1,22 +1,9 @@
 {
-  "metadata": {
-    "description": "Persönliches medizinisches Tracking für trans Personen"
-  },
   "common": {
-    "save": "Speichern",
     "cancel": "Abbrechen",
     "delete": "Löschen",
-    "loading": "Wird geladen...",
-    "more": "Mehr",
-    "export": "Exportieren",
-    "import": "Importieren",
-    "exporting": "Exportiere...",
-    "importing": "Importiere...",
-    "version": "Version",
     "back": "Zurück",
-    "confirm": "Bestätigen",
     "close": "Schließen",
-    "edit": "Bearbeiten",
     "saving": "Wird gespeichert..."
   },
   "nav": {
@@ -39,25 +26,13 @@
     "progress": "Fortschritt"
   },
   "settings": {
-    "title": "Einstellungen",
-    "subtitle": "Konfiguration und Datensicherung",
-    "appearance": "Erscheinungsbild",
-    "language": "Sprache",
-    "backup": {
-      "title": "Datensicherung",
-      "description": "Alle deine Daten werden lokal auf diesem Gerät gespeichert. Exportiere regelmäßig eine Sicherung, um nichts zu verlieren."
-    },
     "qrSync": {
-      "title": "QR-Synchronisation",
-      "description": "Übertrage deine Daten zwischen Geräten durch Scannen von QR-Codes. Keine Internetverbindung nötig."
+      "title": "QR-Synchronisation"
     },
     "appointments": {
-      "title": "Termine",
-      "upcoming": "{count} anstehend",
-      "manage": "Verwalte deine Arzttermine"
+      "title": "Termine"
     },
     "notifications": {
-      "title": "Benachrichtigungen",
       "notSupported": "Benachrichtigungen werden in diesem Browser nicht unterstützt.",
       "blocked": "Blockiert",
       "blockedDescription": "Benachrichtigungen wurden blockiert. Ändere die Einstellungen deines Browsers, um sie zu aktivieren.",
@@ -69,31 +44,12 @@
       "discreetTitle": "Kleine Erinnerung"
     },
     "medications": {
-      "title": "Medikamente",
       "autoValidation": "Automatische Bestätigung",
       "autoValidationDescription": "Einnahmen zum geplanten Zeitpunkt automatisch als erledigt markieren"
-    },
-    "modules": {
-      "title": "Module",
-      "evolution": "Modul Fortschritt",
-      "evolutionDescription": "Körperliches Tracking und Fotos",
-      "costTracking": "Kostenverfolgung",
-      "costTrackingDescription": "Eigenanteil bei Terminen anzeigen"
-    },
-    "about": {
-      "title": "Über",
-      "description": "Chrysalide ist eine persönliche App zum medizinischen Tracking für trans Personen. Alle deine Daten bleiben auf deinem Gerät, keine Server, maximale Privatsphäre."
-    },
-    "dangerZone": {
-      "title": "Gefahrenzone",
-      "description": "Alle App-Daten löschen. Diese Aktion ist unumkehrbar.",
-      "deleteAll": "Alle Daten löschen",
-      "confirmDelete": "Bist du sicher, dass du alle deine Daten löschen möchtest? Diese Aktion ist unumkehrbar."
     },
     "importError": "Fehler beim Import der Datei"
   },
   "medications": {
-    "siteRotation": "Rotationsstelle",
     "types": {
       "estrogen": "Östrogen",
       "antiandrogen": "Anti-Androgen",
@@ -151,57 +107,6 @@
       "1x/12semaines": "Alle 12 Wochen",
       "1x/jour (soir)": "1x/Tag (abends)"
     },
-    "calendar": {
-      "title": "Einnahmekalender",
-      "subtitle": "Verlauf deiner Einnahmen",
-      "taken": "genommen",
-      "noMeds": "Keine Medikamente konfiguriert",
-      "noDoses": "Keine Einnahmen für diesen Tag geplant",
-      "stats": "Statistiken",
-      "daysWithDoses": "Tage mit Einnahmen",
-      "totalDoses": "Einnahmen gesamt",
-      "daysSinceStart": "Tage seit Beginn",
-      "validateMonth": "Ganzen Monat bestätigen",
-      "validating": "Bestätigung läuft...",
-      "validateConfirm": "Alle Einnahmen für {month} bestätigen?\n\nAlle geplanten Dosen werden automatisch als genommen markiert.",
-      "validateSuccess": "Monat erfolgreich bestätigt!\n{count} Einnahmen hinzugefügt/aktualisiert.",
-      "validateError": "Fehler bei der Monatsbestätigung",
-      "validateHelp": "Markiert alle geplanten Einnahmen als erledigt"
-    },
-    "history": {
-      "title": "Behandlungsverlauf",
-      "subtitle": "Alle Änderungen an deinen Medikamenten",
-      "totalChanges": "Änderungen gesamt",
-      "thisMonth": "Diesen Monat",
-      "trackedMeds": "Verfolgte Medikamente",
-      "mostCommon": "Häufigster Typ",
-      "filters": "Filter",
-      "allTypes": "Alle Typen",
-      "allMeds": "Alle Medikamente",
-      "medicationFilterPlaceholder": "Medikament",
-      "start": "Beginn",
-      "end": "Ende",
-      "lastMonth": "Letzter Monat",
-      "threeMonths": "3 Monate",
-      "sixMonths": "6 Monate",
-      "oneYear": "1 Jahr",
-      "noChanges": "Keine Änderungen gefunden",
-      "noChangesEmpty": "Dein Behandlungsverlauf erscheint hier, sobald du deine Medikamente änderst.",
-      "noChangesFiltered": "Passe die Filter an, um mehr Ergebnisse zu sehen.",
-      "change": "Änderung",
-      "changes": "Änderungen",
-      "found": "gefunden",
-      "foundPlural": "gefunden",
-      "noTreatments": "Keine Behandlungen zum Anzeigen."
-    },
-    "timeline": {
-      "title": "Behandlungsverlauf",
-      "empty": "Noch keine Änderungen erfasst.",
-      "emptyShort": "Keine Historie",
-      "emptyDesc": "Deine Medikamentenänderungen werden hier angezeigt.",
-      "moreChanges": "+{count} weitere Änderungen",
-      "more": "+{count} weitere"
-    },
     "stockUnits": {
       "comprimés": "Tabletten",
       "tubes": "Tuben",
@@ -233,79 +138,20 @@
       "notesPlaceholder": "Persönliche Notizen, beobachtete Nebenwirkungen usw."
     },
     "new": {
-      "title": "Neues Medikament",
-      "commonTitle": "Häufige Medikamente",
       "commonPlaceholder": "Medikament auswählen...",
-      "generalInfo": "Allgemeine Informationen",
       "namePlaceholder": "z.B. Östradiol",
-      "schedulingTitle": "Einnahmezeiten",
       "advancedMode": "Erweiterter Modus",
       "advancedModeDescription": "Genaue Zeiten für jede Dosis festlegen",
       "advancedModeHint": "Füge eine Uhrzeit für jede tägliche Dosis hinzu:",
-      "addTime": "Zeit hinzufügen",
-      "stockTitle": "Bestandsverwaltung (optional)"
-    },
-    "edit": {
-      "title": "Medikament bearbeiten",
-      "statusActive": "Aktiv",
-      "statusStopped": "Gestoppt"
+      "addTime": "Zeit hinzufügen"
     },
     "detail": {
-      "startDate": "Startdatum",
-      "endDate": "Enddatum",
-      "lowStockAlert": "Warnung wenn unter",
       "deleteConfirm": "Dieses Medikament löschen?",
-      "deleteLogConfirm": "Diese Einnahme löschen?",
-      "activeBadge": "Aktiv",
-      "lowStockBadge": "Niedriger Bestand",
-      "frequencyTitle": "Häufigkeit",
-      "scheduledTimesLabel": "Geplante Uhrzeiten:",
-      "periodTitle": "Zeitraum",
-      "durationLabel": "Dauer",
-      "daysSuffix": "Tage",
-      "stockTitle": "Bestand",
-      "currentStockLabel": "Aktueller Bestand",
-      "notesTitle": "Notizen",
-      "gelZonesRecentTitle": "Kürzliche Auftragsbereiche",
-      "recentDosesTitle": "Letzte Einnahmen"
+      "deleteLogConfirm": "Diese Einnahme löschen?"
     },
     "list": {
-      "loading": "Wird geladen...",
-      "title": "Medikamente",
-      "add": "Hinzufügen",
-      "active": "aktiv",
-      "activePlural": "aktiv",
-      "medicationWord": "Medikament",
-      "medicationWordPlural": "Medikamente",
-      "inactive": "inaktiv",
-      "inactivePlural": "inaktiv",
-      "inactiveBadge": "Inaktiv",
-      "noMedications": "Keine Medikamente",
-      "emptyDesc": "Füge deine HRT-Medikamente hinzu, um das Tracking zu starten",
-      "emptyCta": "Medikament hinzufügen",
-      "ganttTitle": "Zeitachsen-Ansicht",
-      "stockLabel": "Bestand",
-      "stockLow": "Bestand niedrig!",
-      "nextDose": "Nächste Einnahme:",
-      "catchUp": "Nachholen",
-      "sincePrefix": "seit dem",
-      "taken": "Genommen",
-      "apply": "Anwenden",
-      "take": "Nehmen",
-      "addPastDoseTitle": "Einnahme hinzufügen",
-      "addPastDoseButton": "Vergangene Einnahme hinzufügen",
-      "notePlaceholder": "Bemerkungen, Nebenwirkungen...",
       "autoValidated": "Automatisch bestätigt",
-      "reminderBody": "Zeit für deine Einnahme um {time} Uhr",
-      "gelZoneDialogTitle": "Auftragsbereich",
-      "gelZoneDialogDesc": "Wähle den Auftragsbereich für",
-      "noteLabel": "Notiz (optional)",
-      "cancel": "Abbrechen",
-      "save": "Speichern",
-      "pastDoseDesc": "Einnahme erfassen für",
-      "dateLabel": "Datum",
-      "timeLabel": "Uhrzeit",
-      "detailsLabel": "Details"
+      "reminderBody": "Zeit für deine Einnahme um {time} Uhr"
     },
     "injectionZones": {
       "injection_thigh_left": "Linker Oberschenkel",
@@ -317,73 +163,8 @@
     }
   },
   "bloodtests": {
-    "title": "Blutwerte",
-    "add": "Hinzufügen",
-    "loading": "Wird geladen...",
-    "hormonesFem": "Hormone (feminisierende HRT)",
-    "hormonesMas": "Hormone (maskulinisierende HRT)",
-    "hormoneTracking": "Hormon-Tracking",
-    "thsFem": "Feminisierende HRT",
-    "thsMas": "Maskulinisierende HRT",
-    "addForChart": "Füge mindestens einen Test hinzu, um den Verlauf zu sehen",
-    "lastAnalysis": "Letzter Test",
-    "target": "Zielwert",
-    "othersSuffix": "weitere",
-    "confirmDelete": "Diesen Test löschen?",
-    "notEnoughForChart": "Nicht genug Daten, um ein Diagramm anzuzeigen",
-    "list": {
-      "subtitle": "Verfolge deine Blutwerte",
-      "safetyMarkers": "Sicherheits-Marker",
-      "empty": "Keine Tests",
-      "emptyDesc": "Füge deine Blutwert-Ergebnisse hinzu, um deine hormonelle Entwicklung zu verfolgen",
-      "addOne": "Test hinzufügen",
-      "recorded": "Test gespeichert",
-      "recordedPlural": "Tests gespeichert",
-      "chartsTab": "Diagramme",
-      "historyTab": "Verlauf",
-      "detailsLabel": "Details"
-    },
-    "groups": {
-      "hormones": "Hormone",
-      "blood": "Blutgesundheit",
-      "organs": "Leber & Nieren"
-    },
     "new": {
-      "title": "Neuer Test",
-      "subtitle": "Ergebnisse eines Blutbilds hinzufügen",
-      "generalInfo": "Allgemeine Informationen",
-      "dateLabel": "Datum des Tests",
-      "labLabel": "Labor",
-      "labOptional": "Optional",
-      "notesTitle": "Notizen",
-      "notesPlaceholder": "Beobachtungen, Kontext der Blutabnahme...",
-      "cancel": "Abbrechen",
-      "saving": "Speichern...",
-      "save": "Speichern",
-      "noResultAlert": "Bitte gib mindestens ein Ergebnis ein",
-      "sourcePrefix": "Quelle:"
-    },
-    "edit": {
-      "title": "Test bearbeiten",
-      "subtitle": "Bearbeite die Informationen des Tests",
-      "saving": "Speichern...",
-      "save": "Änderungen speichern"
-    },
-    "detail": {
-      "loading": "Wird geladen...",
-      "notFound": "Test nicht gefunden",
-      "deleteConfirm": "Diesen Test löschen?",
-      "labTitle": "Labor",
-      "resultsTitle": "Ergebnisse",
-      "notesTitle": "Notizen",
-      "statusNormal": "Normal",
-      "statusLow": "Niedrig",
-      "statusHigh": "Hoch",
-      "hormonesLabel": "Hormone",
-      "targetLabel": "Zielwert",
-      "markerSingular": "Marker gespeichert",
-      "markerPlural": "Marker gespeichert",
-      "inTargetRange": "im Zielbereich"
+      "labOptional": "Optional"
     },
     "markers": {
       "estradiol": "Östradiol (E2)",
@@ -400,115 +181,15 @@
       "potassium": "Kalium",
       "dheas": "DHEA-S",
       "progesterone": "Progesteron"
-    },
-    "descriptions": {
-      "estradiol": "Haupthormon für die Feminisierung",
-      "testosterone": "Haupthormon für die Maskulinisierung",
-      "lh": "Luteinisierendes Hormon",
-      "fsh": "Follikelstimulierendes Hormon",
-      "prolactin": "Bei Cyproteron zu überwachen",
-      "shbg": "Hormonbindendes Protein",
-      "hematocrit": "Bei Testosteron zu überwachen",
-      "hemoglobin": "Blutgesundheit",
-      "alt": "Leberfunktion",
-      "ast": "Leberfunktion",
-      "creatinine": "Nierenfunktion",
-      "potassium": "Wichtig bei Spironolacton",
-      "dheas": "Nebennieren-Hormonvorstufe",
-      "progesterone": "Gestagenes Hormon"
     }
   },
   "dashboard": {
-    "welcome": "Willkommen in deinem Bereich",
-    "subtitle": "Privates und fürsorgliches medizinisches Tracking",
-    "todayDoses": "Einnahmen heute",
-    "activeMeds": "Aktive Medikamente",
-    "todayMeds": "Medikamente heute",
-    "viewAll": "Alle anzeigen",
-    "noMeds": "Keine Medikamente konfiguriert",
-    "addMed": "Medikament hinzufügen",
-    "upcomingAppts": "Nächste Termine",
     "noAppts": "Keine anstehenden Termine",
-    "addAppt": "Termin hinzufügen",
-    "newMed": "Neues Medikament",
-    "newTest": "Neuer Test",
-    "greeting": "Hallo",
-    "targetRange": "Zielbereich",
-    "targetRangeSourceMasculinizing": "laut Callen-Lorde",
-    "nextDose": "Nächste Einnahme",
-    "thisWeek": "Diese Woche",
-    "stockEstimate": "Voraussichtlich leer in {days} Tagen",
-    "mood": "Stimmung:",
-    "recap": {
-      "title": "Überblick",
-      "loading": "Überblick wird geladen...",
-      "transitionMonths": "Monate in Transition",
-      "transitionDays": "Tage in Transition",
-      "since": "Seit dem",
-      "streak": "Einnahme-Serie",
-      "toStart": "Noch zu beginnen",
-      "day": "Tag",
-      "days": "Tage",
-      "lastLevels": "Letzte Werte",
-      "objectives": "Ziele",
-      "inProgress": "in Arbeit",
-      "completed": "erreicht",
-      "encouragement": "Mach weiter so, du machst das großartig! 💪"
-    }
+    "addAppt": "Termin hinzufügen"
   },
   "journal": {
-    "title": "Tagebuch",
-    "subtitle": "Dein persönlicher Bereich",
-    "newEntry": "Neuer Eintrag",
-    "searchPlaceholder": "Im Tagebuch suchen...",
-    "entries30d": "Einträge (30 T.)",
-    "avgMood": "Ø Stimmung",
-    "perWeek": "/Woche",
-    "tagsUsed": "Tags verwendet",
-    "all": "Alle",
-    "noResults": "Keine Ergebnisse",
-    "noEntries": "Keine Einträge",
-    "tryOtherSearch": "Versuch eine andere Suche",
-    "noEntriesWithTag": "Keine Einträge mit diesem Tag",
-    "startWriting": "Beginne, in dein Tagebuch zu schreiben",
-    "result": "Ergebnis",
-    "results": "Ergebnisse",
     "new": {
-      "title": "Neuer Eintrag",
-      "subtitle": "Drück dich frei aus",
-      "dateLabel": "Datum des Eintrags",
-      "contentLabel": "Was geht dir durch den Kopf?",
-      "contentPlaceholder": "Schreib hier... deine Gedanken, dein Gefühl, was heute passiert ist...",
-      "howFeeling": "Wie fühlst du dich?",
-      "generalMood": "Allgemeine Stimmung",
-      "energyLevel": "Energielevel",
-      "sleepQuality": "Schlafqualität",
-      "tags": "Tags",
-      "addTags": "Tags hinzufügen...",
-      "privateEntry": "Privater Eintrag",
-      "excludeExport": "Vom Export ausgeschlossen",
-      "saving": "Speichern...",
-      "save": "Speichern"
-    },
-    "edit": {
-      "title": "Eintrag bearbeiten",
-      "subtitle": "Aktualisiere deinen Eintrag",
-      "content": "Inhalt",
-      "placeholder": "Schreib hier..."
-    },
-    "detail": {
-      "notFound": "Eintrag nicht gefunden",
-      "notFoundDesc": "Dieser Eintrag existiert nicht oder wurde gelöscht.",
-      "backToJournal": "Zurück zum Tagebuch",
-      "confirmDelete": "Diesen Eintrag löschen?",
-      "confirmDeleteDesc": "Diese Aktion ist unumkehrbar. Der Eintrag wird endgültig gelöscht.",
-      "deleting": "Löschen...",
-      "mood": "Stimmung",
-      "energy": "Energie",
-      "sleep": "Schlaf",
-      "tags": "Tags",
-      "createdAt": "Erstellt am",
-      "modifiedAt": "Geändert am"
+      "addTags": "Tags hinzufügen..."
     },
     "moods": {
       "1": "Sehr schlecht",
@@ -566,61 +247,14 @@
       "addOption": "\"{value}\" hinzufügen",
       "emptyResults": "Keine·n Behandler·in gefunden"
     },
-    "title": "Behandler·innen",
     "add": "Hinzufügen",
-    "addPractitioner": "Behandler·in hinzufügen",
-    "registered": "Behandler·in gespeichert",
-    "registeredPlural": "Behandler·innen gespeichert",
-    "countRDV": "{count} Termine",
-    "siteWeb": "Website",
-    "email": "E-Mail",
     "list": {
-      "filterByType": "Nach Typ filtern",
-      "allTypes": "Alle Typen",
-      "empty": "Keine Behandler·innen",
-      "emptyDesc": "Füge deine Behandler·innen hinzu, um sie leicht wiederzufinden",
-      "emptyOfType": "Keine Behandler·innen dieses Typs"
-    },
-    "deleteDialog": {
-      "title": "Diese·n Behandler·in löschen?",
-      "description": "{name} wird aus deinem Verzeichnis entfernt. Diese Aktion ist unumkehrbar.",
-      "cancel": "Abbrechen",
-      "confirm": "Löschen"
-    },
-    "editPage": {
-      "title": "Behandler·in bearbeiten",
-      "saving": "Speichern...",
-      "save": "Speichern",
-      "cancel": "Abbrechen"
-    },
-    "edit": {
-      "title": "Behandler·in bearbeiten",
-      "basicInfo": "Grundinformationen",
-      "fullName": "Vollständiger Name *",
-      "namePlaceholder": "Dr. Vorname Nachname",
-      "specialty": "Fachgebiet",
-      "transFriendly": "Trans-freundlich",
-      "transFriendlyDesc": "Diese·r Behandler·in ist dafür bekannt, trans Personen zu begleiten",
-      "contact": "Kontakt",
-      "address": "Adresse",
-      "addressPlaceholder": "Musterstraße 123, 10115 Berlin",
-      "phone": "Telefon",
-      "phonePlaceholder": "030 12345678",
-      "email": "E-Mail",
-      "emailPlaceholder": "kontakt@praxis.de",
-      "website": "Website",
-      "websitePlaceholder": "www.praxis.de oder https://...",
-      "notes": "Notizen",
-      "notesPlaceholder": "Persönliche Notizen zu dieser·m Behandler·in..."
+      "allTypes": "Alle Typen"
     },
     "new": {
-      "title": "Neue·r Behandler·in",
-      "subtitle": "Füge eine·n Behandler·in zu deinem Verzeichnis hinzu",
-      "basicInfo": "Grundinformationen",
       "fullName": "Vollständiger Name *",
       "namePlaceholder": "Dr. Vorname Nachname",
       "specialty": "Fachgebiet",
-      "contact": "Kontakt",
       "address": "Adresse",
       "addressPlaceholder": "Musterstraße 123, 10115 Berlin",
       "phone": "Telefon",
@@ -628,31 +262,11 @@
       "email": "E-Mail",
       "emailPlaceholder": "kontakt@praxis.de",
       "website": "Website",
-      "websitePlaceholder": "www.praxis.de oder https://...",
-      "notes": "Notizen",
-      "notesPlaceholder": "Persönliche Notizen zu dieser·m Behandler·in...",
-      "transFriendly": "Trans-freundlich",
-      "transFriendlyDesc": "Diese·r Behandler·in ist dafür bekannt, trans Personen zu begleiten",
-      "saving": "Speichern...",
-      "save": "Speichern"
+      "websitePlaceholder": "www.praxis.de oder https://..."
     }
   },
   "objectives": {
-    "list": {
-      "allStatuses": "Alle Status",
-      "allCategories": "Alle Kategorien",
-      "empty": "Keine Ziele",
-      "noResults": "Keine Ergebnisse",
-      "emptyDescription": "Erstelle zunächst dein erstes Übergangsziel."
-    },
-    "title": "Meine Ziele",
-    "subtitle": "Verfolge deine Transitionsziele",
     "new": "Neu",
-    "globalProgress": "Gesamtfortschritt",
-    "steps": "Schritte",
-    "objective": "Ziel",
-    "objectives": "Ziele",
-    "inProgress": "in Arbeit",
     "newObjective": {
       "title": "Neues Ziel",
       "subtitle": "Definiere ein Ziel für deine Transition",
@@ -673,15 +287,7 @@
       "method_change": "Methode geändert",
       "frequency_change": "Häufigkeit geändert"
     },
-    "prescribedByPrefix": "Verschrieben von",
     "detail": {
-      "notFound": "Ziel nicht gefunden",
-      "notFoundDesc": "Dieses Ziel existiert nicht oder wurde gelöscht.",
-      "backToObjectives": "Zurück zu den Zielen",
-      "deleteTitle": "Dieses Ziel löschen?",
-      "deleteDesc": "Diese Aktion löscht das Ziel und alle seine Schritte. Sie ist unumkehrbar.",
-      "deleting": "Löschen...",
-      "progression": "Fortschritt",
       "status": "Status",
       "statuses": {
         "not_started": "Nicht begonnen",
@@ -690,28 +296,11 @@
         "paused": "Pausiert",
         "cancelled": "Abgebrochen"
       },
-      "target": "Zielwert",
-      "completedOn": "Abgeschlossen am",
-      "createdOn": "Erstellt am",
-      "milestonesTitle": "Schritte",
-      "noMilestones": "Keine Schritte definiert",
-      "addMilestone": "Schritt hinzufügen...",
-      "celebrationCompleted": "Ziel erreicht!",
-      "celebrationAllSteps": "Alle Schritte abgeschlossen!",
       "celebrationDesc": "Du machst Fortschritte auf deinem Weg, großartig!"
     },
     "edit": {
       "title": "Ziel bearbeiten",
-      "subtitle": "Aktualisiere die Informationen",
-      "titleLabel": "Titel *",
       "titlePlaceholder": "z. B. HRT beginnen",
-      "description": "Beschreibung",
-      "descriptionPlaceholder": "Details zu diesem Ziel...",
-      "categoryAndStatus": "Kategorie & Status",
-      "category": "Kategorie",
-      "targetDate": "Zieldatum (optional)",
-      "selectDate": "Datum auswählen",
-      "removeDate": "Datum entfernen",
       "notes": "Notizen",
       "notesPlaceholder": "Persönliche Notizen..."
     },
@@ -721,12 +310,6 @@
       "social": "Sozial",
       "physical": "Körperlich",
       "mental": "Mental"
-    },
-    "timeline": {
-      "objectiveCreated": "Ziel erstellt",
-      "targetDate": "Zieldatum",
-      "objectiveAchieved": "Ziel erreicht!",
-      "doneOn": "Erledigt am"
     },
     "templates": {
       "ths-feminisant": {
@@ -919,64 +502,10 @@
       "other": "Sonstiges"
     },
     "act": {
-      "title": "Meine medizinischen Maßnahmen",
-      "subtitle": "Verfolge deine Transitionsmaßnahmen",
-      "empty": "Keine Maßnahmen",
-      "emptyDescription": "Beginne deine Reise, indem du deine erste medizinische Maßnahme hinzufügst.",
-      "new": "Neue Maßnahme",
-      "newTitle": "Neue Maßnahme",
-      "newSubtitle": "Füge eine medizinische Maßnahme hinzu",
-      "editTitle": "Maßnahme bearbeiten",
-      "titleLabel": "Titel *",
       "categoryLabel": "Kategorie *",
-      "statusLabel": "Status",
-      "informationLabel": "Informationen",
       "informationPlaceholder": "Praktische Infos, Angebote, Kontakte...",
       "envisagedPractitioners": "Mögliche Behandelnde",
-      "chosenPractitioners": "Gewählte Behandelnde",
-      "todos": "Aufgaben",
-      "addTodo": "Aufgabe hinzufügen...",
-      "noTodos": "Keine Aufgaben definiert.",
-      "noNotes": "Keine Notizen.",
-      "statuses": {
-        "planning": "In Planung",
-        "in_progress": "In Bearbeitung",
-        "done": "Abgeschlossen",
-        "cancelled": "Abgebrochen"
-      }
-    }
-  },
-  "onboarding": {
-    "optional": "optional",
-    "welcome": {
-      "title": "Willkommen bei Chrysalide",
-      "subtitle": "Dein Begleiter auf dem Weg der Transition, fürsorglich und vertraulich",
-      "localTitle": "100% Lokal",
-      "localDesc": "Alle deine Daten bleiben auf deinem Gerät. Kein Server, kein Konto.",
-      "privacyTitle": "Maximale Privatsphäre",
-      "privacyDesc": "Deine medizinischen Informationen verlassen nie dein Handy.",
-      "communityTitle": "Von und für die Community",
-      "communityDesc": "Mit Liebe gestaltet, um dich auf deinem Weg zu begleiten.",
-      "start": "Loslegen"
-    },
-    "profile": {
-      "title": "Dein Profil",
-      "subtitle": "Diese Angaben sind optional und bleiben privat",
-      "pronouns": "Deine Pronomen (optional)",
-      "transitionType": "Art der Transition (optional)",
-      "skip": "Überspringen",
-      "continue": "Weiter"
-    },
-    "medication": {
-      "title": "Deine Medikamente",
-      "subtitle": "Füge deine Behandlung hinzu, um Einnahmen und Bestand zu verfolgen",
-      "reminders": "Einnahme-Erinnerungen",
-      "stockAlerts": "Bestandsverfolgung mit Warnungen",
-      "changeHistory": "Verlauf der Behandlungsänderungen",
-      "calendar": "Einnahmekalender",
-      "addMed": "Medikament hinzufügen",
-      "later": "Später",
-      "helpText": "Du kannst Medikamente jederzeit über das Menü Medikamente hinzufügen"
+      "chosenPractitioners": "Gewählte Behandelnde"
     }
   },
   "progress": {
@@ -989,18 +518,6 @@
       "energy": "Energie",
       "mood": "Stimmung"
     },
-    "title": "Fortschritt",
-    "entry": "Eintrag",
-    "entries": "Einträge",
-    "add": "Hinzufügen",
-    "noEntries": "Keine Einträge",
-    "noEntriesDesc": "Dokumentiere deine körperliche Entwicklung mit Fotos und Maßen",
-    "addEntry": "Eintrag hinzufügen",
-    "tabs": {
-      "timeline": "Zeitachse",
-      "charts": "Diagramme",
-      "photos": "Fotos"
-    },
     "measurements": {
       "weight": "Gewicht",
       "height": "Größe",
@@ -1009,30 +526,8 @@
       "hips": "Hüften",
       "shoulders": "Schultern"
     },
-    "stats": {
-      "entries": "Einträge",
-      "photos": "Fotos",
-      "days": "Tage"
-    },
-    "noMeasurements": "Keine Maße erfasst",
-    "noPhotos": "Keine Fotos erfasst",
-    "bodyMeasurements": "Körpermaße",
-    "bodyEvolution": "Körperliche Entwicklung",
-    "measurementsLabel": "Maße",
-    "evolution": "Entwicklung",
-    "chestLabel": "Brust",
-    "underChestLabel": "Unterbrust",
     "waistLabel": "Taille",
-    "hipsLabel": "Hüften",
-    "weightLabel": "Gewicht",
     "new": {
-      "title": "Neuer Eintrag",
-      "subtitle": "Dokumentiere deine Entwicklung",
-      "date": "Datum",
-      "photos": "Fotos",
-      "addPhotos": "Fotos hinzufügen",
-      "photosLocal": "Die Fotos bleiben lokal auf deinem Gerät gespeichert",
-      "measurements": "Maße",
       "weightField": "Gewicht",
       "heightField": "Größe",
       "chestField": "Brustumfang",
@@ -1040,47 +535,18 @@
       "waistField": "Taillenumfang",
       "hipsField": "Hüftumfang",
       "shouldersField": "Schulterbreite",
-      "tags": "Tags",
-      "customTag": "Eigener Tag...",
       "notes": "Notizen",
-      "notesPlaceholder": "Beobachtete Veränderungen, Bemerkungen, Empfindungen...",
-      "saving": "Speichern...",
-      "save": "Speichern"
+      "notesPlaceholder": "Beobachtete Veränderungen, Bemerkungen, Empfindungen..."
     },
     "detail": {
-      "photos": "Fotos",
       "measurements": "Maße",
-      "tags": "Tags",
-      "notes": "Notizen",
       "deleteConfirm": "Diesen Eintrag löschen?"
-    },
-    "compare": {
-      "title": "Vergleich",
-      "beforeAfter": "Vorher / Nachher",
-      "daysDiff": "Abstand",
-      "day": "Tag",
-      "days": "Tage",
-      "notEnough": "Nicht genug Einträge",
-      "notEnoughDesc": "Füge mindestens 2 Einträge mit Fotos hinzu, um zu vergleichen",
-      "addEntry": "Eintrag hinzufügen",
-      "before": "Vorher",
-      "after": "Nachher",
-      "firstToLast": "Erste → Letzte",
-      "oneMonth": "~1 Monat",
-      "threeMonths": "~3 Monate",
-      "measurementEvolution": "Entwicklung der Maße"
     }
   },
   "resources": {
     "title": "Ressourcen",
-    "subtitle": "Nützliche Links für die trans Community",
     "searchPlaceholder": "Ressource suchen...",
     "all": "Alle",
-    "faqCard": "Häufige Fragen",
-    "faqCardDesc": "Hilfe zur App und allgemeine Informationen",
-    "resultCount": "{count} Ergebnis",
-    "resultsCount": "{count} Ergebnisse",
-    "for": "für",
     "noResults": "Keine Ressourcen gefunden",
     "disclaimer": "Diese Ressourcen dienen nur zu Informationszwecken. Chrysalide steht in keiner Verbindung zu diesen Organisationen und kann die Richtigkeit der Informationen nicht garantieren. Für medizinischen Rat wende dich bitte an medizinisches Fachpersonal.",
     "categories": {
@@ -1149,20 +615,6 @@
       }
     },
     "faq": {
-      "title": "FAQ",
-      "subtitle": "Häufige Fragen",
-      "all": "Alle",
-      "helpText": "Findest du keine Antwort auf deine Frage?",
-      "consultPrefix": "Schau dir die",
-      "communityResources": "Community-Ressourcen",
-      "orReport": "an oder melde ein Problem auf GitHub.",
-      "categoriesLabels": {
-        "app": "App",
-        "medical": "Medizinisch",
-        "general": "Allgemein"
-      },
-      "question": "Frage",
-      "questions": "Fragen",
       "items": {
         "app-data-privacy": {
           "q": "Sind meine Daten sicher?",
@@ -1216,9 +668,6 @@
     }
   },
   "theme": {
-    "modeTitle": "Anzeigemodus",
-    "paletteTitle": "Farbpalette",
-    "a11yTitle": "Barrierefreiheit",
     "reducedMotion": "Animationen reduzieren",
     "reducedMotionDescription": "Deaktiviert Animationen für ein ruhigeres Erlebnis",
     "modes": {
@@ -1233,24 +682,6 @@
       "system": {
         "label": "System",
         "description": "Folgt den Systemeinstellungen"
-      }
-    },
-    "schemes": {
-      "trans": {
-        "label": "Trans",
-        "description": "Farben der Transflagge"
-      },
-      "blue": {
-        "label": "Ozean",
-        "description": "Beruhigende Blautöne"
-      },
-      "pink": {
-        "label": "Rosa",
-        "description": "Warme Rosatöne"
-      },
-      "violet": {
-        "label": "Violett",
-        "description": "Mystische Violetttöne"
       }
     }
   },
@@ -1296,30 +727,15 @@
     "generatedBy": "Erstellt mit Chrysalide – chrysalide.app",
     "disclaimer": "Dieses Dokument dient nur der Information und ersetzt keine ärztliche Beratung."
   },
-  "milestones": {
-    "title": "Titel",
-    "titlePlaceholder": "Titel des Schritts",
-    "targetDate": "Zieldatum (optional)",
-    "selectDate": "Datum auswählen",
-    "doneOn": "Erledigt am"
-  },
   "appointments": {
     "title": "Termine",
     "add": "Hinzufügen",
-    "calendar": "Kalender",
     "reminder": "Erinnerung",
-    "practitionerInput": {
-      "addOption": "\"{value}\" hinzufügen"
-    },
     "form": {
-      "dateAndTime": "Datum und Uhrzeit",
-      "selectDate": "Datum auswählen",
       "noReminder": "Keine Erinnerung",
-      "selectType": "Typ auswählen",
       "typeLabel": "Art des Termins",
       "dateLabel": "Datum *",
       "timeLabel": "Uhrzeit",
-      "details": "Details",
       "practitionerLabel": "Ärzt·in / Behandler·in",
       "practitionerPlaceholder": "Suchen oder hinzufügen...",
       "locationLabel": "Ort",
@@ -1328,37 +744,12 @@
       "notesPlaceholder": "Zusätzliche Informationen...",
       "costLabel": "Eigenanteil (€)",
       "costPlaceholder": "0,00",
-      "reminderConfig": "Erinnerung einrichten",
       "reminderTitle": "Erinnerung",
-      "selectDateAlert": "Bitte wähle ein Datum aus",
-      "saveError": "Fehler beim Speichern",
       "linkedObjective": "Verknüpftes Ziel (optional)",
       "noLinkedObjective": "Kein Ziel"
     },
-    "new": {
-      "title": "Neuer Termin",
-      "subtitle": "Füge einen Arzttermin hinzu",
-      "saving": "Speichern...",
-      "save": "Termin speichern",
-      "reminderTitle": "Termin {type}",
-      "reminderMessage": "Mit {doctor}"
-    },
-    "edit": {
-      "title": "Termin bearbeiten",
-      "subtitle": "Bearbeite die Informationen des Termins",
-      "saving": "Speichern...",
-      "save": "Änderungen speichern"
-    },
     "detail": {
-      "loading": "Wird geladen...",
-      "deleteConfirm": "Diesen Termin löschen?",
       "pastBadge": "Vergangener Termin",
-      "dateAndTime": "Datum und Uhrzeit",
-      "information": "Informationen",
-      "practitionerLabel": "Behandler·in",
-      "locationLabel": "Ort",
-      "reminderTitle": "Erinnerung",
-      "costTitle": "Eigenanteil",
       "notesTitle": "Notizen"
     },
     "list": {
@@ -1385,16 +776,6 @@
       "inDay": "In {days} Tag",
       "inDays": "In {days} Tagen",
       "past": "Vergangen"
-    },
-    "calendarPage": {
-      "title": "Jahreskalender",
-      "subtitle": "Übersicht deiner Termine",
-      "total": "Gesamt",
-      "upcoming": "Anstehend",
-      "thisYear": "Dieses Jahr",
-      "loading": "Kalender wird geladen...",
-      "noneThisDay": "Keine Termine an diesem Tag",
-      "addRdv": "Termin hinzufügen"
     },
     "types": {
       "endocrinologist": "Endokrinolog·in",
@@ -1519,11 +900,6 @@
     "validateMonth": "Monat bestätigen",
     "validateConfirm": "Alle Einnahmen im {month} als erledigt markieren?",
     "validated": "{count} Einnahmen hinzugefügt.",
-    "dayTaken": "genommen",
-    "dayMissed": "ausgelassen",
-    "dayNone": "nichts geplant",
-    "dayFuture": "bevorstehend",
-    "dayDoses": "{date}",
     "doseToggle": "Einnahme um {time}",
     "logDelete": "Diese Einnahme löschen",
     "historyTitle": "Seine Geschichte",
@@ -1542,7 +918,6 @@
     "logSaved": "Einnahme gespeichert.",
     "deleted": "Behandlung gelöscht.",
     "saved": "Behandlung gespeichert.",
-    "notFound": "Diese Behandlung gibt es nicht.",
     "panelNew": "Neue Behandlung",
     "panelEdit": "Behandlung bearbeiten",
     "fromCommon": "Mit einer gängigen Behandlung beginnen",
@@ -1568,7 +943,6 @@
     "costYear": "in {year}",
     "tabUpcoming": "Bevorstehend",
     "tabPast": "Vergangen",
-    "tabs": "Termine",
     "noneUpcoming": "Im Moment ist nichts geplant.",
     "nonePast": "Kein vergangener Termin.",
     "emptyHint": "Trag den nächsten ein, damit du ihn nicht vergisst.",
@@ -1617,7 +991,6 @@
     "keep": "Diesen Eintrag behalten",
     "kept": "Eintrag behalten.",
     "updated": "Eintrag aktualisiert.",
-    "keepNeedsMood": "Wähle eine Stimmung oder schreib ein paar Worte.",
     "chartTitle": "Deine Stimmung, letzte 30 Tage",
     "chartLabel": "Stimmung",
     "chartCaption": "Stimmung pro Tag",
@@ -1629,7 +1002,6 @@
     "searchTitle": "Einen Eintrag finden",
     "searchLabel": "Im Tagebuch suchen",
     "searchPlaceholder": "Ein Wort suchen...",
-    "tagFilter": "Stichwort",
     "all": "Alle",
     "feedTitle": "Deine Einträge",
     "empty": "Noch nichts geschrieben.",
@@ -1658,9 +1030,6 @@
     "nextTitle": "Nächster Befund",
     "nextNone": "Keine Blutabnahme geplant.",
     "nextAdd": "Termin planen",
-    "markersTitle": "Deine Werte",
-    "lastValue": "Letzter Wert",
-    "noValue": "Kein Wert",
     "pickOne": "Wähle einen Wert aus der Liste.",
     "target": "Dein Zielbereich: {min} bis {max} {unit}.",
     "noTarget": "Kein Zielbereich für diesen Wert.",
@@ -1668,7 +1037,6 @@
     "sourceTitle": "Woher kommt dieser Zielbereich?",
     "sourceCited": "Quelle: {source}.",
     "sourceNone": "Dieser Bereich ist ein gängiger Richtwert ohne hier genannte Quelle. Er ersetzt nicht den Rat deiner Ärztin oder deines Arztes.",
-    "chartLabel": "{marker}",
     "chartCaption": "{marker}, alle Werte",
     "changeMarker": "{name}, {type}",
     "testsTitle": "Deine Befunde",
@@ -1746,7 +1114,6 @@
     "noActive": "Kein Ziel in Arbeit.",
     "emptyHint": "Wähle eine Vorlage oder schreib dein eigenes, um Schritt für Schritt voranzukommen.",
     "filterAll": "Alle",
-    "filterLabel": "Kategorie",
     "doneTitle": "Schon erreicht",
     "pickOne": "Wähle ein Ziel aus der Liste.",
     "dueOn": "Bis {date}",
@@ -1796,7 +1163,6 @@
     "p3m": "3 Monate",
     "p1y": "1 Jahr",
     "pAll": "Seit Beginn",
-    "periods": "Zeitraum",
     "hidePhotos": "Fotos ausblenden",
     "photosLocal": "Deine Fotos bleiben auf diesem Gerät.",
     "before": "Vorher",
@@ -1808,7 +1174,6 @@
     "deltasTitle": "Veränderungen im Zeitraum",
     "noDeltas": "Kein gemeinsames Maß zum Vergleichen.",
     "hidden": "Foto ausgeblendet",
-    "measuresTitle": "Deine Maße",
     "sinceStart": "seit Beginn",
     "zoomNote": "Enger Maßstab: Die Kurve zeigt Veränderungen, nicht die Null.",
     "tableCaption": "{measure}, alle Werte",
@@ -1828,7 +1193,6 @@
     "panelNew": "Neuer Meilenstein",
     "panelEdit": "Meilenstein bearbeiten",
     "date": "Datum",
-    "photosField": "Fotos",
     "addPhotos": "Fotos hinzufügen",
     "removePhoto": "Foto entfernen",
     "photoAlt": "Foto vom {date}",

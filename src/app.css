@@ -101,13 +101,6 @@
   --blue-deep: #4e9bc7;
   --pink-deep: #d66a9b;
   --gold: #f3d9a8;
-  --neutral-zone: #e2dfeb;
-  --glass-bg: rgb(255 255 255 / 55%);
-  --glass-border: rgb(255 255 255 / 70%);
-  --aurora-opacity: 0.35;
-  --aurora-blend: normal;
-  --grain-opacity: 0;
-  --vignette-opacity: 0;
   --shadow: rgb(23 26 33 / 25%);
   color-scheme: light;
 }
@@ -137,13 +130,6 @@
   --blue-deep: #8fcbef;
   --pink-deep: #f0b4d2;
   --gold: #e0c182;
-  --neutral-zone: #322d3d;
-  --glass-bg: rgb(255 255 255 / 6%);
-  --glass-border: rgb(255 255 255 / 14%);
-  --aurora-opacity: 0.18;
-  --aurora-blend: normal;
-  --grain-opacity: 0.06;
-  --vignette-opacity: 1;
   --shadow: rgb(0 0 0 / 50%);
   color-scheme: dark;
 }

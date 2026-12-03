@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import {
   DEFAULT_THEME,
-  COLOR_SCHEMES,
   THEME_MODES,
   loadTheme,
   saveTheme,
@@ -19,32 +18,8 @@ describe('DEFAULT_THEME', () => {
     expect(DEFAULT_THEME.mode).toBe('dark')
   })
 
-  it('schéma trans par défaut', () => {
-    expect(DEFAULT_THEME.colorScheme).toBe('trans')
-  })
-
   it('pas de mouvement réduit par défaut', () => {
     expect(DEFAULT_THEME.reducedMotion).toBe(false)
-  })
-})
-
-describe('COLOR_SCHEMES', () => {
-  it('contient les 4 schémas', () => {
-    expect(Object.keys(COLOR_SCHEMES)).toEqual(['trans', 'blue', 'pink', 'violet'])
-  })
-
-  it('chaque schéma a 3 couleurs preview', () => {
-    Object.values(COLOR_SCHEMES).forEach((scheme) => {
-      expect(scheme.preview).toHaveLength(3)
-    })
-  })
-
-  it('les couleurs preview sont au format hex', () => {
-    Object.values(COLOR_SCHEMES).forEach((scheme) => {
-      scheme.preview.forEach((color) => {
-        expect(color).toMatch(/^#[0-9A-Fa-f]{6}$/)
-      })
-    })
   })
 })
 
@@ -66,11 +41,11 @@ describe('loadTheme', () => {
   })
 
   it('charge un thème sauvegardé', () => {
-    const custom = { mode: 'light', colorScheme: 'pink', reducedMotion: true }
+    const custom = { mode: 'light', reducedMotion: true }
     localStorage.setItem('chrysalide-theme', JSON.stringify(custom))
     const loaded = loadTheme()
     expect(loaded.mode).toBe('light')
-    expect(loaded.colorScheme).toBe('pink')
+    expect(loaded).not.toHaveProperty('colorScheme')
     expect(loaded.reducedMotion).toBe(true)
   })
 
@@ -78,7 +53,6 @@ describe('loadTheme', () => {
     localStorage.setItem('chrysalide-theme', JSON.stringify({ mode: 'light' }))
     const loaded = loadTheme()
     expect(loaded.mode).toBe('light')
-    expect(loaded.colorScheme).toBe(DEFAULT_THEME.colorScheme)
     expect(loaded.reducedMotion).toBe(DEFAULT_THEME.reducedMotion)
   })
 
@@ -90,18 +64,17 @@ describe('loadTheme', () => {
 
 describe('saveTheme', () => {
   it('persiste le thème dans localStorage', () => {
-    const theme = { mode: 'light' as const, colorScheme: 'violet' as const, reducedMotion: true }
+    const theme = { mode: 'light' as const, reducedMotion: true }
     saveTheme(theme)
     const raw = localStorage.getItem('chrysalide-theme')
     expect(raw).not.toBeNull()
     const parsed = JSON.parse(raw!)
     expect(parsed.mode).toBe('light')
-    expect(parsed.colorScheme).toBe('violet')
     expect(parsed.reducedMotion).toBe(true)
   })
 
   it('saveTheme puis loadTheme retourne le même thème', () => {
-    const theme = { mode: 'system' as const, colorScheme: 'blue' as const, reducedMotion: false }
+    const theme = { mode: 'system' as const, reducedMotion: false }
     saveTheme(theme)
     expect(loadTheme()).toEqual(theme)
   })

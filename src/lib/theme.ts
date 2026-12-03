@@ -3,42 +3,15 @@
 // ═══════════════════════════════════════════════════════════════════════════
 
 export type ThemeMode = 'light' | 'dark' | 'system'
-export type ColorScheme = 'trans' | 'blue' | 'pink' | 'violet'
 
 export interface ThemeConfig {
   mode: ThemeMode
-  colorScheme: ColorScheme
   reducedMotion: boolean
 }
 
 export const DEFAULT_THEME: ThemeConfig = {
   mode: 'dark',
-  colorScheme: 'trans',
   reducedMotion: false,
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-// COLOR SCHEME DEFINITIONS
-// ═══════════════════════════════════════════════════════════════════════════
-
-export const COLOR_SCHEMES: Record<
-  ColorScheme,
-  {
-    preview: string[] // 3 colors for preview
-  }
-> = {
-  trans: {
-    preview: ['#5BCEFA', '#FFFFFF', '#F5A9B8'],
-  },
-  blue: {
-    preview: ['#60A5FA', '#93C5FD', '#DBEAFE'],
-  },
-  pink: {
-    preview: ['#F472B6', '#FBCFE8', '#FDF2F8'],
-  },
-  violet: {
-    preview: ['#A78BFA', '#C4B5FD', '#EDE9FE'],
-  },
 }
 
 export const THEME_MODES: Record<
@@ -75,7 +48,6 @@ export function loadTheme(): ThemeConfig {
       const parsed = JSON.parse(stored)
       return {
         mode: parsed.mode || DEFAULT_THEME.mode,
-        colorScheme: parsed.colorScheme || DEFAULT_THEME.colorScheme,
         reducedMotion: parsed.reducedMotion ?? DEFAULT_THEME.reducedMotion,
       }
     }

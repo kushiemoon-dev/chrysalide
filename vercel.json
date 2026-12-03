@@ -3,11 +3,63 @@
   "buildCommand": "pnpm run build",
   "outputDirectory": "build",
   "cleanUrls": true,
-  "rewrites": [{ "source": "/(.*)", "destination": "/200" }],
+  "redirects": [
+    {
+      "source": "/medications/calendar",
+      "destination": "/medications",
+      "permanent": false
+    },
+    {
+      "source": "/medications/history",
+      "destination": "/medications",
+      "permanent": false
+    },
+    {
+      "source": "/appointments/calendar",
+      "destination": "/appointments",
+      "permanent": false
+    },
+    {
+      "source": "/progress/compare",
+      "destination": "/progress",
+      "permanent": false
+    },
+    {
+      "source": "/journal/new",
+      "destination": "/journal",
+      "permanent": false
+    },
+    {
+      "source": "/journal/:id/edit",
+      "destination": "/journal/:id",
+      "permanent": false
+    },
+    {
+      "source": "/resources/faq",
+      "destination": "/resources",
+      "permanent": false
+    },
+    {
+      "source": "/acts",
+      "destination": "/objectives",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/200"
+    }
+  ],
   "headers": [
     {
       "source": "/_app/immutable/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }
