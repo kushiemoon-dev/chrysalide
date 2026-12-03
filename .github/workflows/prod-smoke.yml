@@ -16,7 +16,7 @@ jobs:
           # sits behind Vercel's deployment protection and always 302s.
           BASE: https://chrysalide.kushie.dev
         run: |
-          ROUTES=(/ /medications /settings /journal /medications/1 /resources/faq /sw.js)
+          ROUTES=(/ /medications /settings /journal /medications/1 /resources /sw.js)
           FAILED=0
           for route in "${ROUTES[@]}"; do
             CODE=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 "$BASE$route")
