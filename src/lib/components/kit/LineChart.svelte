@@ -58,7 +58,18 @@
     event.preventDefault()
   }
 
-  function onpointermove(event: PointerEvent) {
+  let chartEl = $state<HTMLElement>()
+
+  // A tap on a touch screen has no hover: it picks the point, and the bubble stays until a tap elsewhere
+  $effect(() => {
+    const close = (event: PointerEvent) => {
+      if (chartEl && !chartEl.contains(event.target as Node)) active = null
+    }
+    document.addEventListener('pointerdown', close)
+    return () => document.removeEventListener('pointerdown', close)
+  })
+
+  function pick(event: PointerEvent) {
     const box = (event.currentTarget as HTMLElement).getBoundingClientRect()
     const x = ((event.clientX - box.left) / box.width) * W
     let best = 0
@@ -80,8 +91,12 @@
     aria-valuenow={active ?? 0}
     aria-valuetext={current ? text(current) : label}
     {onkeydown}
-    {onpointermove}
-    onpointerleave={() => (active = null)}
+    bind:this={chartEl}
+    onpointermove={pick}
+    onpointerdown={pick}
+    onpointerleave={(event) => {
+      if (event.pointerType !== 'touch') active = null
+    }}
     onblur={() => (active = null)}
   >
     <svg viewBox="0 0 {W} {H}" aria-hidden="true">

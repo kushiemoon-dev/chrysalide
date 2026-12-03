@@ -1,223 +1,216 @@
 import { test, expect, type Page } from '@playwright/test'
-import { skipOnboarding } from './helpers'
+import { skipOnboarding, seedRecord } from './helpers'
 
-async function seedTwoEstradiolTests(page: Page) {
-  await page.evaluate(
-    () =>
-      new Promise<void>((resolve, reject) => {
-        const req = indexedDB.open('ChrysalideDB')
-        req.onsuccess = () => {
-          const tx = req.result.transaction('bloodTests', 'readwrite')
-          tx.objectStore('bloodTests').add({
-            date: new Date('2026-01-10'),
-            results: [{ marker: 'estradiol', value: 120, unit: 'pg/mL' }],
-            createdAt: new Date(),
-          })
-          tx.objectStore('bloodTests').add({
-            date: new Date('2026-02-10'),
-            results: [{ marker: 'estradiol', value: 150, unit: 'pg/mL' }],
-            createdAt: new Date(),
-          })
-          tx.oncomplete = () => resolve()
-          tx.onerror = () => reject(tx.error)
-        }
-        req.onerror = () => reject(req.error)
-      })
-  )
+const day = (n: number) => {
+  const d = new Date()
+  d.setHours(12, 0, 0, 0)
+  d.setDate(d.getDate() - n)
+  return d
+}
+const created = new Date('2024-01-01')
+
+async function seedTests(page: Page, list: Record<string, unknown>[]) {
+  await page.goto('/onboarding')
+  let id = 1
+  for (const t of list) await seedRecord(page, 'bloodTests', { id: id++, createdAt: created, ...t })
 }
 
-test.describe('Ajout de résultat sanguin', () => {
+const withPath = (page: Page, targetGender = 'feminizing') =>
+  seedRecord(page, 'userProfile', { id: 1, targetGender, createdAt: created, updatedAt: created })
+
+const estradiolSeries = [
+  { date: day(60), results: [{ marker: 'estradiol', value: 80, unit: 'pg/mL' }] },
+  {
+    date: day(10),
+    results: [
+      { marker: 'estradiol', value: 142, unit: 'pg/mL' },
+      { marker: 'testosterone', value: 0.3, unit: 'ng/mL' },
+      { marker: 'prolactin', value: 40, unit: 'µg/L' },
+      { marker: 'shbg', value: 50, unit: 'nmol/L' },
+    ],
+  },
+]
+
+test.describe('Prises de sang : lecture et fiche', () => {
   test.beforeEach(async ({ page }) => {
     await skipOnboarding(page)
   })
 
-  test('le formulaire de nouvelle analyse se charge', async ({ page }) => {
-    await page.goto('/bloodtests/new')
-    await expect(page.getByLabel("Date de l'analyse")).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Enregistrer' })).toBeVisible()
-  })
-
-  test("la date est pré-remplie avec aujourd'hui", async ({ page }) => {
-    await page.goto('/bloodtests/new')
-    const today = new Date().toISOString().split('T')[0]!
-    await expect(page.getByLabel("Date de l'analyse")).toHaveValue(today)
-  })
-
-  test('les groupes de marqueurs sont affichés', async ({ page }) => {
-    await page.goto('/bloodtests/new')
-    await expect(page.getByText('Hormones')).toBeVisible()
-    await expect(page.getByText('Santé sanguine')).toBeVisible()
-    await expect(page.getByText('Foie & Reins')).toBeVisible()
-  })
-
-  test('enregistrer une analyse avec au moins un marqueur', async ({ page }) => {
-    // Wait for hydration: clicking Enregistrer before the client JS has attached
-    // the submit handler falls through to a native form GET (page.svelte pattern
-    // shared with objectives.spec.ts).
-    await page.goto('/bloodtests/new', { waitUntil: 'networkidle' })
-
-    // Use input id directly for special character label compatibility
-    await page.locator('#estradiol').click()
-    await page.locator('#estradiol').pressSequentially('120')
-    await expect(page.locator('#estradiol')).toHaveValue('120')
-
-    await page.getByRole('button', { name: 'Enregistrer' }).click()
-
-    // Should redirect to blood tests list (DB operations can take a moment)
-    await expect(page).toHaveURL('/bloodtests', { timeout: 15000 })
-  })
-
-  test('enregistrer une analyse avec plusieurs marqueurs', async ({ page }) => {
-    await page.goto('/bloodtests/new', { waitUntil: 'networkidle' })
-
-    await page.locator('#estradiol').click()
-    await page.locator('#estradiol').pressSequentially('150')
-    await page.locator('#testosterone').click()
-    await page.locator('#testosterone').pressSequentially('0.3')
-
-    await page.getByRole('button', { name: 'Enregistrer' }).click()
-    await expect(page).toHaveURL('/bloodtests', { timeout: 15000 })
-  })
-
-  test('le champ laboratoire est optionnel', async ({ page }) => {
-    await page.goto('/bloodtests/new')
-    const labInput = page.getByLabel('Laboratoire')
-    await expect(labInput).toBeVisible()
-    // placeholder should say "Optionnel"
-    await expect(labInput).toHaveAttribute('placeholder', 'Optionnel')
-  })
-})
-
-test.describe("Infobulle du graphique d'hormones", () => {
-  test.beforeEach(async ({ page }) => {
-    await skipOnboarding(page)
-  })
-
-  test('un tap affiche date/marqueur/valeur, un tap dehors ferme, reste dans le conteneur à 360px (AC-5, AC-7)', async ({
-    page,
-  }) => {
+  test('base vide : invitation à ajouter un bilan', async ({ page }) => {
     await page.goto('/bloodtests')
-    await expect(page.locator('.loading')).toHaveCount(0)
+    await expect(page.getByText('Pas encore de bilan.')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Ajouter un bilan' })).toBeVisible()
+  })
 
-    await seedTwoEstradiolTests(page)
-    await page.reload()
-    await expect(page.locator('.loading')).toHaveCount(0)
+  test('phrase de lecture du dernier bilan, avec ce qui est à regarder', async ({ page }) => {
+    await seedTests(page, estradiolSeries)
+    await withPath(page)
+    await page.goto('/bloodtests')
+    await expect(page.getByText('Dans ta cible : 2 sur 3.')).toBeVisible()
+    await expect(page.getByText('À regarder : prolactine (au-dessus).')).toBeVisible()
+  })
 
-    const svg = page.locator('svg.chart').first()
-    const box = (await svg.boundingBox())!
-    await svg.dispatchEvent('pointerdown', {
-      clientX: box.x + box.width / 2,
-      clientY: box.y + box.height / 2,
-      pointerType: 'touch',
-      bubbles: true,
+  test('profil sans parcours : valeurs affichées, aucune bande ni lecture', async ({ page }) => {
+    await seedTests(page, estradiolSeries)
+    await page.goto('/bloodtests?marker=estradiol')
+    await expect(page.getByText('Dans ta cible', { exact: false })).toHaveCount(0)
+    await expect(page.getByText(/Au-dessus de ta cible|Sous ta cible/)).toHaveCount(0)
+    await expect(page.getByText('Dis quel est ton parcours dans Réglages')).toBeVisible()
+    await expect(page.getByText('142 pg/mL').first()).toBeVisible()
+    await expect(page.getByText(/Pas de cible tant que ton parcours/)).toBeVisible()
+  })
+
+  test('une valeur ouvre sa courbe, la cible et d’où elle vient', async ({ page }) => {
+    await seedTests(page, estradiolSeries)
+    await withPath(page)
+    await page.goto('/bloodtests')
+    await page.getByRole('link', { name: /Œstradiol/ }).click()
+    await expect(page).toHaveURL(/marker=estradiol/)
+    await expect(page.getByText('Ta cible : 100 à 200 pg/mL.')).toBeVisible()
+    await expect(page.getByRole('slider', { name: /Œstradiol/ })).toBeVisible()
+    await page.getByText("D'où vient cette cible ?").click()
+    await expect(page.getByText(/sans source citée/)).toBeVisible()
+  })
+
+  test('la source citée n’existe que pour la testostérone masculinisante', async ({ page }) => {
+    await seedTests(page, [
+      { date: day(30), results: [{ marker: 'testosterone', value: 3, unit: 'ng/mL' }] },
+      { date: day(5), results: [{ marker: 'testosterone', value: 5, unit: 'ng/mL' }] },
+    ])
+    await withPath(page, 'masculinizing')
+    await page.goto('/bloodtests?marker=testosterone')
+    await page.getByText("D'où vient cette cible ?").click()
+    await expect(page.getByText('Source : Callen-Lorde.')).toBeVisible()
+  })
+
+  test('un tap sur la courbe affiche la bulle et elle reste ouverte jusqu’à un tap ailleurs', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      hasTouch: true,
+      locale: 'fr',
+      viewport: { width: 400, height: 900 },
     })
+    const page = await context.newPage()
+    await skipOnboarding(page)
+    await seedTests(page, estradiolSeries)
+    await page.goto('/bloodtests?marker=estradiol')
+    const chart = page.getByRole('slider', { name: /Œstradiol/ })
+    await expect(chart).toBeVisible()
+    await chart.tap()
+    await expect(page.locator('.bubble')).toBeVisible()
+    await page.waitForTimeout(300)
+    await expect(page.locator('.bubble')).toBeVisible()
+    await page.getByRole('heading', { level: 1 }).tap()
+    await expect(page.locator('.bubble')).toHaveCount(0)
+    await context.close()
+  })
 
-    const tooltip = page.locator('.chart-tooltip')
-    await expect(tooltip).toBeVisible()
-    await expect(tooltip).toContainText('Œstradiol (E2)')
-    // The seeded value must actually reach the tooltip, not just the marker
-    // label (both test dates use estradiol, so either 120 or 150 is correct
-    // depending on which point the tap snapped to).
-    await expect(tooltip).toContainText(/120 pg\/mL|150 pg\/mL/)
+  test('la fiche d’un bilan : résultats, modifier, supprimer', async ({ page }) => {
+    await seedTests(page, [
+      { date: day(3), lab: 'Labo du port', results: estradiolSeries[1]!.results },
+    ])
+    await withPath(page)
+    await page.goto('/bloodtests')
+    await page.getByRole('link', { name: /^\d+ \S+ \d{4}$/ }).click()
+    await expect(page).toHaveURL('/bloodtests/1')
+    await expect(page.getByText('Labo du port')).toBeVisible()
+    await expect(page.locator('.results').getByText('142 pg/mL')).toBeVisible()
 
-    await page.locator('h1').first().dispatchEvent('pointerdown', { bubbles: true })
-    await expect(tooltip).toHaveCount(0)
+    page.once('dialog', (d) => d.accept())
+    await page.getByRole('button', { name: 'Supprimer ce bilan' }).click()
+    await expect(page).toHaveURL('/bloodtests')
+    await expect(page.getByText('Pas encore de bilan.')).toBeVisible()
+  })
 
-    // AC-7: infobulle bornée horizontalement dans son conteneur, même à 360px.
-    await page.setViewportSize({ width: 360, height: 800 })
-    const boxAfterResize = (await svg.boundingBox())!
-    await svg.dispatchEvent('pointerdown', {
-      clientX: boxAfterResize.x + boxAfterResize.width * 0.9,
-      clientY: boxAfterResize.y + boxAfterResize.height / 2,
-      pointerType: 'touch',
-      bubbles: true,
-    })
-    const tooltipBox = (await tooltip.boundingBox())!
-    const wrapBox = (await page.locator('.chart-wrap').first().boundingBox())!
-    expect(tooltipBox.x).toBeGreaterThanOrEqual(wrapBox.x - 1)
-    expect(tooltipBox.x + tooltipBox.width).toBeLessThanOrEqual(wrapBox.x + wrapBox.width + 1)
+  test('à 420 px : la liste, puis la valeur avec « Retour à la liste »', async ({ page }) => {
+    await page.setViewportSize({ width: 420, height: 900 })
+    await seedTests(page, estradiolSeries)
+    await page.goto('/bloodtests')
+    await page.getByRole('link', { name: /Œstradiol/ }).click()
+    await expect(page.getByRole('link', { name: 'Retour à la liste' })).toBeVisible()
+    await page.getByRole('link', { name: 'Retour à la liste' }).click()
+    await expect(page).toHaveURL('/bloodtests')
   })
 })
 
-test.describe("Infobulle du graphique d'hormones sur un vrai écran tactile", () => {
-  // Real touch emulation (not a single synthetic pointerdown): a real tap
-  // fires pointerdown, pointerup, then pointerout/pointerleave in quick
-  // succession for a pointer that can't hover, since it never "leaves" a
-  // point it was never hovering. onpointerleave must not close the tooltip
-  // for that pointer type, or lifting the finger closes it immediately.
-  test.use({ hasTouch: true })
-
+test.describe('Prises de sang : panneau de formulaire', () => {
   test.beforeEach(async ({ page }) => {
     await skipOnboarding(page)
   })
 
-  test("un vrai tap laisse l'infobulle ouverte après avoir relevé le doigt (AC-5)", async ({
-    page,
-  }) => {
-    await page.goto('/bloodtests')
-    await expect(page.locator('.loading')).toHaveCount(0)
-
-    await seedTwoEstradiolTests(page)
-    await page.reload()
-    await expect(page.locator('.loading')).toHaveCount(0)
-
-    const svg = page.locator('svg.chart').first()
-    const box = (await svg.boundingBox())!
-    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2)
-
-    await expect(page.locator('.chart-tooltip')).toBeVisible()
-  })
-})
-
-test.describe('Infobulle du graphique de sécurité (marqueurs sans plage par contexte)', () => {
-  test.beforeEach(async ({ page }) => {
-    await skipOnboarding(page)
+  test('/bloodtests/new ouvre le panneau, date préremplie', async ({ page }) => {
+    await page.goto('/bloodtests/new')
+    const dialog = page.getByRole('dialog')
+    await expect(dialog.getByLabel('Date')).toBeVisible()
+    await expect(dialog.getByRole('button', { name: 'Enregistrer' })).toBeVisible()
+    for (const group of ['Hormones', 'Sang', 'Organes'])
+      await expect(dialog.getByText(group)).toBeVisible()
   })
 
-  test('un hématocrite au-dessus du seuil est coloré en alerte dans la même infobulle (AC-5)', async ({
-    page,
-  }) => {
-    await page.goto('/bloodtests')
-    await expect(page.locator('.loading')).toHaveCount(0)
+  test('les erreurs exactes : date et résultat', async ({ page }) => {
+    await page.goto('/bloodtests/new', { waitUntil: 'networkidle' })
+    const dialog = page.getByRole('dialog')
+    await dialog.getByLabel('Date').fill('')
+    await dialog.getByRole('button', { name: 'Enregistrer' }).click()
+    await expect(dialog.getByText('Choisis une date.')).toBeVisible()
+    await expect(dialog.getByText('Entre au moins un résultat.')).toBeVisible()
+    await expect(dialog.getByLabel('Date')).toBeFocused()
+  })
 
-    // Hematocrit has no REFERENCE_RANGES entry per context (unlike
-    // estradiol): it uses its own dedicated threshold (HEMATOCRIT_ALERT_THRESHOLD
-    // = 54), which the tooltip must consult the same way the legend does.
-    await page.evaluate(
-      () =>
-        new Promise<void>((resolve, reject) => {
-          const req = indexedDB.open('ChrysalideDB')
-          req.onsuccess = () => {
-            const tx = req.result.transaction('bloodTests', 'readwrite')
-            tx.objectStore('bloodTests').add({
-              date: new Date('2026-01-10'),
-              results: [{ marker: 'hematocrit', value: 56, unit: '%' }],
-              createdAt: new Date(),
-            })
-            tx.oncomplete = () => resolve()
-            tx.onerror = () => reject(tx.error)
-          }
-          req.onerror = () => reject(req.error)
-        })
+  test('lecture en direct dès qu’une valeur est tapée, selon le parcours', async ({ page }) => {
+    await page.goto('/onboarding')
+    await withPath(page)
+    await page.goto('/bloodtests/new', { waitUntil: 'networkidle' })
+    const dialog = page.getByRole('dialog')
+    const estradiol = dialog.getByLabel(/^Œstradiol/)
+    await estradiol.fill('142')
+    await expect(dialog.getByText('Dans ta cible')).toBeVisible()
+    await estradiol.fill('250')
+    await expect(dialog.getByText('Au-dessus de ta cible')).toBeVisible()
+    await estradiol.fill('50')
+    await expect(dialog.getByText('Sous ta cible')).toBeVisible()
+  })
+
+  test('sans parcours : aucune lecture en direct', async ({ page }) => {
+    await page.goto('/bloodtests/new', { waitUntil: 'networkidle' })
+    const dialog = page.getByRole('dialog')
+    await dialog.getByLabel(/^Œstradiol/).fill('142')
+    await expect(dialog.getByText(/Dans ta cible|Au-dessus de ta cible|Sous ta cible/)).toHaveCount(
+      0
     )
-    await page.reload()
-    await expect(page.locator('.loading')).toHaveCount(0)
+  })
 
-    // Only chart on the page: no estradiol seeded, so the main hormone
-    // chart shows its empty state instead of an <svg>, leaving just the
-    // "safety markers" card (prolactin + hematocrit).
-    const svg = page.locator('svg.chart').first()
-    const box = (await svg.boundingBox())!
-    await svg.dispatchEvent('pointerdown', {
-      clientX: box.x + box.width / 2,
-      clientY: box.y + box.height / 2,
-      pointerType: 'touch',
-      bubbles: true,
-    })
+  test('enregistrer avec plusieurs marqueurs, le labo et une photo du compte rendu', async ({
+    page,
+  }) => {
+    await page.goto('/bloodtests/new', { waitUntil: 'networkidle' })
+    const dialog = page.getByRole('dialog')
+    await dialog.getByLabel(/^Œstradiol/).fill('130')
+    await dialog.getByLabel(/^Testostérone/).fill('0.3')
+    await dialog.getByLabel('Labo').fill('Labo E2E')
+    await dialog
+      .getByLabel('Joindre une photo du compte rendu')
+      .setInputFiles('e2e/fixtures/report.png')
+    await expect(dialog.getByAltText('Photo du compte rendu')).toBeVisible()
+    await dialog.getByRole('button', { name: 'Enregistrer' }).click()
 
-    const alertValue = page
-      .locator('.chart-tooltip .tt-row', { hasText: 'Hématocrite' })
-      .locator('.tt-value')
-    await expect(alertValue).toHaveClass(/alert/)
+    await expect(page).toHaveURL(/\/bloodtests\/\d+$/, { timeout: 15000 })
+    await expect(page.getByText('Labo E2E')).toBeVisible()
+    await expect(page.locator('.results').getByText('130 pg/mL')).toBeVisible()
+    await expect(page.getByAltText('Photo du compte rendu')).toBeVisible()
+  })
+
+  test('modifier un bilan : la valeur change', async ({ page }) => {
+    await seedTests(page, [
+      { date: day(3), results: [{ marker: 'estradiol', value: 100, unit: 'pg/mL' }] },
+    ])
+    await page.goto('/bloodtests/1/edit', { waitUntil: 'networkidle' })
+    const dialog = page.getByRole('dialog')
+    await expect(dialog.getByLabel(/^Œstradiol/)).toHaveValue('100')
+    await dialog.getByLabel(/^Œstradiol/).fill('160')
+    await dialog.getByRole('button', { name: 'Enregistrer' }).click()
+    await expect(page).toHaveURL('/bloodtests/1')
+    await expect(page.locator('.results').getByText('160 pg/mL')).toBeVisible()
   })
 })
