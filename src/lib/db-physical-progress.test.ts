@@ -1,6 +1,13 @@
 import 'fake-indexeddb/auto'
 import { describe, it, expect, beforeEach } from 'vitest'
-import { db, getPhysicalProgress, addPhysicalProgress } from './db'
+import {
+  db,
+  getPhysicalProgress,
+  addPhysicalProgress,
+  getPhysicalProgressEntry,
+  updatePhysicalProgress,
+  deletePhysicalProgress,
+} from './db'
 import type { PhysicalProgress } from './types'
 
 const baseProgress: Omit<PhysicalProgress, 'id' | 'createdAt'> = {
@@ -29,5 +36,20 @@ describe('Physical progress', () => {
     expect(entries).toHaveLength(2)
     expect(entries[0]!.date.toISOString()).toBe(new Date('2024-03-01').toISOString())
     expect(entries[1]!.date.toISOString()).toBe(new Date('2024-02-01').toISOString())
+  })
+})
+
+describe('Physical progress, one entry', () => {
+  it('reads, updates and deletes an entry', async () => {
+    const id = (await addPhysicalProgress({ ...baseProgress, notes: 'avant' })) as number
+    expect((await getPhysicalProgressEntry(id))?.notes).toBe('avant')
+
+    await updatePhysicalProgress(id, { notes: 'après', photos: ['x'] })
+    const updated = await getPhysicalProgressEntry(id)
+    expect(updated).toMatchObject({ notes: 'après', photos: ['x'] })
+    expect(updated?.measurements?.weight).toBe(65)
+
+    await deletePhysicalProgress(id)
+    expect(await getPhysicalProgressEntry(id)).toBeUndefined()
   })
 })
