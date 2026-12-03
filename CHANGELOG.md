@@ -1,5 +1,49 @@
 # Changelog
 
+## v3.0.0 (2026-12-03)
+
+### New features
+
+- Redesigned the whole interface: a calmer look with self-hosted fonts, a side menu on desktop and a four-entry bottom bar on mobile (with an "All" sheet for the rest)
+- Rebuilt the 11 pages on shared components: Today, Treatments, Journal, Blood tests, Appointments, Practitioners, Goals, Progress, Resources, Settings and first steps
+- Treatments: month calendar per medication, injection zone rotation, stock count with "I bought a box" (only when stock is tracked), undo of a dose
+- Blood tests: values by marker with reference bands, hand-drawn charts with a keyboard and touch crosshair, optional photo
+- Journal: quick mood on Today, an inline composer, private entries that never leave the journal
+- Progress: before/after comparer with a draggable handle and a "hide photos" option
+- Goals: stepwise path, steps can be renamed and given a planned date
+- Settings: backup banner, export with or without photos, QR export, choice of pages to follow, erase everything with a confirmation word
+- Resources and FAQ merged in one searchable page, prerendered and exposed to search engines
+- Medication auto-validation catch-up moved to a shared module and run from Today and the medications calendar
+- Storage moves to Dexie v9: a preferences table, and a transition path kept in the profile
+
+### Fixes
+
+- Deep links and the PWA offline cache work again after the SvelteKit rewrite; clean URLs make nested prerendered pages serve
+- Auto-validation catch-up is bounded by a "since" marker, so it can no longer flood the log
+- Date-only fields use local time instead of UTC; private journal entries and cost data no longer show where they should not
+- Dose reminder text is translated, the page language follows the app language, and immutable assets are cached
+- Past appointments are sorted and grouped by month; appointments linked to a goal are sorted by date and time
+- The v2 profile saved in the browser is copied into the database before Today reads it
+- Undoing a dose no longer adds a unit to the stock when that dose did not use one (month calendar, empty stock)
+- A second mood on the same day keeps the energy, sleep and tags of the first
+- Erasing everything also clears the old profile, so the first steps come back
+- Importing a file that is not a backup is refused before anything is erased
+- First steps use the full page width on desktop
+- Old routes redirect to their new pages (`/acts`, `/resources/faq`, `/journal/:id/edit`, and others)
+
+### Internal
+
+- Migrated to SvelteKit 3
+- Patched vulnerable dependencies (vitest path traversal, cookie boundary check, minimatch)
+- README, ARCHITECTURE and CONTRIBUTING rewritten for SvelteKit
+- Production smoke test points at the real domain and checks `/resources`
+- Test suite grown to 551 unit tests and 156 end-to-end tests
+
+### Notes
+
+- No data is lost on update: existing accounts open on Today with their data
+- Dark theme by default
+
 ## v2.0.0 (2026-09-06)
 
 ### Features
