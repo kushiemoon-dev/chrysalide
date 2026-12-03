@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.0.1 (2026-12-03)
+
+### Fixes
+
+- The Today summary no longer reads "1 prises faites sur 2" in French; it now says "Prises faites : 1 sur 2"
+- Practitioners: each bubble shows the person's name, and the specialty filter uses chips instead of a drop-down
+- Progress: the "no photo yet" text in the before/after comparer stays in the visible half instead of being cut by the handle
+- Treatments: the timeline axis shows day and month when the span is under a year, so the ticks no longer repeat the same month
+
+### Documentation
+
+- README rewritten, with four English screenshots of the current interface
+- Changelog entry added for 3.0.0
+
 ## v3.0.0 (2026-12-03)
 
 ### New features
