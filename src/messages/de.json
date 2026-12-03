@@ -1429,7 +1429,8 @@
       "save": "Speichern"
     },
     "checklist": {
-      "count": "{done} von {total}"
+      "count": "{done} von {total}",
+      "remove": "Entfernen"
     },
     "stone": {
       "done": "erledigt",
@@ -1736,6 +1737,52 @@
     "panelEdit": "Karte bearbeiten",
     "errors": {
       "name": "Gib einen Namen an."
+    }
+  },
+  "goals": {
+    "title": "Ziele",
+    "add": "Neues Ziel",
+    "whereTitle": "Wo du stehst",
+    "noActive": "Kein Ziel in Arbeit.",
+    "emptyHint": "Wähle eine Vorlage oder schreib dein eigenes, um Schritt für Schritt voranzukommen.",
+    "filterAll": "Alle",
+    "filterLabel": "Kategorie",
+    "doneTitle": "Schon erreicht",
+    "pickOne": "Wähle ein Ziel aus der Liste.",
+    "dueOn": "Bis {date}",
+    "nextStep": "Nächster Schritt",
+    "allStepsDone": "Alle Schritte sind erledigt.",
+    "noSteps": "Noch kein Schritt.",
+    "stepsTitle": "Schritte",
+    "stepAdd": "Schritt hinzufügen",
+    "withWhom": "Mit wem",
+    "linkedAppts": "Verknüpfte Termine",
+    "notesTitle": "Notizen",
+    "infoTitle": "Informationen",
+    "statusLabel": "Status",
+    "edit": "Bearbeiten",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "delete": "Dieses Ziel löschen",
+    "deleteConfirm": "Dieses Ziel und alle Schritte löschen? Das ist endgültig.",
+    "deleted": "Ziel gelöscht.",
+    "saved": "Ziel gespeichert.",
+    "paused": "Ziel pausiert.",
+    "celebrationDone": "Ziel erreicht!",
+    "progressLabel": "Fortschritt: {percent} %",
+    "stepsCount": "{done} von {total} Schritten",
+    "panelNew": "Neues Ziel",
+    "panelEdit": "Ziel bearbeiten",
+    "templatesTitle": "Mit einer Vorlage beginnen",
+    "customTitle": "Dein eigenes schreiben",
+    "titleLabel": "Titel",
+    "descriptionLabel": "Beschreibung",
+    "categoryLabel": "Kategorie",
+    "targetLabel": "Zieldatum",
+    "removeDate": "Datum entfernen",
+    "stepsAtStart": "Startschritte",
+    "errors": {
+      "title": "Gib dem Ziel einen Titel."
     }
   }
 }

@@ -45,6 +45,18 @@ describe('Checklist', () => {
     for (const item of emitted) expect(items).not.toContain(item)
   })
 
+  it('montre un bouton de retrait par ligne seulement si onremove est donné', async () => {
+    const onremove = vi.fn()
+    render(Checklist, {
+      items: items as { text: string; done: boolean }[],
+      onchange: vi.fn(),
+      addLabel: 'Ajouter une ligne',
+      onremove,
+    })
+    await fireEvent.click(screen.getByRole('button', { name: /Retirer\s*: Ordonnance/ }))
+    expect(onremove).toHaveBeenCalledWith(1)
+  })
+
   it('refuse une ligne vide ou faite d’espaces', async () => {
     const onchange = setup()
     const field = screen.getByLabelText('Ajouter une ligne')

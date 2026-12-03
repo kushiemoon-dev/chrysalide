@@ -1418,7 +1418,8 @@
       "save": "Save"
     },
     "checklist": {
-      "count": "{done} of {total}"
+      "count": "{done} of {total}",
+      "remove": "Remove"
     },
     "stone": {
       "done": "done",
@@ -1725,6 +1726,52 @@
     "panelEdit": "Edit the card",
     "errors": {
       "name": "Give a name."
+    }
+  },
+  "goals": {
+    "title": "Goals",
+    "add": "New goal",
+    "whereTitle": "Where you are",
+    "noActive": "No goal in progress.",
+    "emptyHint": "Pick a template or write your own to move forward step by step.",
+    "filterAll": "All",
+    "filterLabel": "Category",
+    "doneTitle": "Already achieved",
+    "pickOne": "Pick a goal in the list.",
+    "dueOn": "By {date}",
+    "nextStep": "Next step",
+    "allStepsDone": "Every step is done.",
+    "noSteps": "No step yet.",
+    "stepsTitle": "Steps",
+    "stepAdd": "Add a step",
+    "withWhom": "With whom",
+    "linkedAppts": "Linked appointments",
+    "notesTitle": "Notes",
+    "infoTitle": "Information",
+    "statusLabel": "Status",
+    "edit": "Edit",
+    "pause": "Pause",
+    "resume": "Resume",
+    "delete": "Delete this goal",
+    "deleteConfirm": "Delete this goal and all its steps? This is final.",
+    "deleted": "Goal deleted.",
+    "saved": "Goal saved.",
+    "paused": "Goal paused.",
+    "celebrationDone": "Goal reached!",
+    "progressLabel": "Progress: {percent}%",
+    "stepsCount": "{done} steps of {total}",
+    "panelNew": "New goal",
+    "panelEdit": "Edit the goal",
+    "templatesTitle": "Start from a template",
+    "customTitle": "Write your own",
+    "titleLabel": "Title",
+    "descriptionLabel": "Description",
+    "categoryLabel": "Category",
+    "targetLabel": "Target date",
+    "removeDate": "Remove the date",
+    "stepsAtStart": "Starting steps",
+    "errors": {
+      "title": "Give the goal a title."
     }
   }
 }

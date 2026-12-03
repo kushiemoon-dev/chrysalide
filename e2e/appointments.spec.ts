@@ -224,17 +224,16 @@ test.describe('Rendez-vous liés à un objectif', () => {
   test('les RDV liés à un objectif sont triés par date+heure décroissant (AC-4)', async ({
     page,
   }) => {
-    const title = 'Objectif avec RDV E2E'
-    await page.goto('/objectives/new', { waitUntil: 'networkidle' })
-    await page.getByRole('button', { name: /Personnalisé|Custom/i }).click()
-    await page.locator('#title').click()
-    await page.locator('#title').pressSequentially(title)
-    await page.locator('#category').selectOption({ label: 'Administratif' })
-    await page.getByRole('button', { name: 'Enregistrer' }).click()
-
-    await expect(page).toHaveURL(/\/objectives\/\d+$/, { timeout: 15000 })
-    const objectiveId = Number(page.url().match(/\/objectives\/(\d+)$/)![1])
-
+    const objectiveId = 1
+    await page.goto('/onboarding')
+    await seedRecord(page, 'objectives', {
+      id: objectiveId,
+      title: 'Objectif avec RDV E2E',
+      category: 'administrative',
+      status: 'in_progress',
+      createdAt: base.createdAt,
+      updatedAt: base.createdAt,
+    })
     await seedRecord(page, 'appointments', {
       ...base,
       date: daysAgo(20),
@@ -249,8 +248,7 @@ test.describe('Rendez-vous liés à un objectif', () => {
       doctor: 'Dr Récent',
       objectiveId,
     })
-    await page.reload()
-
+    await page.goto('/objectives/1')
     await expect(page.locator('.appointment-who')).toHaveText(['Dr Récent', 'Dr Ancien'])
   })
 })

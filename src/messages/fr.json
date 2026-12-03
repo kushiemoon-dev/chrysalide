@@ -1424,7 +1424,8 @@
       "save": "Enregistrer"
     },
     "checklist": {
-      "count": "{done} sur {total}"
+      "count": "{done} sur {total}",
+      "remove": "Retirer"
     },
     "stone": {
       "done": "faite",
@@ -1731,6 +1732,52 @@
     "panelEdit": "Modifier la fiche",
     "errors": {
       "name": "Donne un nom."
+    }
+  },
+  "goals": {
+    "title": "Objectifs",
+    "add": "Nouvel objectif",
+    "whereTitle": "Où tu en es",
+    "noActive": "Aucun objectif en cours.",
+    "emptyHint": "Choisis un modèle ou écris le tien pour avancer étape par étape.",
+    "filterAll": "Tout",
+    "filterLabel": "Catégorie",
+    "doneTitle": "Déjà accompli",
+    "pickOne": "Choisis un objectif dans la liste.",
+    "dueOn": "Pour le {date}",
+    "nextStep": "Prochaine étape",
+    "allStepsDone": "Toutes les étapes sont faites.",
+    "noSteps": "Aucune étape pour l'instant.",
+    "stepsTitle": "Étapes",
+    "stepAdd": "Ajouter une étape",
+    "withWhom": "Avec qui",
+    "linkedAppts": "Rendez-vous liés",
+    "notesTitle": "Notes",
+    "infoTitle": "Informations",
+    "statusLabel": "Statut",
+    "edit": "Modifier",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "delete": "Supprimer cet objectif",
+    "deleteConfirm": "Supprimer cet objectif et toutes ses étapes ? C'est définitif.",
+    "deleted": "Objectif supprimé.",
+    "saved": "Objectif enregistré.",
+    "paused": "Objectif en pause.",
+    "celebrationDone": "Objectif atteint !",
+    "progressLabel": "Avancement : {percent} %",
+    "stepsCount": "{done} étapes sur {total}",
+    "panelNew": "Nouvel objectif",
+    "panelEdit": "Modifier l'objectif",
+    "templatesTitle": "Partir d'un modèle",
+    "customTitle": "Écrire le tien",
+    "titleLabel": "Titre",
+    "descriptionLabel": "Description",
+    "categoryLabel": "Catégorie",
+    "targetLabel": "Date cible",
+    "removeDate": "Retirer la date",
+    "stepsAtStart": "Étapes de départ",
+    "errors": {
+      "title": "Donne un titre à l'objectif."
     }
   }
 }

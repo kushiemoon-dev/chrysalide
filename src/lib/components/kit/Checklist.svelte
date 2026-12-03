@@ -7,7 +7,14 @@
     items,
     onchange,
     addLabel,
-  }: { items: readonly Item[]; onchange: (items: Item[]) => void; addLabel: string } = $props()
+    onremove,
+  }: {
+    items: readonly Item[]
+    onchange: (items: Item[]) => void
+    addLabel: string
+    /** When given, every line gets a button that asks to remove it. */
+    onremove?: (index: number) => void
+  } = $props()
 
   let draft = $state('')
 
@@ -45,6 +52,12 @@
           />
           <span class:done={item.done}>{item.text}</span>
         </label>
+        {#if onremove}
+          <button type="button" class="remove" onclick={() => onremove(index)}>
+            <span aria-hidden="true">×</span>
+            <span class="sr">{i18n.t('kit.checklist.remove')}: {item.text}</span>
+          </button>
+        {/if}
       </li>
     {/each}
   </ul>
@@ -71,7 +84,14 @@
     padding: 0;
     list-style: none;
   }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
   label {
+    flex: 1;
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -89,6 +109,31 @@
   span.done {
     color: var(--muted);
     text-decoration: line-through;
+  }
+  .remove {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .remove:hover {
+    background: var(--bg);
+  }
+  .remove:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .add {
     width: 100%;
