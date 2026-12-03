@@ -837,7 +837,7 @@
     "status": {
       "none": "Rien de prévu aujourd'hui.",
       "allDone": "Tout est fait pour aujourd'hui.",
-      "some": "{done} prises faites sur {total}."
+      "some": "Prises faites : {done} sur {total}."
     },
     "dosesTitle": "Tes prises du jour",
     "weekLabel": "Cette semaine",
