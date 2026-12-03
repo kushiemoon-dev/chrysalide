@@ -198,7 +198,7 @@ Chrysalide is a personal notebook. It does not give medical advice, does not rep
 
 <div align="center">
 
-**MIT License** · [Releases](https://github.com/kushiemoon-dev/chrysalide/releases) · [Changelog](CHANGELOG.md) · [FLACidal](https://github.com/kushiemoon-dev/FLACidal) · [OpenDrop-VJ](https://github.com/kushiemoon-dev/OpenDrop-VJ)
+**MIT License** · [Releases](https://github.com/kushiemoon-dev/chrysalide/releases) · [Changelog](CHANGELOG.md)
 
 Built with love for the trans community by [KushieMoon](https://github.com/kushiemoon-dev)
 
