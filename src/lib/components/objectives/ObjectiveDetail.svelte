@@ -8,11 +8,13 @@
     addMilestone,
     deleteMilestone,
     toggleMilestone,
+    updateMilestone,
     recalculateObjectiveProgress,
     getAppointmentsByObjective,
     getPractitioners,
   } from '#lib/db.ts'
   import { nextStep, isCompletion } from '#lib/pages/objectives.ts'
+  import { toDateInput, fromDateInput } from '#lib/date-input.ts'
   import Blahaj from '#lib/components/kit/Blahaj.svelte'
   import StonePath from '#lib/components/kit/StonePath.svelte'
   import Checklist from '#lib/components/kit/Checklist.svelte'
@@ -106,6 +108,16 @@
     onchange()
   }
 
+  async function editStep(index: number, value: { text: string; date: string }) {
+    const target = ordered[index]
+    if (!target?.id) return
+    await updateMilestone(target.id, {
+      title: value.text,
+      date: value.date ? fromDateInput(value.date) : undefined,
+    })
+    onchange()
+  }
+
   async function removeStep(index: number) {
     const target = ordered[index]
     if (!target?.id || objective.id === undefined) return
@@ -162,9 +174,14 @@
 <section>
   <h3>{i18n.t('goals.stepsTitle')}</h3>
   <Checklist
-    items={ordered.map((m) => ({ text: m.title, done: m.achieved }))}
+    items={ordered.map((m) => ({
+      text: m.title,
+      done: m.achieved,
+      date: m.date ? toDateInput(new Date(m.date)) : undefined,
+    }))}
     onchange={changeSteps}
     onremove={removeStep}
+    onedit={editStep}
     addLabel={i18n.t('goals.stepAdd')}
   />
 </section>

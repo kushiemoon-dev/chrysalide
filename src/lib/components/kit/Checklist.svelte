@@ -1,22 +1,59 @@
 <script lang="ts">
   import { i18n } from '#lib/i18n.svelte.ts'
 
-  type Item = { text: string; done: boolean }
+  type Item = { text: string; done: boolean; date?: string }
 
   let {
     items,
     onchange,
     addLabel,
     onremove,
+    onedit,
   }: {
     items: readonly Item[]
     onchange: (items: Item[]) => void
     addLabel: string
     /** When given, every line gets a button that asks to remove it. */
     onremove?: (index: number) => void
+    /** When given, every line gets a button that edits its text and planned date. */
+    onedit?: (index: number, value: { text: string; date: string }) => void
   } = $props()
 
   let draft = $state('')
+  let editing = $state<number | null>(null)
+  let editText = $state('')
+  let editDate = $state('')
+
+  function startEdit(index: number) {
+    editing = index
+    editText = items[index]?.text ?? ''
+    editDate = items[index]?.date ?? ''
+  }
+
+  function saveEdit() {
+    const text = editText.trim()
+    if (editing === null || !text) return
+    onedit?.(editing, { text, date: editDate })
+    editing = null
+  }
+
+  function editKey(event: KeyboardEvent) {
+    if (event.key === 'Escape') editing = null
+    if (event.key === 'Enter') {
+      event.preventDefault()
+      saveEdit()
+    }
+  }
+
+  function dueLabel(date: string): string {
+    return i18n.tf('kit.checklist.due', {
+      date: new Date(`${date}T12:00:00`).toLocaleDateString(i18n.locale, {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }),
+    })
+  }
 
   let doneCount = $derived(items.filter((item) => item.done).length)
 
@@ -44,14 +81,43 @@
   <ul>
     {#each items as item, index (index)}
       <li>
-        <label>
-          <input
-            type="checkbox"
-            checked={item.done}
-            onchange={(event) => toggle(index, event.currentTarget.checked)}
-          />
-          <span class:done={item.done}>{item.text}</span>
-        </label>
+        {#if editing === index}
+          <div class="edit">
+            <input
+              type="text"
+              aria-label={i18n.t('kit.checklist.editText')}
+              autocomplete="off"
+              bind:value={editText}
+              onkeydown={editKey}
+            />
+            <input
+              type="date"
+              aria-label={i18n.t('kit.checklist.editDate')}
+              bind:value={editDate}
+              onkeydown={editKey}
+            />
+            <button type="button" onclick={saveEdit}>{i18n.t('kit.checklist.save')}</button>
+            <button type="button" onclick={() => (editing = null)}
+              >{i18n.t('kit.checklist.cancel')}</button
+            >
+          </div>
+        {:else}
+          <label>
+            <input
+              type="checkbox"
+              checked={item.done}
+              onchange={(event) => toggle(index, event.currentTarget.checked)}
+            />
+            <span class:done={item.done}>{item.text}</span>
+            {#if item.date}<small>{dueLabel(item.date)}</small>{/if}
+          </label>
+          {#if onedit}
+            <button type="button" class="remove" onclick={() => startEdit(index)}>
+              <span aria-hidden="true">✎</span>
+              <span class="sr">{i18n.t('kit.checklist.edit')} : {item.text}</span>
+            </button>
+          {/if}
+        {/if}
         {#if onremove}
           <button type="button" class="remove" onclick={() => onremove(index)}>
             <span aria-hidden="true">×</span>
@@ -109,6 +175,38 @@
   span.done {
     color: var(--muted);
     text-decoration: line-through;
+  }
+  small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .edit {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 0;
+  }
+  .edit input {
+    min-width: 0;
+    flex: 1 1 160px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+  }
+  .edit button {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
   }
   .remove {
     flex: none;

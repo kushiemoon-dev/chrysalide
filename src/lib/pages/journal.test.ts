@@ -129,6 +129,12 @@ describe('entryTitle', () => {
   })
 })
 
+describe('entryTitle, entrée vide', () => {
+  it('rend « empty » quand il n’y a ni texte ni humeur', () => {
+    expect(entryTitle(entry({ tags: ['fatigue'] }))).toEqual({ kind: 'empty' })
+  })
+})
+
 describe('drafts', () => {
   it('starts empty on the given day', () => {
     const draft = emptyDraft(new Date(2026, 11, 2))

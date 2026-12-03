@@ -18,6 +18,7 @@
     children: Snippet
   } = $props()
 
+  const titleId = $props.id()
   let dialog = $state<HTMLDialogElement>()
 
   $effect(() => {
@@ -32,9 +33,9 @@
   }
 </script>
 
-<dialog bind:this={dialog} aria-labelledby="form-panel-title" {onclose}>
+<dialog bind:this={dialog} aria-labelledby={titleId} {onclose}>
   <form novalidate onsubmit={handleSubmit}>
-    <h2 id="form-panel-title">{title}</h2>
+    <h2 id={titleId}>{title}</h2>
     <div class="fields">{@render children()}</div>
     <div class="actions">
       <button type="button" class="ghost" onclick={onclose}>{i18n.t('kit.form.cancel')}</button>

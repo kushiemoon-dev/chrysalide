@@ -57,11 +57,12 @@ export function oneYearAgo(entries: JournalEntry[], today: Date): JournalEntry |
 }
 
 export function entryTitle(e: JournalEntry): {
-  kind: 'text' | 'mood'
+  kind: 'text' | 'mood' | 'empty'
   text?: string
   mood?: MoodLevel
 } {
   if (e.content) return { kind: 'text', text: e.content }
+  if (e.mood === undefined) return { kind: 'empty' }
   return { kind: 'mood', mood: e.mood }
 }
 

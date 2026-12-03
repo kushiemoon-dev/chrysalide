@@ -495,9 +495,9 @@
       "continue": "Weiter"
     },
     "actCategories": {
-      "ffs": "GFS – Gesichtsfeminisierungschirurgie",
+      "ffs": "GFS : Gesichtsfeminisierungschirurgie",
       "vaginoplasty": "Vaginoplastik",
-      "hrt": "HET – Hormonersatztherapie",
+      "hrt": "HET : Hormonersatztherapie",
       "orchiectomy": "Orchiektomie",
       "breast_augmentation": "Brustvergrößerung",
       "voice": "Stimmtraining",
@@ -509,7 +509,8 @@
       "categoryLabel": "Kategorie *",
       "informationPlaceholder": "Praktische Infos, Angebote, Kontakte...",
       "envisagedPractitioners": "Mögliche Behandelnde",
-      "chosenPractitioners": "Gewählte Behandelnde"
+      "chosenPractitioners": "Gewählte Behandelnde",
+      "noCategory": "Keine"
     }
   },
   "progress": {
@@ -728,7 +729,7 @@
     "patient": "Patient·in",
     "date": "Datum",
     "atConnector": "um",
-    "generatedBy": "Erstellt mit Chrysalide – chrysalide.app",
+    "generatedBy": "Erstellt mit Chrysalide, chrysalide.app",
     "disclaimer": "Dieses Dokument dient nur der Information und ersetzt keine ärztliche Beratung."
   },
   "appointments": {
@@ -815,7 +816,13 @@
     },
     "checklist": {
       "count": "{done} von {total}",
-      "remove": "Entfernen"
+      "remove": "Entfernen",
+      "edit": "Bearbeiten",
+      "editText": "Text des Schritts",
+      "editDate": "Geplantes Datum",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "due": "geplant für {date}"
     },
     "stone": {
       "done": "erledigt",

@@ -27,7 +27,7 @@
         <p class="mood-only">
           {i18n.tf('jrnl.moodOnly', { mood: i18n.t(`journal.moods.${title.mood}`) })}
         </p>
-      {:else}
+      {:else if title.kind === 'text'}
         <p class="text">{title.text}</p>
       {/if}
       {#if entry.tags.length > 0}
