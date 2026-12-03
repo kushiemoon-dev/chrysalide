@@ -109,7 +109,7 @@
   <div>
     <label for="goal-act">{i18n.t('objectives.act.categoryLabel')}</label>
     <select id="goal-act" bind:value={actCategory}>
-      <option value="">—</option>
+      <option value="">{i18n.t('objectives.act.noCategory')}</option>
       {#each ACT_CATEGORIES as key (key)}
         <option value={key}>{i18n.t(`objectives.actCategories.${key}`)}</option>
       {/each}

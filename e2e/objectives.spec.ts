@@ -118,6 +118,30 @@ test.describe('Objectifs', () => {
     await expect(page.getByText('1 étapes sur 3')).toBeVisible()
   })
 
+  test('une étape se renomme et reçoit une date prévue', async ({ page }) => {
+    await page.goto('/onboarding')
+    await seedGoal(page, 1, 'THS suivi', [
+      { title: 'Prise de sang', achieved: false },
+      { title: 'Ordonnance', achieved: false },
+    ])
+    await page.goto('/objectives/1', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: 'Modifier : Prise de sang' }).click()
+    await page.getByLabel('Texte de l’étape').fill('Bilan sanguin')
+    await page.getByLabel('Date prévue').fill('2027-03-10')
+    await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
+
+    await expect(
+      page.locator('.checklist').getByText('Bilan sanguin', { exact: true })
+    ).toBeVisible()
+    await expect(page.getByText(/prévu le 10 mars 2027/)).toBeVisible()
+    // The edit is stored: it survives a reload
+    await page.reload({ waitUntil: 'networkidle' })
+    await expect(
+      page.locator('.checklist').getByText('Bilan sanguin', { exact: true })
+    ).toBeVisible()
+    await expect(page.getByText(/prévu le 10 mars 2027/)).toBeVisible()
+  })
+
   test('cocher la dernière étape lance la célébration et range l’objectif dans « Déjà accompli »', async ({
     page,
   }) => {

@@ -489,9 +489,9 @@
       "continue": "Continuer"
     },
     "actCategories": {
-      "ffs": "FFS – Féminisation du visage",
+      "ffs": "FFS : Féminisation du visage",
       "vaginoplasty": "Vaginoplastie",
-      "hrt": "THS – Thérapie hormonale",
+      "hrt": "THS : Thérapie hormonale",
       "orchiectomy": "Orchidectomie",
       "breast_augmentation": "Augmentation mammaire",
       "voice": "Travail de la voix",
@@ -503,7 +503,8 @@
       "categoryLabel": "Catégorie *",
       "informationPlaceholder": "Informations pratiques, devis, contacts...",
       "envisagedPractitioners": "Praticien·ne·s envisagé·e·s",
-      "chosenPractitioners": "Praticien·ne·s choisi·e·s"
+      "chosenPractitioners": "Praticien·ne·s choisi·e·s",
+      "noCategory": "Aucune"
     }
   },
   "progress": {
@@ -722,7 +723,7 @@
     "patient": "Patient·e",
     "date": "Date",
     "atConnector": "à",
-    "generatedBy": "Généré par Chrysalide - chrysalide.app",
+    "generatedBy": "Généré par Chrysalide, chrysalide.app",
     "disclaimer": "Ce document est informatif et ne remplace pas un avis médical."
   },
   "appointments": {
@@ -809,7 +810,13 @@
     },
     "checklist": {
       "count": "{done} sur {total}",
-      "remove": "Retirer"
+      "remove": "Retirer",
+      "edit": "Modifier",
+      "editText": "Texte de l’étape",
+      "editDate": "Date prévue",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "due": "prévu le {date}"
     },
     "stone": {
       "done": "faite",

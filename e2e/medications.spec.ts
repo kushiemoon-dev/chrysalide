@@ -344,6 +344,13 @@ test.describe('Liste et fiche', () => {
     await expect(page.getByLabel('Combien dans une boîte ?')).toHaveCount(0)
   })
 
+  test('stock non suivi : pas de bouton de rachat, le stock reste non suivi', async ({ page }) => {
+    await seedMedication(page, { id: 1, name: 'Sans stock E2E', startDate: daysAgo(1) })
+    await page.goto('/medications/1', { waitUntil: 'networkidle' })
+    await expect(page.getByText('Pas de stock suivi.')).toBeVisible()
+    await expect(page.getByRole('button', { name: "J'ai racheté une boîte" })).toHaveCount(0)
+  })
+
   test('le mois se navigue d’un mois à l’autre', async ({ page }) => {
     await seedMedication(page, { id: 1, name: 'Mois E2E', startDate: daysAgo(1) })
     await page.goto('/medications/1')

@@ -79,4 +79,61 @@ describe('Checklist', () => {
     expect(next).not.toBe(items)
     expect(items[1]!.done).toBe(false)
   })
+
+  describe('édition d’une ligne', () => {
+    function setupEdit(onedit = vi.fn()) {
+      render(Checklist, {
+        items: [
+          { text: 'Carte vitale', done: true },
+          { text: 'Ordonnance', done: false, date: '2027-01-15' },
+        ],
+        onchange: vi.fn(),
+        onedit,
+        addLabel: 'Ajouter une ligne',
+      })
+      return onedit
+    }
+
+    it('sans onedit, pas de bouton Modifier', () => {
+      setup()
+      expect(screen.queryByRole('button', { name: /Modifier/ })).toBeNull()
+    })
+
+    it('affiche la date prévue d’une ligne', () => {
+      setupEdit()
+      expect(screen.getByText(/prévu le/)).toBeInTheDocument()
+    })
+
+    it('enregistre le nouveau texte et la nouvelle date', async () => {
+      const onedit = setupEdit()
+      await fireEvent.click(screen.getByRole('button', { name: 'Modifier : Ordonnance' }))
+      await fireEvent.input(screen.getByLabelText('Texte de l’étape'), {
+        target: { value: 'Ordonnance renouvelée' },
+      })
+      await fireEvent.input(screen.getByLabelText('Date prévue'), {
+        target: { value: '2027-02-01' },
+      })
+      await fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+
+      expect(onedit).toHaveBeenCalledWith(1, { text: 'Ordonnance renouvelée', date: '2027-02-01' })
+    })
+
+    it('Échap annule sans rien enregistrer', async () => {
+      const onedit = setupEdit()
+      await fireEvent.click(screen.getByRole('button', { name: 'Modifier : Carte vitale' }))
+      await fireEvent.keyDown(screen.getByLabelText('Texte de l’étape'), { key: 'Escape' })
+
+      expect(onedit).not.toHaveBeenCalled()
+      expect(screen.queryByLabelText('Texte de l’étape')).toBeNull()
+    })
+
+    it('refuse un texte vide', async () => {
+      const onedit = setupEdit()
+      await fireEvent.click(screen.getByRole('button', { name: 'Modifier : Carte vitale' }))
+      await fireEvent.input(screen.getByLabelText('Texte de l’étape'), { target: { value: '  ' } })
+      await fireEvent.click(screen.getByRole('button', { name: 'Enregistrer' }))
+
+      expect(onedit).not.toHaveBeenCalled()
+    })
+  })
 })

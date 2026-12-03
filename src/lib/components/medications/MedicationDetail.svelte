@@ -138,9 +138,11 @@
           {#if stock.kind === 'low'}<strong>{i18n.t('meds.stockLowHint')}</strong>{/if}
         {/if}
       </p>
-      <button type="button" class="ghost small" onclick={() => restock()}
-        >{i18n.t('meds.restock')}</button
-      >
+      {#if med.stock !== undefined}
+        <button type="button" class="ghost small" onclick={() => restock()}
+          >{i18n.t('meds.restock')}</button
+        >
+      {/if}
     </div>
     {#if askBox}
       <form

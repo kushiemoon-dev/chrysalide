@@ -12,6 +12,9 @@ test.describe('Redirections des anciennes routes', () => {
     ['/appointments/calendar', '/appointments'],
     ['/journal/new', '/journal'],
     ['/progress/compare', '/progress'],
+    ['/journal/5/edit', '/journal/5'],
+    ['/resources/faq', '/resources'],
+    ['/acts', '/objectives'],
   ]) {
     test(`${from} mène à ${to}`, async ({ page }) => {
       await page.goto(from)
