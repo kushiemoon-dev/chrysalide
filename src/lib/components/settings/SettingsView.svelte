@@ -77,7 +77,7 @@
           {:else if section === 'danger'}
             <SectionDanger />
           {:else}
-            <p><b>{i18n.t('sett.about.version')}</b> 3.0.0</p>
+            <p><b>{i18n.t('sett.about.version')}</b> 3.0.1</p>
             <p>{i18n.t('sett.about.text')}</p>
           {/if}
         {/key}
