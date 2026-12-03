@@ -1539,6 +1539,15 @@
     "notFound": "Ce traitement n'existe pas.",
     "panelNew": "Nouveau traitement",
     "panelEdit": "Modifier le traitement",
-    "fromCommon": "Partir d'un traitement courant"
+    "fromCommon": "Partir d'un traitement courant",
+    "errors": {
+      "name": "Donne un nom au traitement.",
+      "dosage": "Indique une dose supérieure à 0.",
+      "startDate": "Choisis une date de début.",
+      "endDate": "La fin ne peut pas venir avant le début.",
+      "times": "Ajoute au moins une heure, sans case vide.",
+      "number": "Indique un nombre positif."
+    },
+    "boxSizeOptional": "Taille d'une boîte (facultatif)"
   }
 }

@@ -61,63 +61,101 @@ async function getMedicationStock(page: Page, name: string) {
   )
 }
 
-test.describe('Ajout de médicament', () => {
+test.describe('Panneau de formulaire', () => {
   test.beforeEach(async ({ page }) => {
     await skipOnboarding(page)
   })
 
-  test('le formulaire de nouveau médicament se charge', async ({ page }) => {
+  const localToday = () => {
+    const d = new Date()
+    const pad = (n: number) => String(n).padStart(2, '0')
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+  }
+
+  test('/medications/new ouvre le panneau par-dessus la liste', async ({ page }) => {
     await page.goto('/medications/new')
-    await expect(page.getByLabel('Nom du médicament')).toBeVisible()
-    await expect(page.getByLabel('Dosage')).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Enregistrer' })).toBeVisible()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog.getByLabel('Nom du médicament')).toBeVisible()
+    await expect(dialog.getByLabel('Dosage')).toBeVisible()
+    await expect(dialog.getByRole('button', { name: 'Enregistrer' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Traitements', level: 1 })).toBeVisible()
   })
 
-  test('ajouter un médicament avec les champs obligatoires', async ({ page }) => {
-    // networkidle: clicking Enregistrer before the client JS has attached
-    // the submit handler falls through to a native form GET (same cold-start
-    // race documented in bloodtests.spec.ts and objectives.spec.ts).
+  test('ajouter un traitement avec les champs obligatoires ouvre sa fiche', async ({ page }) => {
     await page.goto('/medications/new', { waitUntil: 'networkidle' })
+    const dialog = page.getByRole('dialog')
+    await dialog.getByLabel('Nom du médicament').fill('Estradiol test E2E')
+    await dialog.getByLabel('Dosage').fill('2')
+    await expect(dialog.getByLabel('Date de début')).toHaveValue(localToday())
+    await dialog.getByRole('button', { name: 'Enregistrer' }).click()
 
-    // Use pressSequentially for React 19 controlled inputs
-    await page.locator('#name').click()
-    await page.locator('#name').pressSequentially('Estradiol test E2E')
-    await page.locator('#dosage').click()
-    await page.locator('#dosage').pressSequentially('2')
-
-    // Verify fields are filled before submitting
-    await expect(page.locator('#name')).toHaveValue('Estradiol test E2E')
-    await expect(page.locator('#dosage')).toHaveValue('2')
-
-    // Submit
-    await page.getByRole('button', { name: 'Enregistrer' }).click()
-
-    // Should redirect to medications list (DB operations can take a moment)
-    await expect(page).toHaveURL('/medications', { timeout: 15000 })
+    await expect(page).toHaveURL(/\/medications\/\d+$/, { timeout: 15000 })
+    await expect(page.getByRole('heading', { name: 'Estradiol test E2E' })).toBeVisible()
+    await expect(page.getByText('Traitement enregistré.')).toBeVisible()
   })
 
-  test('affiche une erreur si nom ou dosage manquant', async ({ page }) => {
-    await page.goto('/medications/new')
-
-    // Submit without filling required fields
-    await page.getByRole('button', { name: 'Enregistrer' }).click()
-
-    // Should stay on the form page
+  test('une erreur apparaît sous le champ et le focus y va', async ({ page }) => {
+    await page.goto('/medications/new', { waitUntil: 'networkidle' })
+    const dialog = page.getByRole('dialog')
+    await dialog.getByRole('button', { name: 'Enregistrer' }).click()
+    await expect(dialog.getByText('Donne un nom au traitement.')).toBeVisible()
+    await expect(dialog.getByText('Indique une dose supérieure à 0.')).toBeVisible()
+    await expect(dialog.getByLabel('Nom du médicament')).toBeFocused()
     await expect(page).toHaveURL(/\/medications\/new/)
   })
 
-  test("le champ date de début est pré-rempli avec aujourd'hui", async ({ page }) => {
-    await page.goto('/medications/new')
-    const today = new Date().toISOString().split('T')[0]!
-    const startDateInput = page.locator('input[type="date"]').first()
-    await expect(startDateInput).toHaveValue(today)
+  test('Annuler ferme le panneau et revient à la liste', async ({ page }) => {
+    await page.goto('/medications/new', { waitUntil: 'networkidle' })
+    await page.getByRole('dialog').getByRole('button', { name: 'Annuler' }).click()
+    await expect(page).toHaveURL('/medications')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
   })
 
-  test('le formulaire a un lien Annuler vers la liste', async ({ page }) => {
-    await page.goto('/medications/new')
-    const cancelLink = page.getByRole('link', { name: 'Annuler' })
-    await expect(cancelLink).toBeVisible()
-    await expect(cancelLink).toHaveAttribute('href', '/medications')
+  test('mode avancé : les heures choisies sont gardées', async ({ page }) => {
+    await page.goto('/medications/new', { waitUntil: 'networkidle' })
+    const dialog = page.getByRole('dialog')
+    await dialog.getByLabel('Nom du médicament').fill('Avancé E2E')
+    await dialog.getByLabel('Dosage').fill('1')
+    await dialog.getByRole('switch', { name: /Mode avancé/ }).check()
+    await dialog.getByRole('button', { name: 'Ajouter un horaire' }).click()
+    await dialog.getByLabel('Heure 1').fill('08:00')
+    await dialog.getByLabel('Heure 2').fill('20:00')
+    await dialog.getByRole('button', { name: 'Enregistrer' }).click()
+    await expect(page).toHaveURL(/\/medications\/\d+$/, { timeout: 15000 })
+    await expect(page.getByText('08:00, 20:00')).toBeVisible()
+  })
+
+  test('modifier la dose passe par le panneau et entre dans son histoire', async ({ page }) => {
+    await seedMedication(page, { id: 1, name: 'Modif E2E', startDate: daysAgo(3) })
+    await page.goto('/medications/1/edit', { waitUntil: 'networkidle' })
+    const dialog = page.getByRole('dialog')
+    await expect(dialog.getByLabel('Nom du médicament')).toHaveValue('Modif E2E')
+    await dialog.getByLabel('Dosage').fill('4')
+    await dialog.getByRole('button', { name: 'Enregistrer' }).click()
+    await expect(page).toHaveURL('/medications/1')
+    await expect(page.getByText('1mg → 4mg')).toBeVisible()
+  })
+
+  test('arrêter un traitement depuis le panneau le marque « Arrêté »', async ({ page }) => {
+    await seedMedication(page, { id: 1, name: 'Arrêt E2E', startDate: daysAgo(3) })
+    await page.goto('/medications/1/edit', { waitUntil: 'networkidle' })
+    const dialog = page.getByRole('dialog')
+    await dialog.getByRole('switch', { name: /Médicament actif/ }).uncheck()
+    await dialog.getByRole('button', { name: 'Enregistrer' }).click()
+    await expect(page).toHaveURL('/medications/1')
+    await expect(page.getByText('Arrêté').first()).toBeVisible()
+  })
+
+  test('un brouillon complété apparaît sur Aujourd’hui', async ({ page }) => {
+    await seedMedication(page, { id: 1, name: 'Brouillon E2E', startDate: daysAgo(0), draft: true })
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: "C'est fait" })).toHaveCount(0)
+
+    await page.goto('/medications/1/edit', { waitUntil: 'networkidle' })
+    await page.getByRole('dialog').getByRole('button', { name: 'Enregistrer' }).click()
+    await expect(page).toHaveURL('/medications/1')
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: "C'est fait" })).toBeVisible()
   })
 })
 
@@ -156,13 +194,13 @@ test.describe('Rattrapage de la validation automatique', () => {
   }) => {
     await seedMedication(page, { id: 1, name: 'Test rattrapage E2E', startDate: daysAgo(3) })
     await page.goto('/medications')
-    await waitForLogCount(page, 3)
-
-    const logs = await getAllLogs(page)
-    const loggedDays = logs.map((l) => new Date(l.timestamp).toISOString().split('T')[0])
-    for (const n of [1, 2]) {
-      expect(loggedDays).toContain(daysAgo(n).toISOString().split('T')[0])
-    }
+    // The catch-up writes dose by dose: poll until both full days before today are there
+    await expect
+      .poll(async () => {
+        const logs = await getAllLogs(page)
+        return logs.map((l) => new Date(l.timestamp).toISOString().split('T')[0])
+      })
+      .toEqual(expect.arrayContaining([1, 2].map((n) => daysAgo(n).toISOString().split('T')[0])))
   })
 
   test('valide aussi en ouvrant directement la fiche (AC-9)', async ({ page }) => {

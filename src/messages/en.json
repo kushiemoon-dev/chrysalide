@@ -1533,6 +1533,15 @@
     "notFound": "This treatment does not exist.",
     "panelNew": "New treatment",
     "panelEdit": "Edit the treatment",
-    "fromCommon": "Start from a common treatment"
+    "fromCommon": "Start from a common treatment",
+    "errors": {
+      "name": "Give the treatment a name.",
+      "dosage": "Enter a dose above 0.",
+      "startDate": "Pick a start date.",
+      "endDate": "The end cannot come before the start.",
+      "times": "Add at least one time, with no empty box.",
+      "number": "Enter a positive number."
+    },
+    "boxSizeOptional": "Box size (optional)"
   }
 }

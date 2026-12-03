@@ -1544,6 +1544,15 @@
     "notFound": "Diese Behandlung gibt es nicht.",
     "panelNew": "Neue Behandlung",
     "panelEdit": "Behandlung bearbeiten",
-    "fromCommon": "Mit einer gängigen Behandlung beginnen"
+    "fromCommon": "Mit einer gängigen Behandlung beginnen",
+    "errors": {
+      "name": "Gib der Behandlung einen Namen.",
+      "dosage": "Gib eine Dosis über 0 an.",
+      "startDate": "Wähle ein Startdatum.",
+      "endDate": "Das Ende kann nicht vor dem Start liegen.",
+      "times": "Füge mindestens eine Uhrzeit hinzu, ohne leeres Feld.",
+      "number": "Gib eine positive Zahl an."
+    },
+    "boxSizeOptional": "Packungsgröße (optional)"
   }
 }

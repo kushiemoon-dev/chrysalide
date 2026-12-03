@@ -11,9 +11,10 @@
   import TreatmentTimeline from './TreatmentTimeline.svelte'
   import MedicationList from './MedicationList.svelte'
   import MedicationDetail from './MedicationDetail.svelte'
+  import MedicationPanel from './MedicationPanel.svelte'
   import type { Medication, TreatmentChange } from '#lib/types.ts'
 
-  let { selectedId }: { selectedId?: number } = $props()
+  let { selectedId, panel }: { selectedId?: number; panel?: 'new' | 'edit' } = $props()
 
   let meds = $state<Medication[]>([])
   let changes = $state<TreatmentChange[]>([])
@@ -22,6 +23,14 @@
 
   let selected = $derived(meds.find((m) => m.id === selectedId))
   let bars = $derived(treatmentTimeline(meds, changes, now))
+
+  let panelOpen = $derived(panel === 'new' || (panel === 'edit' && selected !== undefined))
+  const closePanel = () => goto(selectedId ? `/medications/${selectedId}` : '/medications')
+
+  async function saved(id: number) {
+    await load()
+    await goto(`/medications/${id}`)
+  }
 
   async function load() {
     const [all, allChanges] = await Promise.all([getMedications(false), getTreatmentChanges()])
@@ -80,6 +89,13 @@
     </div>
   {/if}
 {/if}
+
+<MedicationPanel
+  open={panelOpen}
+  med={panel === 'edit' ? selected : undefined}
+  onclose={closePanel}
+  onsaved={saved}
+/>
 
 <style>
   .stack {
