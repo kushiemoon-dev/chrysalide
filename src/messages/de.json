@@ -1426,6 +1426,15 @@
       "done": "erledigt",
       "next": "nächster Schritt",
       "todo": "offen"
+    },
+    "chart": {
+      "date": "Datum",
+      "value": "Wert"
+    },
+    "reading": {
+      "in": "Im Zielbereich",
+      "above": "Über dem Zielbereich",
+      "below": "Unter dem Zielbereich"
     }
   }
 }

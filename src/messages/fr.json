@@ -1421,6 +1421,15 @@
       "done": "faite",
       "next": "prochaine étape",
       "todo": "à faire"
+    },
+    "chart": {
+      "date": "Date",
+      "value": "Valeur"
+    },
+    "reading": {
+      "in": "Dans ta cible",
+      "above": "Au-dessus de ta cible",
+      "below": "Sous ta cible"
     }
   }
 }

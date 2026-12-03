@@ -1415,6 +1415,15 @@
       "done": "done",
       "next": "next step",
       "todo": "to do"
+    },
+    "chart": {
+      "date": "Date",
+      "value": "Value"
+    },
+    "reading": {
+      "in": "In your target",
+      "above": "Above your target",
+      "below": "Below your target"
     }
   }
 }
