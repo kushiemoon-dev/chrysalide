@@ -1935,5 +1935,57 @@
       "version": "Version",
       "text": "Chrysalide est un suivi médical personnel pour les personnes trans. Tout reste sur ton appareil, aucun serveur."
     }
+  },
+  "onb": {
+    "stepOf": "Étape {n} sur {total}",
+    "blahaj": "Blåhaj, {percent} %",
+    "back": "Retour",
+    "next": "Continuer",
+    "skip": "Passer",
+    "open": "Ouvrir Chrysalide",
+    "opening": "On t'ouvre la porte...",
+    "welcome": {
+      "title": "Bienvenue sur Chrysalide",
+      "lead": "Ton suivi, à ton rythme. Quelques questions, toutes facultatives sauf une, et c'est parti.",
+      "p1": "Tout reste sur ton appareil. Aucun compte, aucun serveur.",
+      "p2": "Tu choisis ce que tu vois, tu peux tout changer plus tard.",
+      "p3": "Fait par et pour la communauté trans.",
+      "haveBackup": "J'ai déjà une sauvegarde",
+      "chooseFile": "Choisir un fichier",
+      "scanQr": "Scanner des codes QR",
+      "importError": "Ce fichier n'a pas pu être importé."
+    },
+    "name": {
+      "title": "Comment on t'appelle ?",
+      "firstName": "Prénom",
+      "pronouns": "Pronoms",
+      "hint": "Ça reste sur cet appareil et sert à te saluer."
+    },
+    "path": {
+      "title": "Où en es-tu ?",
+      "feminizing": "Féminisant",
+      "masculinizing": "Masculinisant",
+      "nonBinary": "Non binaire",
+      "undecided": "Pas encore décidé, ou je préfère ne pas le dire",
+      "hint": "Ton parcours sert à comparer tes prises de sang à une cible. Sans parcours, aucune cible n'est affichée.",
+      "start": "Début du traitement"
+    },
+    "pages": {
+      "title": "Qu'est-ce que tu veux suivre ?",
+      "hint": "Décoche ce dont tu n'as pas besoin. Tu pourras le remettre dans les réglages."
+    },
+    "medication": {
+      "title": "Ton premier traitement",
+      "name": "Nom du traitement",
+      "hint": "Le nom suffit. Tu compléteras la dose et le rythme ensuite, et rien ne te sera rappelé d'ici là."
+    },
+    "summary": {
+      "title": "Tout est prêt",
+      "name": "Prénom",
+      "path": "Parcours",
+      "pages": "Pages suivies",
+      "medication": "Premier traitement",
+      "none": "Rien de renseigné"
+    }
   }
 }

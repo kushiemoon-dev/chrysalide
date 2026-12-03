@@ -118,7 +118,7 @@ test.describe('Première ouverture', () => {
     await page.goto('/onboarding')
     await seedRecord(page, 'medications', medication)
     await page.goto('/')
-    await expect(page).toHaveURL(/localhost:5173\/$/)
+    await expect(page).toHaveURL(/localhost:\d+\/$/)
     await expect(page.getByTestId('side-nav')).toBeVisible()
   })
 })

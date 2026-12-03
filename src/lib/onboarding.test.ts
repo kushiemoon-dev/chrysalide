@@ -6,8 +6,6 @@ import {
   resetOnboarding,
   isOnboardingComplete,
   ONBOARDING_STEPS,
-  PRONOUNS_OPTIONS,
-  TRANSITION_TYPES,
 } from './onboarding'
 
 beforeEach(() => {
@@ -101,51 +99,19 @@ describe('isOnboardingComplete', () => {
 })
 
 describe('ONBOARDING_STEPS', () => {
-  it('contient 4 étapes', () => {
-    expect(ONBOARDING_STEPS).toHaveLength(4)
+  it('has the six steps in order', () => {
+    expect(ONBOARDING_STEPS.map((s) => s.id)).toEqual([
+      'welcome',
+      'name',
+      'path',
+      'pages',
+      'medication',
+      'summary',
+    ])
   })
 
-  it('commence par welcome et finit par tour', () => {
-    expect(ONBOARDING_STEPS[0]!.id).toBe('welcome')
-    expect(ONBOARDING_STEPS[ONBOARDING_STEPS.length - 1]!.id).toBe('tour')
-  })
-
-  it('toutes les étapes ont id, title, description et optional', () => {
-    ONBOARDING_STEPS.forEach((step) => {
-      expect(step.id).toBeTruthy()
-      expect(step.title).toBeTruthy()
-      expect(step.description).toBeTruthy()
-      expect(typeof step.optional).toBe('boolean')
-    })
-  })
-})
-
-describe('PRONOUNS_OPTIONS', () => {
-  it("contient l'option prefer-not-say", () => {
-    expect(PRONOUNS_OPTIONS.some((o) => o.value === 'prefer-not-say')).toBe(true)
-  })
-
-  it('toutes les options ont value et label', () => {
-    PRONOUNS_OPTIONS.forEach((opt) => {
-      expect(opt.value).toBeTruthy()
-      expect(opt.label).toBeTruthy()
-    })
-  })
-})
-
-describe('TRANSITION_TYPES', () => {
-  it('inclut mtf, ftm et non-binary', () => {
-    const values = TRANSITION_TYPES.map((t) => t.value)
-    expect(values).toContain('mtf')
-    expect(values).toContain('ftm')
-    expect(values).toContain('non-binary')
-  })
-
-  it('toutes les options ont value, label et emoji', () => {
-    TRANSITION_TYPES.forEach((type) => {
-      expect(type.value).toBeTruthy()
-      expect(type.label).toBeTruthy()
-      expect(type.emoji).toBeTruthy()
-    })
+  it('lets every step be skipped except the choice of pages', () => {
+    const fixed = ONBOARDING_STEPS.filter((s) => !s.skippable).map((s) => s.id)
+    expect(fixed).toEqual(['pages'])
   })
 })

@@ -1940,5 +1940,57 @@
       "version": "Version",
       "text": "Chrysalide ist eine persönliche medizinische Begleitung für trans Personen. Alles bleibt auf deinem Gerät, kein Server."
     }
+  },
+  "onb": {
+    "stepOf": "Schritt {n} von {total}",
+    "blahaj": "Blåhaj, {percent} %",
+    "back": "Zurück",
+    "next": "Weiter",
+    "skip": "Überspringen",
+    "open": "Chrysalide öffnen",
+    "opening": "Die Tür geht auf...",
+    "welcome": {
+      "title": "Willkommen bei Chrysalide",
+      "lead": "Dein Tracking, in deinem Tempo. Ein paar Fragen, alle freiwillig bis auf eine, und los geht's.",
+      "p1": "Alles bleibt auf deinem Gerät. Kein Konto, kein Server.",
+      "p2": "Du wählst, was du siehst, und kannst später alles ändern.",
+      "p3": "Von und für die trans Community gemacht.",
+      "haveBackup": "Ich habe schon eine Sicherung",
+      "chooseFile": "Datei wählen",
+      "scanQr": "QR-Codes scannen",
+      "importError": "Diese Datei konnte nicht importiert werden."
+    },
+    "name": {
+      "title": "Wie sollen wir dich nennen?",
+      "firstName": "Vorname",
+      "pronouns": "Pronomen",
+      "hint": "Das bleibt auf diesem Gerät und dient zur Begrüßung."
+    },
+    "path": {
+      "title": "Wo stehst du?",
+      "feminizing": "Feminisierend",
+      "masculinizing": "Maskulinisierend",
+      "nonBinary": "Nicht binär",
+      "undecided": "Noch nicht entschieden, oder ich möchte es nicht sagen",
+      "hint": "Dein Weg dient dazu, deine Blutwerte mit einem Zielbereich zu vergleichen. Ohne Weg wird kein Zielbereich angezeigt.",
+      "start": "Beginn der Behandlung"
+    },
+    "pages": {
+      "title": "Was möchtest du verfolgen?",
+      "hint": "Entferne das Häkchen bei dem, was du nicht brauchst. Du kannst es in den Einstellungen wieder einschalten."
+    },
+    "medication": {
+      "title": "Deine erste Behandlung",
+      "name": "Name der Behandlung",
+      "hint": "Der Name genügt. Dosis und Rhythmus ergänzt du danach, bis dahin erinnert dich nichts."
+    },
+    "summary": {
+      "title": "Alles bereit",
+      "name": "Vorname",
+      "path": "Weg",
+      "pages": "Verfolgte Seiten",
+      "medication": "Erste Behandlung",
+      "none": "Nichts ausgefüllt"
+    }
   }
 }

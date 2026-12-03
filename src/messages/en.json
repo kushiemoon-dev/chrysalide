@@ -1929,5 +1929,57 @@
       "version": "Version",
       "text": "Chrysalide is a personal medical tracker for trans people. Everything stays on your device, no server."
     }
+  },
+  "onb": {
+    "stepOf": "Step {n} of {total}",
+    "blahaj": "Blåhaj, {percent}%",
+    "back": "Back",
+    "next": "Continue",
+    "skip": "Skip",
+    "open": "Open Chrysalide",
+    "opening": "Opening the door...",
+    "welcome": {
+      "title": "Welcome to Chrysalide",
+      "lead": "Your tracking, at your pace. A few questions, all optional but one, and off you go.",
+      "p1": "Everything stays on your device. No account, no server.",
+      "p2": "You choose what you see, and can change it all later.",
+      "p3": "Made by and for the trans community.",
+      "haveBackup": "I already have a backup",
+      "chooseFile": "Choose a file",
+      "scanQr": "Scan QR codes",
+      "importError": "This file could not be imported."
+    },
+    "name": {
+      "title": "What should we call you?",
+      "firstName": "First name",
+      "pronouns": "Pronouns",
+      "hint": "It stays on this device and is used to greet you."
+    },
+    "path": {
+      "title": "Where are you at?",
+      "feminizing": "Feminizing",
+      "masculinizing": "Masculinizing",
+      "nonBinary": "Non-binary",
+      "undecided": "Not decided yet, or I'd rather not say",
+      "hint": "Your path is used to compare your blood tests with a target. Without a path, no target is shown.",
+      "start": "Treatment start"
+    },
+    "pages": {
+      "title": "What do you want to follow?",
+      "hint": "Untick what you don't need. You can put it back in the settings."
+    },
+    "medication": {
+      "title": "Your first treatment",
+      "name": "Treatment name",
+      "hint": "The name is enough. You will complete the dose and rhythm afterwards, and nothing will remind you until then."
+    },
+    "summary": {
+      "title": "All set",
+      "name": "First name",
+      "path": "Path",
+      "pages": "Pages followed",
+      "medication": "First treatment",
+      "none": "Nothing filled in"
+    }
   }
 }
