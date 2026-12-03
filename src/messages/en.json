@@ -1401,5 +1401,15 @@
       "1440": "1 day before",
       "2880": "2 days before"
     }
+  },
+  "kit": {
+    "backToList": "Back to the list",
+    "form": {
+      "cancel": "Cancel",
+      "save": "Save"
+    },
+    "checklist": {
+      "count": "{done} of {total}"
+    }
   }
 }

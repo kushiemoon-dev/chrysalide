@@ -1407,5 +1407,15 @@
       "2880": "2 jours avant"
     }
   },
-  "appointmentTypes": {}
+  "appointmentTypes": {},
+  "kit": {
+    "backToList": "Retour à la liste",
+    "form": {
+      "cancel": "Annuler",
+      "save": "Enregistrer"
+    },
+    "checklist": {
+      "count": "{done} sur {total}"
+    }
+  }
 }

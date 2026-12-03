@@ -15,6 +15,7 @@
   } from '#lib/notification-scheduler.ts'
   import SideNav from '#lib/components/shell/SideNav.svelte'
   import BottomBar from '#lib/components/shell/BottomBar.svelte'
+  import Toast from '#lib/components/kit/Toast.svelte'
 
   let { children } = $props()
 
@@ -78,6 +79,7 @@
   </div>
   <BottomBar />
 {/if}
+<Toast />
 
 <style>
   .app {
