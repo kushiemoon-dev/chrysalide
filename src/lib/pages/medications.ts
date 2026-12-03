@@ -2,6 +2,11 @@ import { shouldTakeMedicationOnDate, estimateStockDaysRemaining } from '../notif
 import { getNextApplicationZone } from '../utils'
 import type { ApplicationZone, Medication, MedicationLog, TreatmentChange } from '../types'
 
+/** Axis labels: day and month on a span within a year, month and year beyond (else ticks repeat). */
+export function timelineTickFormat(spanMs: number): string {
+  return spanMs > 365 * 86_400_000 ? 'MMM yyyy' : 'd MMM'
+}
+
 export interface TimelineBar {
   medicationId: number
   name: string

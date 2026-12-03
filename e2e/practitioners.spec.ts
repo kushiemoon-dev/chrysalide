@@ -82,7 +82,7 @@ test.describe('Praticiens', () => {
   test('les bulles : initiales, et un clic ouvre la fiche', async ({ page }) => {
     await seedTeam(page)
     await page.goto('/practitioners')
-    await expect(page.getByRole('link', { name: 'Dr Marie Curie' }).first()).toHaveText('MC')
+    await expect(page.getByRole('link', { name: 'Dr Marie Curie' }).first()).toContainText('MC')
     await page.getByRole('link', { name: 'Jean Dupont' }).first().click()
     await expect(page).toHaveURL('/practitioners/2')
     await expect(page.getByRole('heading', { name: 'Jean Dupont' })).toBeVisible()
@@ -95,9 +95,17 @@ test.describe('Praticiens', () => {
     await expect(page.locator('.what b', { hasText: 'Jean Dupont' })).toBeVisible()
     await expect(page.locator('.what b', { hasText: 'Dr Marie Curie' })).toHaveCount(0)
     await page.getByLabel('Chercher dans ton équipe').fill('')
-    await page.getByLabel('Spécialité').selectOption({ label: 'Endocrinologue' })
+    await page.getByRole('button', { name: 'Endocrinologue', exact: true }).click()
     await expect(page.locator('.what b', { hasText: 'Jean Dupont' })).toHaveCount(0)
     await expect(page.locator('.what b', { hasText: 'Dr Marie Curie' })).toBeVisible()
+  })
+
+  test('les bulles de l’équipe portent le nom de chaque personne', async ({ page }) => {
+    await seedTeam(page)
+    await page.goto('/practitioners')
+    const bubbles = page.getByRole('list', { name: /Ton équipe/ })
+    await expect(bubbles.getByText('Dr Marie Curie', { exact: true })).toBeVisible()
+    await expect(bubbles.getByText('Jean Dupont', { exact: true })).toBeVisible()
   })
 
   test('/practitioners/[id] : rendez-vous ensemble, coordonnées', async ({ page }) => {
