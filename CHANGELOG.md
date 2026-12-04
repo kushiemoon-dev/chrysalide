@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.0.2 (2026-12-04)
+
+### Fixes
+
+- Appointments: the cost block shows the total since the start next to the year total, and no longer disappears when nothing was paid this year
+- Today: the last blood test block links to the full blood tests page
+
 ## v3.0.1 (2026-12-03)
 
 ### Fixes

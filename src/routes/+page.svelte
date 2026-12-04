@@ -282,6 +282,7 @@
             date: format(new Date(bloodTest.date), 'd MMMM', dateFns()),
           })}
         </p>
+        <a class="more" href="/bloodtests">{i18n.t('today.allBlood')}</a>
       {:else}
         <p class="empty">{i18n.t('today.noBlood')}</p>
         <a class="cta" href="/bloodtests/new">{i18n.t('today.addBlood')}</a>
@@ -445,6 +446,13 @@
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 700;
   }
   button,
   .cta {

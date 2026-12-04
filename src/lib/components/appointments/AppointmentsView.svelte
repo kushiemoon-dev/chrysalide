@@ -24,6 +24,7 @@
 
   let all = $state<Appointment[]>([])
   let yearCost = $state(0)
+  let totalCost = $state(0)
   let loaded = $state(false)
   let year = $state(now.getFullYear())
   let month = $state<number | null>(null)
@@ -50,6 +51,7 @@
     const [list, cost] = await Promise.all([getAppointments(1000), getTotalAppointmentsCost()])
     all = list
     yearCost = cost.thisYear
+    totalCost = cost.total
     loaded = true
     if (selectedId !== undefined && !list.some((a) => a.id === selectedId))
       await goto('/appointments', { replaceState: true })
@@ -77,7 +79,7 @@
 
 {#if loaded}
   <div class="stack">
-    <div class="top" class:single={!(costTracking && yearCost > 0)}>
+    <div class="top" class:single={!(costTracking && totalCost > 0)}>
       <Block>
         <YearRibbon
           {year}
@@ -87,10 +89,18 @@
           onmonth={(m) => (month = m)}
         />
       </Block>
-      {#if costTracking && yearCost > 0}
+      {#if costTracking && totalCost > 0}
         <Block title={i18n.t('appts.costTitle')}>
-          <p class="big">{formatCurrency(yearCost, i18n.locale)}</p>
-          <p class="sub">{i18n.tf('appts.costYear', { year: now.getFullYear() })}</p>
+          <div class="amounts">
+            <div>
+              <p class="big">{formatCurrency(yearCost, i18n.locale)}</p>
+              <p class="sub">{i18n.tf('appts.costYear', { year: now.getFullYear() })}</p>
+            </div>
+            <div>
+              <p class="big">{formatCurrency(totalCost, i18n.locale)}</p>
+              <p class="sub">{i18n.t('appts.costTotal')}</p>
+            </div>
+          </div>
           <p class="sub">
             {i18n.t('appointments.list.blahajBeforeAmount')}
             {i18n.t('appointments.list.blahajAfterAmount')}
@@ -162,6 +172,11 @@
   }
   .top.single {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .amounts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
   }
   .add {
     display: inline-flex;
